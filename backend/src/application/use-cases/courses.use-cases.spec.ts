@@ -65,7 +65,12 @@ function makeDeps() {
   const users: UserRepository = {
     findByEmail: vi.fn(),
     findById: vi.fn(),
+    findAll: vi.fn(),
     create: vi.fn(),
+    updateProfile: vi.fn(),
+    updatePassword: vi.fn(),
+    updateRole: vi.fn(),
+    updateStatus: vi.fn(),
   };
   return { courses, enrollments, users };
 }

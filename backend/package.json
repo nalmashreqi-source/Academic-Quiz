@@ -18,6 +18,7 @@
     "prisma:generate": "prisma generate",
     "prisma:migrate:dev": "prisma migrate dev",
     "prisma:migrate:deploy": "prisma migrate deploy",
+    "prisma:seed": "prisma db seed",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:cov": "vitest run --coverage",

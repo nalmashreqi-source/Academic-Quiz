@@ -11,12 +11,16 @@ import { AuthContext, type AuthContextValue } from './auth-context-instance';
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [token, setToken] = useState<string | null>(() => getStoredToken());
-  const [user, setUser] = useState<PublicUser | null>(null);
+  const [user, setUserState] = useState<PublicUser | null>(null);
 
   const logout = useCallback(() => {
     clearStoredToken();
     setToken(null);
-    setUser(null);
+    setUserState(null);
+  }, []);
+
+  const setUser = useCallback((nextUser: PublicUser) => {
+    setUserState(nextUser);
   }, []);
 
   useEffect(() => {
@@ -34,7 +38,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .me()
       .then((profile) => {
         if (active) {
-          setUser(profile);
+          setUserState(profile);
         }
       })
       .catch(() => {
@@ -52,14 +56,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const response = await authApi.login(payload);
     setStoredToken(response.accessToken);
     setToken(response.accessToken);
-    setUser(response.user);
+    setUserState(response.user);
   }, []);
 
   const register = useCallback(async (payload: RegisterPayload) => {
     const response = await authApi.register(payload);
     setStoredToken(response.accessToken);
     setToken(response.accessToken);
-    setUser(response.user);
+    setUserState(response.user);
   }, []);
 
   const isLoading = Boolean(token && !user);
@@ -72,9 +76,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       isAuthenticated: Boolean(token && user),
       login,
       register,
+      setUser,
       logout,
     }),
-    [user, token, isLoading, login, register, logout],
+    [user, token, isLoading, login, register, setUser, logout],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

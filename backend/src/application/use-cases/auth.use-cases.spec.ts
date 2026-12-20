@@ -30,7 +30,12 @@ function makeDeps() {
   const users: UserRepository = {
     findByEmail: vi.fn(),
     findById: vi.fn(),
+    findAll: vi.fn(),
     create: vi.fn(),
+    updateProfile: vi.fn(),
+    updatePassword: vi.fn(),
+    updateRole: vi.fn(),
+    updateStatus: vi.fn(),
   };
   const passwordHasher: PasswordHasher = {
     hash: vi.fn().mockResolvedValue('salt:hashed'),

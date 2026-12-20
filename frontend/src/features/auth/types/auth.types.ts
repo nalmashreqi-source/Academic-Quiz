@@ -26,3 +26,13 @@ export interface RegisterPayload {
   password: string;
   role: 'STUDENT' | 'INSTRUCTOR';
 }
+
+export interface UpdateProfilePayload {
+  fullName?: string;
+  email?: string;
+}
+
+export interface ChangePasswordPayload {
+  currentPassword: string;
+  newPassword: string;
+}

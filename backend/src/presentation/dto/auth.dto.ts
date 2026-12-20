@@ -38,3 +38,31 @@ export class LoginDto {
   @MinLength(1)
   password!: string;
 }
+
+export class UpdateProfileDto {
+  @ApiPropertyOptional({ example: 'Ahmad Ali Updated' })
+  @IsOptional()
+  @IsString()
+  @MinLength(2)
+  @MaxLength(120)
+  fullName?: string;
+
+  @ApiPropertyOptional({ example: 'ahmad.new@university.edu' })
+  @IsOptional()
+  @IsEmail()
+  @MaxLength(320)
+  email?: string;
+}
+
+export class ChangePasswordDto {
+  @ApiProperty({ example: 'OldPassword123!' })
+  @IsString()
+  @MinLength(1)
+  currentPassword!: string;
+
+  @ApiProperty({ example: 'NewStrongPassword123!', minLength: 8 })
+  @IsString()
+  @MinLength(8)
+  @MaxLength(128)
+  newPassword!: string;
+}

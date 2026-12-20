@@ -1,10 +1,13 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { LoginPage } from '../../features/auth/pages/login-page';
+import { ProfilePage } from '../../features/auth/pages/profile-page';
 import { RegisterPage } from '../../features/auth/pages/register-page';
+import { UsersPage } from '../../features/auth/pages/users-page';
 import { CourseDetailPage } from '../../features/courses/pages/course-detail-page';
 import { CoursesPage } from '../../features/courses/pages/courses-page';
 import { DashboardPage } from '../../features/dashboard/pages/dashboard-page';
 import { ProtectedRoute, PublicOnlyRoute } from './protected-route';
+import { RoleRoute } from './role-route';
 
 export function AppRouter() {
   return (
@@ -19,6 +22,11 @@ export function AppRouter() {
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/courses" element={<CoursesPage />} />
           <Route path="/courses/:courseId" element={<CourseDetailPage />} />
+          <Route path="/profile" element={<ProfilePage />} />
+
+          <Route element={<RoleRoute allowedRoles={['ADMIN']} />}>
+            <Route path="/users" element={<UsersPage />} />
+          </Route>
         </Route>
 
         <Route path="*" element={<Navigate to="/dashboard" replace />} />
