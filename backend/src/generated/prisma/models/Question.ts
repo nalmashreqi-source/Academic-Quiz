@@ -28,44 +28,44 @@ export type AggregateQuestion = {
 
 export type QuestionAvgAggregateOutputType = {
   id: number | null
-  examId: number | null
+  courseId: number | null
+  createdById: number | null
   points: number | null
-  position: number | null
 }
 
 export type QuestionSumAggregateOutputType = {
   id: number | null
-  examId: number | null
+  courseId: number | null
+  createdById: number | null
   points: number | null
-  position: number | null
 }
 
 export type QuestionMinAggregateOutputType = {
   id: number | null
-  examId: number | null
+  courseId: number | null
+  createdById: number | null
   text: string | null
   points: number | null
-  position: number | null
   createdAt: Date | null
   updatedAt: Date | null
 }
 
 export type QuestionMaxAggregateOutputType = {
   id: number | null
-  examId: number | null
+  courseId: number | null
+  createdById: number | null
   text: string | null
   points: number | null
-  position: number | null
   createdAt: Date | null
   updatedAt: Date | null
 }
 
 export type QuestionCountAggregateOutputType = {
   id: number
-  examId: number
+  courseId: number
+  createdById: number
   text: number
   points: number
-  position: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -74,44 +74,44 @@ export type QuestionCountAggregateOutputType = {
 
 export type QuestionAvgAggregateInputType = {
   id?: true
-  examId?: true
+  courseId?: true
+  createdById?: true
   points?: true
-  position?: true
 }
 
 export type QuestionSumAggregateInputType = {
   id?: true
-  examId?: true
+  courseId?: true
+  createdById?: true
   points?: true
-  position?: true
 }
 
 export type QuestionMinAggregateInputType = {
   id?: true
-  examId?: true
+  courseId?: true
+  createdById?: true
   text?: true
   points?: true
-  position?: true
   createdAt?: true
   updatedAt?: true
 }
 
 export type QuestionMaxAggregateInputType = {
   id?: true
-  examId?: true
+  courseId?: true
+  createdById?: true
   text?: true
   points?: true
-  position?: true
   createdAt?: true
   updatedAt?: true
 }
 
 export type QuestionCountAggregateInputType = {
   id?: true
-  examId?: true
+  courseId?: true
+  createdById?: true
   text?: true
   points?: true
-  position?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -205,10 +205,10 @@ export type QuestionGroupByArgs<ExtArgs extends runtime.Types.Extensions.Interna
 
 export type QuestionGroupByOutputType = {
   id: number
-  examId: number
+  courseId: number
+  createdById: number
   text: string
   points: number
-  position: number
   createdAt: Date
   updatedAt: Date
   _count: QuestionCountAggregateOutputType | null
@@ -238,53 +238,58 @@ export type QuestionWhereInput = {
   OR?: Prisma.QuestionWhereInput[]
   NOT?: Prisma.QuestionWhereInput | Prisma.QuestionWhereInput[]
   id?: Prisma.IntFilter<"Question"> | number
-  examId?: Prisma.IntFilter<"Question"> | number
+  courseId?: Prisma.IntFilter<"Question"> | number
+  createdById?: Prisma.IntFilter<"Question"> | number
   text?: Prisma.StringFilter<"Question"> | string
   points?: Prisma.IntFilter<"Question"> | number
-  position?: Prisma.IntFilter<"Question"> | number
   createdAt?: Prisma.DateTimeFilter<"Question"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Question"> | Date | string
-  exam?: Prisma.XOR<Prisma.ExamScalarRelationFilter, Prisma.ExamWhereInput>
+  course?: Prisma.XOR<Prisma.CourseScalarRelationFilter, Prisma.CourseWhereInput>
+  createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   choices?: Prisma.ChoiceListRelationFilter
+  examLinks?: Prisma.ExamQuestionListRelationFilter
   answers?: Prisma.AnswerListRelationFilter
 }
 
 export type QuestionOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  examId?: Prisma.SortOrder
+  courseId?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
   text?: Prisma.SortOrder
   points?: Prisma.SortOrder
-  position?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  exam?: Prisma.ExamOrderByWithRelationInput
+  course?: Prisma.CourseOrderByWithRelationInput
+  createdBy?: Prisma.UserOrderByWithRelationInput
   choices?: Prisma.ChoiceOrderByRelationAggregateInput
+  examLinks?: Prisma.ExamQuestionOrderByRelationAggregateInput
   answers?: Prisma.AnswerOrderByRelationAggregateInput
 }
 
 export type QuestionWhereUniqueInput = Prisma.AtLeast<{
   id?: number
-  examId_position?: Prisma.QuestionExamIdPositionCompoundUniqueInput
   AND?: Prisma.QuestionWhereInput | Prisma.QuestionWhereInput[]
   OR?: Prisma.QuestionWhereInput[]
   NOT?: Prisma.QuestionWhereInput | Prisma.QuestionWhereInput[]
-  examId?: Prisma.IntFilter<"Question"> | number
+  courseId?: Prisma.IntFilter<"Question"> | number
+  createdById?: Prisma.IntFilter<"Question"> | number
   text?: Prisma.StringFilter<"Question"> | string
   points?: Prisma.IntFilter<"Question"> | number
-  position?: Prisma.IntFilter<"Question"> | number
   createdAt?: Prisma.DateTimeFilter<"Question"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Question"> | Date | string
-  exam?: Prisma.XOR<Prisma.ExamScalarRelationFilter, Prisma.ExamWhereInput>
+  course?: Prisma.XOR<Prisma.CourseScalarRelationFilter, Prisma.CourseWhereInput>
+  createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   choices?: Prisma.ChoiceListRelationFilter
+  examLinks?: Prisma.ExamQuestionListRelationFilter
   answers?: Prisma.AnswerListRelationFilter
-}, "id" | "examId_position">
+}, "id">
 
 export type QuestionOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  examId?: Prisma.SortOrder
+  courseId?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
   text?: Prisma.SortOrder
   points?: Prisma.SortOrder
-  position?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.QuestionCountOrderByAggregateInput
@@ -299,10 +304,10 @@ export type QuestionScalarWhereWithAggregatesInput = {
   OR?: Prisma.QuestionScalarWhereWithAggregatesInput[]
   NOT?: Prisma.QuestionScalarWhereWithAggregatesInput | Prisma.QuestionScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Question"> | number
-  examId?: Prisma.IntWithAggregatesFilter<"Question"> | number
+  courseId?: Prisma.IntWithAggregatesFilter<"Question"> | number
+  createdById?: Prisma.IntWithAggregatesFilter<"Question"> | number
   text?: Prisma.StringWithAggregatesFilter<"Question"> | string
   points?: Prisma.IntWithAggregatesFilter<"Question"> | number
-  position?: Prisma.IntWithAggregatesFilter<"Question"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Question"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Question"> | Date | string
 }
@@ -310,55 +315,59 @@ export type QuestionScalarWhereWithAggregatesInput = {
 export type QuestionCreateInput = {
   text: string
   points?: number
-  position: number
   createdAt?: Date | string
   updatedAt?: Date | string
-  exam: Prisma.ExamCreateNestedOneWithoutQuestionsInput
+  course: Prisma.CourseCreateNestedOneWithoutQuestionsInput
+  createdBy: Prisma.UserCreateNestedOneWithoutQuestionsInput
   choices?: Prisma.ChoiceCreateNestedManyWithoutQuestionInput
+  examLinks?: Prisma.ExamQuestionCreateNestedManyWithoutQuestionInput
   answers?: Prisma.AnswerCreateNestedManyWithoutQuestionInput
 }
 
 export type QuestionUncheckedCreateInput = {
   id?: number
-  examId: number
+  courseId: number
+  createdById: number
   text: string
   points?: number
-  position: number
   createdAt?: Date | string
   updatedAt?: Date | string
   choices?: Prisma.ChoiceUncheckedCreateNestedManyWithoutQuestionInput
+  examLinks?: Prisma.ExamQuestionUncheckedCreateNestedManyWithoutQuestionInput
   answers?: Prisma.AnswerUncheckedCreateNestedManyWithoutQuestionInput
 }
 
 export type QuestionUpdateInput = {
   text?: Prisma.StringFieldUpdateOperationsInput | string
   points?: Prisma.IntFieldUpdateOperationsInput | number
-  position?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  exam?: Prisma.ExamUpdateOneRequiredWithoutQuestionsNestedInput
+  course?: Prisma.CourseUpdateOneRequiredWithoutQuestionsNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutQuestionsNestedInput
   choices?: Prisma.ChoiceUpdateManyWithoutQuestionNestedInput
+  examLinks?: Prisma.ExamQuestionUpdateManyWithoutQuestionNestedInput
   answers?: Prisma.AnswerUpdateManyWithoutQuestionNestedInput
 }
 
 export type QuestionUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  examId?: Prisma.IntFieldUpdateOperationsInput | number
+  courseId?: Prisma.IntFieldUpdateOperationsInput | number
+  createdById?: Prisma.IntFieldUpdateOperationsInput | number
   text?: Prisma.StringFieldUpdateOperationsInput | string
   points?: Prisma.IntFieldUpdateOperationsInput | number
-  position?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   choices?: Prisma.ChoiceUncheckedUpdateManyWithoutQuestionNestedInput
+  examLinks?: Prisma.ExamQuestionUncheckedUpdateManyWithoutQuestionNestedInput
   answers?: Prisma.AnswerUncheckedUpdateManyWithoutQuestionNestedInput
 }
 
 export type QuestionCreateManyInput = {
   id?: number
-  examId: number
+  courseId: number
+  createdById: number
   text: string
   points?: number
-  position: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -366,17 +375,16 @@ export type QuestionCreateManyInput = {
 export type QuestionUpdateManyMutationInput = {
   text?: Prisma.StringFieldUpdateOperationsInput | string
   points?: Prisma.IntFieldUpdateOperationsInput | number
-  position?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type QuestionUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  examId?: Prisma.IntFieldUpdateOperationsInput | number
+  courseId?: Prisma.IntFieldUpdateOperationsInput | number
+  createdById?: Prisma.IntFieldUpdateOperationsInput | number
   text?: Prisma.StringFieldUpdateOperationsInput | string
   points?: Prisma.IntFieldUpdateOperationsInput | number
-  position?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -391,53 +399,48 @@ export type QuestionOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type QuestionExamIdPositionCompoundUniqueInput = {
-  examId: number
-  position: number
-}
-
 export type QuestionCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  examId?: Prisma.SortOrder
+  courseId?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
   text?: Prisma.SortOrder
   points?: Prisma.SortOrder
-  position?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type QuestionAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  examId?: Prisma.SortOrder
+  courseId?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
   points?: Prisma.SortOrder
-  position?: Prisma.SortOrder
 }
 
 export type QuestionMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  examId?: Prisma.SortOrder
+  courseId?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
   text?: Prisma.SortOrder
   points?: Prisma.SortOrder
-  position?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type QuestionMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  examId?: Prisma.SortOrder
+  courseId?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
   text?: Prisma.SortOrder
   points?: Prisma.SortOrder
-  position?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type QuestionSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  examId?: Prisma.SortOrder
+  courseId?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
   points?: Prisma.SortOrder
-  position?: Prisma.SortOrder
 }
 
 export type QuestionScalarRelationFilter = {
@@ -445,45 +448,87 @@ export type QuestionScalarRelationFilter = {
   isNot?: Prisma.QuestionWhereInput
 }
 
-export type QuestionCreateNestedManyWithoutExamInput = {
-  create?: Prisma.XOR<Prisma.QuestionCreateWithoutExamInput, Prisma.QuestionUncheckedCreateWithoutExamInput> | Prisma.QuestionCreateWithoutExamInput[] | Prisma.QuestionUncheckedCreateWithoutExamInput[]
-  connectOrCreate?: Prisma.QuestionCreateOrConnectWithoutExamInput | Prisma.QuestionCreateOrConnectWithoutExamInput[]
-  createMany?: Prisma.QuestionCreateManyExamInputEnvelope
+export type QuestionCreateNestedManyWithoutCreatedByInput = {
+  create?: Prisma.XOR<Prisma.QuestionCreateWithoutCreatedByInput, Prisma.QuestionUncheckedCreateWithoutCreatedByInput> | Prisma.QuestionCreateWithoutCreatedByInput[] | Prisma.QuestionUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.QuestionCreateOrConnectWithoutCreatedByInput | Prisma.QuestionCreateOrConnectWithoutCreatedByInput[]
+  createMany?: Prisma.QuestionCreateManyCreatedByInputEnvelope
   connect?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[]
 }
 
-export type QuestionUncheckedCreateNestedManyWithoutExamInput = {
-  create?: Prisma.XOR<Prisma.QuestionCreateWithoutExamInput, Prisma.QuestionUncheckedCreateWithoutExamInput> | Prisma.QuestionCreateWithoutExamInput[] | Prisma.QuestionUncheckedCreateWithoutExamInput[]
-  connectOrCreate?: Prisma.QuestionCreateOrConnectWithoutExamInput | Prisma.QuestionCreateOrConnectWithoutExamInput[]
-  createMany?: Prisma.QuestionCreateManyExamInputEnvelope
+export type QuestionUncheckedCreateNestedManyWithoutCreatedByInput = {
+  create?: Prisma.XOR<Prisma.QuestionCreateWithoutCreatedByInput, Prisma.QuestionUncheckedCreateWithoutCreatedByInput> | Prisma.QuestionCreateWithoutCreatedByInput[] | Prisma.QuestionUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.QuestionCreateOrConnectWithoutCreatedByInput | Prisma.QuestionCreateOrConnectWithoutCreatedByInput[]
+  createMany?: Prisma.QuestionCreateManyCreatedByInputEnvelope
   connect?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[]
 }
 
-export type QuestionUpdateManyWithoutExamNestedInput = {
-  create?: Prisma.XOR<Prisma.QuestionCreateWithoutExamInput, Prisma.QuestionUncheckedCreateWithoutExamInput> | Prisma.QuestionCreateWithoutExamInput[] | Prisma.QuestionUncheckedCreateWithoutExamInput[]
-  connectOrCreate?: Prisma.QuestionCreateOrConnectWithoutExamInput | Prisma.QuestionCreateOrConnectWithoutExamInput[]
-  upsert?: Prisma.QuestionUpsertWithWhereUniqueWithoutExamInput | Prisma.QuestionUpsertWithWhereUniqueWithoutExamInput[]
-  createMany?: Prisma.QuestionCreateManyExamInputEnvelope
+export type QuestionUpdateManyWithoutCreatedByNestedInput = {
+  create?: Prisma.XOR<Prisma.QuestionCreateWithoutCreatedByInput, Prisma.QuestionUncheckedCreateWithoutCreatedByInput> | Prisma.QuestionCreateWithoutCreatedByInput[] | Prisma.QuestionUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.QuestionCreateOrConnectWithoutCreatedByInput | Prisma.QuestionCreateOrConnectWithoutCreatedByInput[]
+  upsert?: Prisma.QuestionUpsertWithWhereUniqueWithoutCreatedByInput | Prisma.QuestionUpsertWithWhereUniqueWithoutCreatedByInput[]
+  createMany?: Prisma.QuestionCreateManyCreatedByInputEnvelope
   set?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[]
   disconnect?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[]
   delete?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[]
   connect?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[]
-  update?: Prisma.QuestionUpdateWithWhereUniqueWithoutExamInput | Prisma.QuestionUpdateWithWhereUniqueWithoutExamInput[]
-  updateMany?: Prisma.QuestionUpdateManyWithWhereWithoutExamInput | Prisma.QuestionUpdateManyWithWhereWithoutExamInput[]
+  update?: Prisma.QuestionUpdateWithWhereUniqueWithoutCreatedByInput | Prisma.QuestionUpdateWithWhereUniqueWithoutCreatedByInput[]
+  updateMany?: Prisma.QuestionUpdateManyWithWhereWithoutCreatedByInput | Prisma.QuestionUpdateManyWithWhereWithoutCreatedByInput[]
   deleteMany?: Prisma.QuestionScalarWhereInput | Prisma.QuestionScalarWhereInput[]
 }
 
-export type QuestionUncheckedUpdateManyWithoutExamNestedInput = {
-  create?: Prisma.XOR<Prisma.QuestionCreateWithoutExamInput, Prisma.QuestionUncheckedCreateWithoutExamInput> | Prisma.QuestionCreateWithoutExamInput[] | Prisma.QuestionUncheckedCreateWithoutExamInput[]
-  connectOrCreate?: Prisma.QuestionCreateOrConnectWithoutExamInput | Prisma.QuestionCreateOrConnectWithoutExamInput[]
-  upsert?: Prisma.QuestionUpsertWithWhereUniqueWithoutExamInput | Prisma.QuestionUpsertWithWhereUniqueWithoutExamInput[]
-  createMany?: Prisma.QuestionCreateManyExamInputEnvelope
+export type QuestionUncheckedUpdateManyWithoutCreatedByNestedInput = {
+  create?: Prisma.XOR<Prisma.QuestionCreateWithoutCreatedByInput, Prisma.QuestionUncheckedCreateWithoutCreatedByInput> | Prisma.QuestionCreateWithoutCreatedByInput[] | Prisma.QuestionUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.QuestionCreateOrConnectWithoutCreatedByInput | Prisma.QuestionCreateOrConnectWithoutCreatedByInput[]
+  upsert?: Prisma.QuestionUpsertWithWhereUniqueWithoutCreatedByInput | Prisma.QuestionUpsertWithWhereUniqueWithoutCreatedByInput[]
+  createMany?: Prisma.QuestionCreateManyCreatedByInputEnvelope
   set?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[]
   disconnect?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[]
   delete?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[]
   connect?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[]
-  update?: Prisma.QuestionUpdateWithWhereUniqueWithoutExamInput | Prisma.QuestionUpdateWithWhereUniqueWithoutExamInput[]
-  updateMany?: Prisma.QuestionUpdateManyWithWhereWithoutExamInput | Prisma.QuestionUpdateManyWithWhereWithoutExamInput[]
+  update?: Prisma.QuestionUpdateWithWhereUniqueWithoutCreatedByInput | Prisma.QuestionUpdateWithWhereUniqueWithoutCreatedByInput[]
+  updateMany?: Prisma.QuestionUpdateManyWithWhereWithoutCreatedByInput | Prisma.QuestionUpdateManyWithWhereWithoutCreatedByInput[]
+  deleteMany?: Prisma.QuestionScalarWhereInput | Prisma.QuestionScalarWhereInput[]
+}
+
+export type QuestionCreateNestedManyWithoutCourseInput = {
+  create?: Prisma.XOR<Prisma.QuestionCreateWithoutCourseInput, Prisma.QuestionUncheckedCreateWithoutCourseInput> | Prisma.QuestionCreateWithoutCourseInput[] | Prisma.QuestionUncheckedCreateWithoutCourseInput[]
+  connectOrCreate?: Prisma.QuestionCreateOrConnectWithoutCourseInput | Prisma.QuestionCreateOrConnectWithoutCourseInput[]
+  createMany?: Prisma.QuestionCreateManyCourseInputEnvelope
+  connect?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[]
+}
+
+export type QuestionUncheckedCreateNestedManyWithoutCourseInput = {
+  create?: Prisma.XOR<Prisma.QuestionCreateWithoutCourseInput, Prisma.QuestionUncheckedCreateWithoutCourseInput> | Prisma.QuestionCreateWithoutCourseInput[] | Prisma.QuestionUncheckedCreateWithoutCourseInput[]
+  connectOrCreate?: Prisma.QuestionCreateOrConnectWithoutCourseInput | Prisma.QuestionCreateOrConnectWithoutCourseInput[]
+  createMany?: Prisma.QuestionCreateManyCourseInputEnvelope
+  connect?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[]
+}
+
+export type QuestionUpdateManyWithoutCourseNestedInput = {
+  create?: Prisma.XOR<Prisma.QuestionCreateWithoutCourseInput, Prisma.QuestionUncheckedCreateWithoutCourseInput> | Prisma.QuestionCreateWithoutCourseInput[] | Prisma.QuestionUncheckedCreateWithoutCourseInput[]
+  connectOrCreate?: Prisma.QuestionCreateOrConnectWithoutCourseInput | Prisma.QuestionCreateOrConnectWithoutCourseInput[]
+  upsert?: Prisma.QuestionUpsertWithWhereUniqueWithoutCourseInput | Prisma.QuestionUpsertWithWhereUniqueWithoutCourseInput[]
+  createMany?: Prisma.QuestionCreateManyCourseInputEnvelope
+  set?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[]
+  disconnect?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[]
+  delete?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[]
+  connect?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[]
+  update?: Prisma.QuestionUpdateWithWhereUniqueWithoutCourseInput | Prisma.QuestionUpdateWithWhereUniqueWithoutCourseInput[]
+  updateMany?: Prisma.QuestionUpdateManyWithWhereWithoutCourseInput | Prisma.QuestionUpdateManyWithWhereWithoutCourseInput[]
+  deleteMany?: Prisma.QuestionScalarWhereInput | Prisma.QuestionScalarWhereInput[]
+}
+
+export type QuestionUncheckedUpdateManyWithoutCourseNestedInput = {
+  create?: Prisma.XOR<Prisma.QuestionCreateWithoutCourseInput, Prisma.QuestionUncheckedCreateWithoutCourseInput> | Prisma.QuestionCreateWithoutCourseInput[] | Prisma.QuestionUncheckedCreateWithoutCourseInput[]
+  connectOrCreate?: Prisma.QuestionCreateOrConnectWithoutCourseInput | Prisma.QuestionCreateOrConnectWithoutCourseInput[]
+  upsert?: Prisma.QuestionUpsertWithWhereUniqueWithoutCourseInput | Prisma.QuestionUpsertWithWhereUniqueWithoutCourseInput[]
+  createMany?: Prisma.QuestionCreateManyCourseInputEnvelope
+  set?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[]
+  disconnect?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[]
+  delete?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[]
+  connect?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[]
+  update?: Prisma.QuestionUpdateWithWhereUniqueWithoutCourseInput | Prisma.QuestionUpdateWithWhereUniqueWithoutCourseInput[]
+  updateMany?: Prisma.QuestionUpdateManyWithWhereWithoutCourseInput | Prisma.QuestionUpdateManyWithWhereWithoutCourseInput[]
   deleteMany?: Prisma.QuestionScalarWhereInput | Prisma.QuestionScalarWhereInput[]
 }
 
@@ -501,6 +546,20 @@ export type QuestionUpdateOneRequiredWithoutChoicesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.QuestionUpdateToOneWithWhereWithoutChoicesInput, Prisma.QuestionUpdateWithoutChoicesInput>, Prisma.QuestionUncheckedUpdateWithoutChoicesInput>
 }
 
+export type QuestionCreateNestedOneWithoutExamLinksInput = {
+  create?: Prisma.XOR<Prisma.QuestionCreateWithoutExamLinksInput, Prisma.QuestionUncheckedCreateWithoutExamLinksInput>
+  connectOrCreate?: Prisma.QuestionCreateOrConnectWithoutExamLinksInput
+  connect?: Prisma.QuestionWhereUniqueInput
+}
+
+export type QuestionUpdateOneRequiredWithoutExamLinksNestedInput = {
+  create?: Prisma.XOR<Prisma.QuestionCreateWithoutExamLinksInput, Prisma.QuestionUncheckedCreateWithoutExamLinksInput>
+  connectOrCreate?: Prisma.QuestionCreateOrConnectWithoutExamLinksInput
+  upsert?: Prisma.QuestionUpsertWithoutExamLinksInput
+  connect?: Prisma.QuestionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.QuestionUpdateToOneWithWhereWithoutExamLinksInput, Prisma.QuestionUpdateWithoutExamLinksInput>, Prisma.QuestionUncheckedUpdateWithoutExamLinksInput>
+}
+
 export type QuestionCreateNestedOneWithoutAnswersInput = {
   create?: Prisma.XOR<Prisma.QuestionCreateWithoutAnswersInput, Prisma.QuestionUncheckedCreateWithoutAnswersInput>
   connectOrCreate?: Prisma.QuestionCreateOrConnectWithoutAnswersInput
@@ -515,51 +574,53 @@ export type QuestionUpdateOneRequiredWithoutAnswersNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.QuestionUpdateToOneWithWhereWithoutAnswersInput, Prisma.QuestionUpdateWithoutAnswersInput>, Prisma.QuestionUncheckedUpdateWithoutAnswersInput>
 }
 
-export type QuestionCreateWithoutExamInput = {
+export type QuestionCreateWithoutCreatedByInput = {
   text: string
   points?: number
-  position: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  course: Prisma.CourseCreateNestedOneWithoutQuestionsInput
   choices?: Prisma.ChoiceCreateNestedManyWithoutQuestionInput
+  examLinks?: Prisma.ExamQuestionCreateNestedManyWithoutQuestionInput
   answers?: Prisma.AnswerCreateNestedManyWithoutQuestionInput
 }
 
-export type QuestionUncheckedCreateWithoutExamInput = {
+export type QuestionUncheckedCreateWithoutCreatedByInput = {
   id?: number
+  courseId: number
   text: string
   points?: number
-  position: number
   createdAt?: Date | string
   updatedAt?: Date | string
   choices?: Prisma.ChoiceUncheckedCreateNestedManyWithoutQuestionInput
+  examLinks?: Prisma.ExamQuestionUncheckedCreateNestedManyWithoutQuestionInput
   answers?: Prisma.AnswerUncheckedCreateNestedManyWithoutQuestionInput
 }
 
-export type QuestionCreateOrConnectWithoutExamInput = {
+export type QuestionCreateOrConnectWithoutCreatedByInput = {
   where: Prisma.QuestionWhereUniqueInput
-  create: Prisma.XOR<Prisma.QuestionCreateWithoutExamInput, Prisma.QuestionUncheckedCreateWithoutExamInput>
+  create: Prisma.XOR<Prisma.QuestionCreateWithoutCreatedByInput, Prisma.QuestionUncheckedCreateWithoutCreatedByInput>
 }
 
-export type QuestionCreateManyExamInputEnvelope = {
-  data: Prisma.QuestionCreateManyExamInput | Prisma.QuestionCreateManyExamInput[]
+export type QuestionCreateManyCreatedByInputEnvelope = {
+  data: Prisma.QuestionCreateManyCreatedByInput | Prisma.QuestionCreateManyCreatedByInput[]
   skipDuplicates?: boolean
 }
 
-export type QuestionUpsertWithWhereUniqueWithoutExamInput = {
+export type QuestionUpsertWithWhereUniqueWithoutCreatedByInput = {
   where: Prisma.QuestionWhereUniqueInput
-  update: Prisma.XOR<Prisma.QuestionUpdateWithoutExamInput, Prisma.QuestionUncheckedUpdateWithoutExamInput>
-  create: Prisma.XOR<Prisma.QuestionCreateWithoutExamInput, Prisma.QuestionUncheckedCreateWithoutExamInput>
+  update: Prisma.XOR<Prisma.QuestionUpdateWithoutCreatedByInput, Prisma.QuestionUncheckedUpdateWithoutCreatedByInput>
+  create: Prisma.XOR<Prisma.QuestionCreateWithoutCreatedByInput, Prisma.QuestionUncheckedCreateWithoutCreatedByInput>
 }
 
-export type QuestionUpdateWithWhereUniqueWithoutExamInput = {
+export type QuestionUpdateWithWhereUniqueWithoutCreatedByInput = {
   where: Prisma.QuestionWhereUniqueInput
-  data: Prisma.XOR<Prisma.QuestionUpdateWithoutExamInput, Prisma.QuestionUncheckedUpdateWithoutExamInput>
+  data: Prisma.XOR<Prisma.QuestionUpdateWithoutCreatedByInput, Prisma.QuestionUncheckedUpdateWithoutCreatedByInput>
 }
 
-export type QuestionUpdateManyWithWhereWithoutExamInput = {
+export type QuestionUpdateManyWithWhereWithoutCreatedByInput = {
   where: Prisma.QuestionScalarWhereInput
-  data: Prisma.XOR<Prisma.QuestionUpdateManyMutationInput, Prisma.QuestionUncheckedUpdateManyWithoutExamInput>
+  data: Prisma.XOR<Prisma.QuestionUpdateManyMutationInput, Prisma.QuestionUncheckedUpdateManyWithoutCreatedByInput>
 }
 
 export type QuestionScalarWhereInput = {
@@ -567,32 +628,83 @@ export type QuestionScalarWhereInput = {
   OR?: Prisma.QuestionScalarWhereInput[]
   NOT?: Prisma.QuestionScalarWhereInput | Prisma.QuestionScalarWhereInput[]
   id?: Prisma.IntFilter<"Question"> | number
-  examId?: Prisma.IntFilter<"Question"> | number
+  courseId?: Prisma.IntFilter<"Question"> | number
+  createdById?: Prisma.IntFilter<"Question"> | number
   text?: Prisma.StringFilter<"Question"> | string
   points?: Prisma.IntFilter<"Question"> | number
-  position?: Prisma.IntFilter<"Question"> | number
   createdAt?: Prisma.DateTimeFilter<"Question"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Question"> | Date | string
+}
+
+export type QuestionCreateWithoutCourseInput = {
+  text: string
+  points?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  createdBy: Prisma.UserCreateNestedOneWithoutQuestionsInput
+  choices?: Prisma.ChoiceCreateNestedManyWithoutQuestionInput
+  examLinks?: Prisma.ExamQuestionCreateNestedManyWithoutQuestionInput
+  answers?: Prisma.AnswerCreateNestedManyWithoutQuestionInput
+}
+
+export type QuestionUncheckedCreateWithoutCourseInput = {
+  id?: number
+  createdById: number
+  text: string
+  points?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  choices?: Prisma.ChoiceUncheckedCreateNestedManyWithoutQuestionInput
+  examLinks?: Prisma.ExamQuestionUncheckedCreateNestedManyWithoutQuestionInput
+  answers?: Prisma.AnswerUncheckedCreateNestedManyWithoutQuestionInput
+}
+
+export type QuestionCreateOrConnectWithoutCourseInput = {
+  where: Prisma.QuestionWhereUniqueInput
+  create: Prisma.XOR<Prisma.QuestionCreateWithoutCourseInput, Prisma.QuestionUncheckedCreateWithoutCourseInput>
+}
+
+export type QuestionCreateManyCourseInputEnvelope = {
+  data: Prisma.QuestionCreateManyCourseInput | Prisma.QuestionCreateManyCourseInput[]
+  skipDuplicates?: boolean
+}
+
+export type QuestionUpsertWithWhereUniqueWithoutCourseInput = {
+  where: Prisma.QuestionWhereUniqueInput
+  update: Prisma.XOR<Prisma.QuestionUpdateWithoutCourseInput, Prisma.QuestionUncheckedUpdateWithoutCourseInput>
+  create: Prisma.XOR<Prisma.QuestionCreateWithoutCourseInput, Prisma.QuestionUncheckedCreateWithoutCourseInput>
+}
+
+export type QuestionUpdateWithWhereUniqueWithoutCourseInput = {
+  where: Prisma.QuestionWhereUniqueInput
+  data: Prisma.XOR<Prisma.QuestionUpdateWithoutCourseInput, Prisma.QuestionUncheckedUpdateWithoutCourseInput>
+}
+
+export type QuestionUpdateManyWithWhereWithoutCourseInput = {
+  where: Prisma.QuestionScalarWhereInput
+  data: Prisma.XOR<Prisma.QuestionUpdateManyMutationInput, Prisma.QuestionUncheckedUpdateManyWithoutCourseInput>
 }
 
 export type QuestionCreateWithoutChoicesInput = {
   text: string
   points?: number
-  position: number
   createdAt?: Date | string
   updatedAt?: Date | string
-  exam: Prisma.ExamCreateNestedOneWithoutQuestionsInput
+  course: Prisma.CourseCreateNestedOneWithoutQuestionsInput
+  createdBy: Prisma.UserCreateNestedOneWithoutQuestionsInput
+  examLinks?: Prisma.ExamQuestionCreateNestedManyWithoutQuestionInput
   answers?: Prisma.AnswerCreateNestedManyWithoutQuestionInput
 }
 
 export type QuestionUncheckedCreateWithoutChoicesInput = {
   id?: number
-  examId: number
+  courseId: number
+  createdById: number
   text: string
   points?: number
-  position: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  examLinks?: Prisma.ExamQuestionUncheckedCreateNestedManyWithoutQuestionInput
   answers?: Prisma.AnswerUncheckedCreateNestedManyWithoutQuestionInput
 }
 
@@ -615,43 +727,109 @@ export type QuestionUpdateToOneWithWhereWithoutChoicesInput = {
 export type QuestionUpdateWithoutChoicesInput = {
   text?: Prisma.StringFieldUpdateOperationsInput | string
   points?: Prisma.IntFieldUpdateOperationsInput | number
-  position?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  exam?: Prisma.ExamUpdateOneRequiredWithoutQuestionsNestedInput
+  course?: Prisma.CourseUpdateOneRequiredWithoutQuestionsNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutQuestionsNestedInput
+  examLinks?: Prisma.ExamQuestionUpdateManyWithoutQuestionNestedInput
   answers?: Prisma.AnswerUpdateManyWithoutQuestionNestedInput
 }
 
 export type QuestionUncheckedUpdateWithoutChoicesInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  examId?: Prisma.IntFieldUpdateOperationsInput | number
+  courseId?: Prisma.IntFieldUpdateOperationsInput | number
+  createdById?: Prisma.IntFieldUpdateOperationsInput | number
   text?: Prisma.StringFieldUpdateOperationsInput | string
   points?: Prisma.IntFieldUpdateOperationsInput | number
-  position?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  examLinks?: Prisma.ExamQuestionUncheckedUpdateManyWithoutQuestionNestedInput
+  answers?: Prisma.AnswerUncheckedUpdateManyWithoutQuestionNestedInput
+}
+
+export type QuestionCreateWithoutExamLinksInput = {
+  text: string
+  points?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  course: Prisma.CourseCreateNestedOneWithoutQuestionsInput
+  createdBy: Prisma.UserCreateNestedOneWithoutQuestionsInput
+  choices?: Prisma.ChoiceCreateNestedManyWithoutQuestionInput
+  answers?: Prisma.AnswerCreateNestedManyWithoutQuestionInput
+}
+
+export type QuestionUncheckedCreateWithoutExamLinksInput = {
+  id?: number
+  courseId: number
+  createdById: number
+  text: string
+  points?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  choices?: Prisma.ChoiceUncheckedCreateNestedManyWithoutQuestionInput
+  answers?: Prisma.AnswerUncheckedCreateNestedManyWithoutQuestionInput
+}
+
+export type QuestionCreateOrConnectWithoutExamLinksInput = {
+  where: Prisma.QuestionWhereUniqueInput
+  create: Prisma.XOR<Prisma.QuestionCreateWithoutExamLinksInput, Prisma.QuestionUncheckedCreateWithoutExamLinksInput>
+}
+
+export type QuestionUpsertWithoutExamLinksInput = {
+  update: Prisma.XOR<Prisma.QuestionUpdateWithoutExamLinksInput, Prisma.QuestionUncheckedUpdateWithoutExamLinksInput>
+  create: Prisma.XOR<Prisma.QuestionCreateWithoutExamLinksInput, Prisma.QuestionUncheckedCreateWithoutExamLinksInput>
+  where?: Prisma.QuestionWhereInput
+}
+
+export type QuestionUpdateToOneWithWhereWithoutExamLinksInput = {
+  where?: Prisma.QuestionWhereInput
+  data: Prisma.XOR<Prisma.QuestionUpdateWithoutExamLinksInput, Prisma.QuestionUncheckedUpdateWithoutExamLinksInput>
+}
+
+export type QuestionUpdateWithoutExamLinksInput = {
+  text?: Prisma.StringFieldUpdateOperationsInput | string
+  points?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  course?: Prisma.CourseUpdateOneRequiredWithoutQuestionsNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutQuestionsNestedInput
+  choices?: Prisma.ChoiceUpdateManyWithoutQuestionNestedInput
+  answers?: Prisma.AnswerUpdateManyWithoutQuestionNestedInput
+}
+
+export type QuestionUncheckedUpdateWithoutExamLinksInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  courseId?: Prisma.IntFieldUpdateOperationsInput | number
+  createdById?: Prisma.IntFieldUpdateOperationsInput | number
+  text?: Prisma.StringFieldUpdateOperationsInput | string
+  points?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  choices?: Prisma.ChoiceUncheckedUpdateManyWithoutQuestionNestedInput
   answers?: Prisma.AnswerUncheckedUpdateManyWithoutQuestionNestedInput
 }
 
 export type QuestionCreateWithoutAnswersInput = {
   text: string
   points?: number
-  position: number
   createdAt?: Date | string
   updatedAt?: Date | string
-  exam: Prisma.ExamCreateNestedOneWithoutQuestionsInput
+  course: Prisma.CourseCreateNestedOneWithoutQuestionsInput
+  createdBy: Prisma.UserCreateNestedOneWithoutQuestionsInput
   choices?: Prisma.ChoiceCreateNestedManyWithoutQuestionInput
+  examLinks?: Prisma.ExamQuestionCreateNestedManyWithoutQuestionInput
 }
 
 export type QuestionUncheckedCreateWithoutAnswersInput = {
   id?: number
-  examId: number
+  courseId: number
+  createdById: number
   text: string
   points?: number
-  position: number
   createdAt?: Date | string
   updatedAt?: Date | string
   choices?: Prisma.ChoiceUncheckedCreateNestedManyWithoutQuestionInput
+  examLinks?: Prisma.ExamQuestionUncheckedCreateNestedManyWithoutQuestionInput
 }
 
 export type QuestionCreateOrConnectWithoutAnswersInput = {
@@ -673,59 +851,104 @@ export type QuestionUpdateToOneWithWhereWithoutAnswersInput = {
 export type QuestionUpdateWithoutAnswersInput = {
   text?: Prisma.StringFieldUpdateOperationsInput | string
   points?: Prisma.IntFieldUpdateOperationsInput | number
-  position?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  exam?: Prisma.ExamUpdateOneRequiredWithoutQuestionsNestedInput
+  course?: Prisma.CourseUpdateOneRequiredWithoutQuestionsNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutQuestionsNestedInput
   choices?: Prisma.ChoiceUpdateManyWithoutQuestionNestedInput
+  examLinks?: Prisma.ExamQuestionUpdateManyWithoutQuestionNestedInput
 }
 
 export type QuestionUncheckedUpdateWithoutAnswersInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  examId?: Prisma.IntFieldUpdateOperationsInput | number
+  courseId?: Prisma.IntFieldUpdateOperationsInput | number
+  createdById?: Prisma.IntFieldUpdateOperationsInput | number
   text?: Prisma.StringFieldUpdateOperationsInput | string
   points?: Prisma.IntFieldUpdateOperationsInput | number
-  position?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   choices?: Prisma.ChoiceUncheckedUpdateManyWithoutQuestionNestedInput
+  examLinks?: Prisma.ExamQuestionUncheckedUpdateManyWithoutQuestionNestedInput
 }
 
-export type QuestionCreateManyExamInput = {
+export type QuestionCreateManyCreatedByInput = {
   id?: number
+  courseId: number
   text: string
   points?: number
-  position: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
-export type QuestionUpdateWithoutExamInput = {
+export type QuestionUpdateWithoutCreatedByInput = {
   text?: Prisma.StringFieldUpdateOperationsInput | string
   points?: Prisma.IntFieldUpdateOperationsInput | number
-  position?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  course?: Prisma.CourseUpdateOneRequiredWithoutQuestionsNestedInput
   choices?: Prisma.ChoiceUpdateManyWithoutQuestionNestedInput
+  examLinks?: Prisma.ExamQuestionUpdateManyWithoutQuestionNestedInput
   answers?: Prisma.AnswerUpdateManyWithoutQuestionNestedInput
 }
 
-export type QuestionUncheckedUpdateWithoutExamInput = {
+export type QuestionUncheckedUpdateWithoutCreatedByInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  courseId?: Prisma.IntFieldUpdateOperationsInput | number
   text?: Prisma.StringFieldUpdateOperationsInput | string
   points?: Prisma.IntFieldUpdateOperationsInput | number
-  position?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   choices?: Prisma.ChoiceUncheckedUpdateManyWithoutQuestionNestedInput
+  examLinks?: Prisma.ExamQuestionUncheckedUpdateManyWithoutQuestionNestedInput
   answers?: Prisma.AnswerUncheckedUpdateManyWithoutQuestionNestedInput
 }
 
-export type QuestionUncheckedUpdateManyWithoutExamInput = {
+export type QuestionUncheckedUpdateManyWithoutCreatedByInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  courseId?: Prisma.IntFieldUpdateOperationsInput | number
   text?: Prisma.StringFieldUpdateOperationsInput | string
   points?: Prisma.IntFieldUpdateOperationsInput | number
-  position?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type QuestionCreateManyCourseInput = {
+  id?: number
+  createdById: number
+  text: string
+  points?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type QuestionUpdateWithoutCourseInput = {
+  text?: Prisma.StringFieldUpdateOperationsInput | string
+  points?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutQuestionsNestedInput
+  choices?: Prisma.ChoiceUpdateManyWithoutQuestionNestedInput
+  examLinks?: Prisma.ExamQuestionUpdateManyWithoutQuestionNestedInput
+  answers?: Prisma.AnswerUpdateManyWithoutQuestionNestedInput
+}
+
+export type QuestionUncheckedUpdateWithoutCourseInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  createdById?: Prisma.IntFieldUpdateOperationsInput | number
+  text?: Prisma.StringFieldUpdateOperationsInput | string
+  points?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  choices?: Prisma.ChoiceUncheckedUpdateManyWithoutQuestionNestedInput
+  examLinks?: Prisma.ExamQuestionUncheckedUpdateManyWithoutQuestionNestedInput
+  answers?: Prisma.AnswerUncheckedUpdateManyWithoutQuestionNestedInput
+}
+
+export type QuestionUncheckedUpdateManyWithoutCourseInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  createdById?: Prisma.IntFieldUpdateOperationsInput | number
+  text?: Prisma.StringFieldUpdateOperationsInput | string
+  points?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -737,11 +960,13 @@ export type QuestionUncheckedUpdateManyWithoutExamInput = {
 
 export type QuestionCountOutputType = {
   choices: number
+  examLinks: number
   answers: number
 }
 
 export type QuestionCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   choices?: boolean | QuestionCountOutputTypeCountChoicesArgs
+  examLinks?: boolean | QuestionCountOutputTypeCountExamLinksArgs
   answers?: boolean | QuestionCountOutputTypeCountAnswersArgs
 }
 
@@ -765,6 +990,13 @@ export type QuestionCountOutputTypeCountChoicesArgs<ExtArgs extends runtime.Type
 /**
  * QuestionCountOutputType without action
  */
+export type QuestionCountOutputTypeCountExamLinksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ExamQuestionWhereInput
+}
+
+/**
+ * QuestionCountOutputType without action
+ */
 export type QuestionCountOutputTypeCountAnswersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.AnswerWhereInput
 }
@@ -772,77 +1004,87 @@ export type QuestionCountOutputTypeCountAnswersArgs<ExtArgs extends runtime.Type
 
 export type QuestionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  examId?: boolean
+  courseId?: boolean
+  createdById?: boolean
   text?: boolean
   points?: boolean
-  position?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  exam?: boolean | Prisma.ExamDefaultArgs<ExtArgs>
+  course?: boolean | Prisma.CourseDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   choices?: boolean | Prisma.Question$choicesArgs<ExtArgs>
+  examLinks?: boolean | Prisma.Question$examLinksArgs<ExtArgs>
   answers?: boolean | Prisma.Question$answersArgs<ExtArgs>
   _count?: boolean | Prisma.QuestionCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["question"]>
 
 export type QuestionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  examId?: boolean
+  courseId?: boolean
+  createdById?: boolean
   text?: boolean
   points?: boolean
-  position?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  exam?: boolean | Prisma.ExamDefaultArgs<ExtArgs>
+  course?: boolean | Prisma.CourseDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["question"]>
 
 export type QuestionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  examId?: boolean
+  courseId?: boolean
+  createdById?: boolean
   text?: boolean
   points?: boolean
-  position?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  exam?: boolean | Prisma.ExamDefaultArgs<ExtArgs>
+  course?: boolean | Prisma.CourseDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["question"]>
 
 export type QuestionSelectScalar = {
   id?: boolean
-  examId?: boolean
+  courseId?: boolean
+  createdById?: boolean
   text?: boolean
   points?: boolean
-  position?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type QuestionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "examId" | "text" | "points" | "position" | "createdAt" | "updatedAt", ExtArgs["result"]["question"]>
+export type QuestionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "courseId" | "createdById" | "text" | "points" | "createdAt" | "updatedAt", ExtArgs["result"]["question"]>
 export type QuestionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  exam?: boolean | Prisma.ExamDefaultArgs<ExtArgs>
+  course?: boolean | Prisma.CourseDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   choices?: boolean | Prisma.Question$choicesArgs<ExtArgs>
+  examLinks?: boolean | Prisma.Question$examLinksArgs<ExtArgs>
   answers?: boolean | Prisma.Question$answersArgs<ExtArgs>
   _count?: boolean | Prisma.QuestionCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type QuestionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  exam?: boolean | Prisma.ExamDefaultArgs<ExtArgs>
+  course?: boolean | Prisma.CourseDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 export type QuestionIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  exam?: boolean | Prisma.ExamDefaultArgs<ExtArgs>
+  course?: boolean | Prisma.CourseDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 
 export type $QuestionPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Question"
   objects: {
-    exam: Prisma.$ExamPayload<ExtArgs>
+    course: Prisma.$CoursePayload<ExtArgs>
+    createdBy: Prisma.$UserPayload<ExtArgs>
     choices: Prisma.$ChoicePayload<ExtArgs>[]
+    examLinks: Prisma.$ExamQuestionPayload<ExtArgs>[]
     answers: Prisma.$AnswerPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
-    examId: number
+    courseId: number
+    createdById: number
     text: string
     points: number
-    position: number
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["question"]>
@@ -1239,8 +1481,10 @@ readonly fields: QuestionFieldRefs;
  */
 export interface Prisma__QuestionClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  exam<T extends Prisma.ExamDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ExamDefaultArgs<ExtArgs>>): Prisma.Prisma__ExamClient<runtime.Types.Result.GetResult<Prisma.$ExamPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  course<T extends Prisma.CourseDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CourseDefaultArgs<ExtArgs>>): Prisma.Prisma__CourseClient<runtime.Types.Result.GetResult<Prisma.$CoursePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  createdBy<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   choices<T extends Prisma.Question$choicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Question$choicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  examLinks<T extends Prisma.Question$examLinksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Question$examLinksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExamQuestionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   answers<T extends Prisma.Question$answersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Question$answersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AnswerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1272,10 +1516,10 @@ export interface Prisma__QuestionClient<T, Null = never, ExtArgs extends runtime
  */
 export interface QuestionFieldRefs {
   readonly id: Prisma.FieldRef<"Question", 'Int'>
-  readonly examId: Prisma.FieldRef<"Question", 'Int'>
+  readonly courseId: Prisma.FieldRef<"Question", 'Int'>
+  readonly createdById: Prisma.FieldRef<"Question", 'Int'>
   readonly text: Prisma.FieldRef<"Question", 'String'>
   readonly points: Prisma.FieldRef<"Question", 'Int'>
-  readonly position: Prisma.FieldRef<"Question", 'Int'>
   readonly createdAt: Prisma.FieldRef<"Question", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Question", 'DateTime'>
 }
@@ -1700,6 +1944,30 @@ export type Question$choicesArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.ChoiceScalarFieldEnum | Prisma.ChoiceScalarFieldEnum[]
+}
+
+/**
+ * Question.examLinks
+ */
+export type Question$examLinksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ExamQuestion
+   */
+  select?: Prisma.ExamQuestionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ExamQuestion
+   */
+  omit?: Prisma.ExamQuestionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ExamQuestionInclude<ExtArgs> | null
+  where?: Prisma.ExamQuestionWhereInput
+  orderBy?: Prisma.ExamQuestionOrderByWithRelationInput | Prisma.ExamQuestionOrderByWithRelationInput[]
+  cursor?: Prisma.ExamQuestionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ExamQuestionScalarFieldEnum | Prisma.ExamQuestionScalarFieldEnum[]
 }
 
 /**

@@ -45,6 +45,8 @@ export type ResultMinAggregateOutputType = {
   attemptId: number | null
   score: number | null
   maxScore: number | null
+  isPublished: boolean | null
+  publishedAt: Date | null
   createdAt: Date | null
 }
 
@@ -53,6 +55,8 @@ export type ResultMaxAggregateOutputType = {
   attemptId: number | null
   score: number | null
   maxScore: number | null
+  isPublished: boolean | null
+  publishedAt: Date | null
   createdAt: Date | null
 }
 
@@ -61,6 +65,8 @@ export type ResultCountAggregateOutputType = {
   attemptId: number
   score: number
   maxScore: number
+  isPublished: number
+  publishedAt: number
   createdAt: number
   _all: number
 }
@@ -85,6 +91,8 @@ export type ResultMinAggregateInputType = {
   attemptId?: true
   score?: true
   maxScore?: true
+  isPublished?: true
+  publishedAt?: true
   createdAt?: true
 }
 
@@ -93,6 +101,8 @@ export type ResultMaxAggregateInputType = {
   attemptId?: true
   score?: true
   maxScore?: true
+  isPublished?: true
+  publishedAt?: true
   createdAt?: true
 }
 
@@ -101,6 +111,8 @@ export type ResultCountAggregateInputType = {
   attemptId?: true
   score?: true
   maxScore?: true
+  isPublished?: true
+  publishedAt?: true
   createdAt?: true
   _all?: true
 }
@@ -196,6 +208,8 @@ export type ResultGroupByOutputType = {
   attemptId: number
   score: number
   maxScore: number
+  isPublished: boolean
+  publishedAt: Date | null
   createdAt: Date
   _count: ResultCountAggregateOutputType | null
   _avg: ResultAvgAggregateOutputType | null
@@ -227,6 +241,8 @@ export type ResultWhereInput = {
   attemptId?: Prisma.IntFilter<"Result"> | number
   score?: Prisma.IntFilter<"Result"> | number
   maxScore?: Prisma.IntFilter<"Result"> | number
+  isPublished?: Prisma.BoolFilter<"Result"> | boolean
+  publishedAt?: Prisma.DateTimeNullableFilter<"Result"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Result"> | Date | string
   attempt?: Prisma.XOR<Prisma.AttemptScalarRelationFilter, Prisma.AttemptWhereInput>
 }
@@ -236,6 +252,8 @@ export type ResultOrderByWithRelationInput = {
   attemptId?: Prisma.SortOrder
   score?: Prisma.SortOrder
   maxScore?: Prisma.SortOrder
+  isPublished?: Prisma.SortOrder
+  publishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   attempt?: Prisma.AttemptOrderByWithRelationInput
 }
@@ -248,6 +266,8 @@ export type ResultWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.ResultWhereInput | Prisma.ResultWhereInput[]
   score?: Prisma.IntFilter<"Result"> | number
   maxScore?: Prisma.IntFilter<"Result"> | number
+  isPublished?: Prisma.BoolFilter<"Result"> | boolean
+  publishedAt?: Prisma.DateTimeNullableFilter<"Result"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Result"> | Date | string
   attempt?: Prisma.XOR<Prisma.AttemptScalarRelationFilter, Prisma.AttemptWhereInput>
 }, "id" | "attemptId">
@@ -257,6 +277,8 @@ export type ResultOrderByWithAggregationInput = {
   attemptId?: Prisma.SortOrder
   score?: Prisma.SortOrder
   maxScore?: Prisma.SortOrder
+  isPublished?: Prisma.SortOrder
+  publishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.ResultCountOrderByAggregateInput
   _avg?: Prisma.ResultAvgOrderByAggregateInput
@@ -273,12 +295,16 @@ export type ResultScalarWhereWithAggregatesInput = {
   attemptId?: Prisma.IntWithAggregatesFilter<"Result"> | number
   score?: Prisma.IntWithAggregatesFilter<"Result"> | number
   maxScore?: Prisma.IntWithAggregatesFilter<"Result"> | number
+  isPublished?: Prisma.BoolWithAggregatesFilter<"Result"> | boolean
+  publishedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Result"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Result"> | Date | string
 }
 
 export type ResultCreateInput = {
   score: number
   maxScore: number
+  isPublished?: boolean
+  publishedAt?: Date | string | null
   createdAt?: Date | string
   attempt: Prisma.AttemptCreateNestedOneWithoutResultInput
 }
@@ -288,12 +314,16 @@ export type ResultUncheckedCreateInput = {
   attemptId: number
   score: number
   maxScore: number
+  isPublished?: boolean
+  publishedAt?: Date | string | null
   createdAt?: Date | string
 }
 
 export type ResultUpdateInput = {
   score?: Prisma.IntFieldUpdateOperationsInput | number
   maxScore?: Prisma.IntFieldUpdateOperationsInput | number
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attempt?: Prisma.AttemptUpdateOneRequiredWithoutResultNestedInput
 }
@@ -303,6 +333,8 @@ export type ResultUncheckedUpdateInput = {
   attemptId?: Prisma.IntFieldUpdateOperationsInput | number
   score?: Prisma.IntFieldUpdateOperationsInput | number
   maxScore?: Prisma.IntFieldUpdateOperationsInput | number
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -311,12 +343,16 @@ export type ResultCreateManyInput = {
   attemptId: number
   score: number
   maxScore: number
+  isPublished?: boolean
+  publishedAt?: Date | string | null
   createdAt?: Date | string
 }
 
 export type ResultUpdateManyMutationInput = {
   score?: Prisma.IntFieldUpdateOperationsInput | number
   maxScore?: Prisma.IntFieldUpdateOperationsInput | number
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -325,6 +361,8 @@ export type ResultUncheckedUpdateManyInput = {
   attemptId?: Prisma.IntFieldUpdateOperationsInput | number
   score?: Prisma.IntFieldUpdateOperationsInput | number
   maxScore?: Prisma.IntFieldUpdateOperationsInput | number
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -338,6 +376,8 @@ export type ResultCountOrderByAggregateInput = {
   attemptId?: Prisma.SortOrder
   score?: Prisma.SortOrder
   maxScore?: Prisma.SortOrder
+  isPublished?: Prisma.SortOrder
+  publishedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -353,6 +393,8 @@ export type ResultMaxOrderByAggregateInput = {
   attemptId?: Prisma.SortOrder
   score?: Prisma.SortOrder
   maxScore?: Prisma.SortOrder
+  isPublished?: Prisma.SortOrder
+  publishedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -361,6 +403,8 @@ export type ResultMinOrderByAggregateInput = {
   attemptId?: Prisma.SortOrder
   score?: Prisma.SortOrder
   maxScore?: Prisma.SortOrder
+  isPublished?: Prisma.SortOrder
+  publishedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -406,6 +450,8 @@ export type ResultUncheckedUpdateOneWithoutAttemptNestedInput = {
 export type ResultCreateWithoutAttemptInput = {
   score: number
   maxScore: number
+  isPublished?: boolean
+  publishedAt?: Date | string | null
   createdAt?: Date | string
 }
 
@@ -413,6 +459,8 @@ export type ResultUncheckedCreateWithoutAttemptInput = {
   id?: number
   score: number
   maxScore: number
+  isPublished?: boolean
+  publishedAt?: Date | string | null
   createdAt?: Date | string
 }
 
@@ -435,6 +483,8 @@ export type ResultUpdateToOneWithWhereWithoutAttemptInput = {
 export type ResultUpdateWithoutAttemptInput = {
   score?: Prisma.IntFieldUpdateOperationsInput | number
   maxScore?: Prisma.IntFieldUpdateOperationsInput | number
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -442,6 +492,8 @@ export type ResultUncheckedUpdateWithoutAttemptInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   score?: Prisma.IntFieldUpdateOperationsInput | number
   maxScore?: Prisma.IntFieldUpdateOperationsInput | number
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -452,6 +504,8 @@ export type ResultSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   attemptId?: boolean
   score?: boolean
   maxScore?: boolean
+  isPublished?: boolean
+  publishedAt?: boolean
   createdAt?: boolean
   attempt?: boolean | Prisma.AttemptDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["result"]>
@@ -461,6 +515,8 @@ export type ResultSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   attemptId?: boolean
   score?: boolean
   maxScore?: boolean
+  isPublished?: boolean
+  publishedAt?: boolean
   createdAt?: boolean
   attempt?: boolean | Prisma.AttemptDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["result"]>
@@ -470,6 +526,8 @@ export type ResultSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   attemptId?: boolean
   score?: boolean
   maxScore?: boolean
+  isPublished?: boolean
+  publishedAt?: boolean
   createdAt?: boolean
   attempt?: boolean | Prisma.AttemptDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["result"]>
@@ -479,10 +537,12 @@ export type ResultSelectScalar = {
   attemptId?: boolean
   score?: boolean
   maxScore?: boolean
+  isPublished?: boolean
+  publishedAt?: boolean
   createdAt?: boolean
 }
 
-export type ResultOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "attemptId" | "score" | "maxScore" | "createdAt", ExtArgs["result"]["result"]>
+export type ResultOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "attemptId" | "score" | "maxScore" | "isPublished" | "publishedAt" | "createdAt", ExtArgs["result"]["result"]>
 export type ResultInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   attempt?: boolean | Prisma.AttemptDefaultArgs<ExtArgs>
 }
@@ -503,6 +563,8 @@ export type $ResultPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     attemptId: number
     score: number
     maxScore: number
+    isPublished: boolean
+    publishedAt: Date | null
     createdAt: Date
   }, ExtArgs["result"]["result"]>
   composites: {}
@@ -932,6 +994,8 @@ export interface ResultFieldRefs {
   readonly attemptId: Prisma.FieldRef<"Result", 'Int'>
   readonly score: Prisma.FieldRef<"Result", 'Int'>
   readonly maxScore: Prisma.FieldRef<"Result", 'Int'>
+  readonly isPublished: Prisma.FieldRef<"Result", 'Boolean'>
+  readonly publishedAt: Prisma.FieldRef<"Result", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Result", 'DateTime'>
 }
     

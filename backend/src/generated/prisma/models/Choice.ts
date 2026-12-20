@@ -474,10 +474,6 @@ export type ChoiceUncheckedUpdateManyWithoutQuestionNestedInput = {
   deleteMany?: Prisma.ChoiceScalarWhereInput | Prisma.ChoiceScalarWhereInput[]
 }
 
-export type BoolFieldUpdateOperationsInput = {
-  set?: boolean
-}
-
 export type ChoiceCreateNestedOneWithoutAnswersInput = {
   create?: Prisma.XOR<Prisma.ChoiceCreateWithoutAnswersInput, Prisma.ChoiceUncheckedCreateWithoutAnswersInput>
   connectOrCreate?: Prisma.ChoiceCreateOrConnectWithoutAnswersInput

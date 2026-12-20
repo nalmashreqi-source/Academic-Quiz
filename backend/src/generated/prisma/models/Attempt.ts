@@ -42,7 +42,9 @@ export type AttemptMinAggregateOutputType = {
   id: number | null
   examId: number | null
   studentId: number | null
+  status: $Enums.AttemptStatus | null
   startedAt: Date | null
+  expiresAt: Date | null
   submittedAt: Date | null
 }
 
@@ -50,7 +52,9 @@ export type AttemptMaxAggregateOutputType = {
   id: number | null
   examId: number | null
   studentId: number | null
+  status: $Enums.AttemptStatus | null
   startedAt: Date | null
+  expiresAt: Date | null
   submittedAt: Date | null
 }
 
@@ -58,7 +62,9 @@ export type AttemptCountAggregateOutputType = {
   id: number
   examId: number
   studentId: number
+  status: number
   startedAt: number
+  expiresAt: number
   submittedAt: number
   _all: number
 }
@@ -80,7 +86,9 @@ export type AttemptMinAggregateInputType = {
   id?: true
   examId?: true
   studentId?: true
+  status?: true
   startedAt?: true
+  expiresAt?: true
   submittedAt?: true
 }
 
@@ -88,7 +96,9 @@ export type AttemptMaxAggregateInputType = {
   id?: true
   examId?: true
   studentId?: true
+  status?: true
   startedAt?: true
+  expiresAt?: true
   submittedAt?: true
 }
 
@@ -96,7 +106,9 @@ export type AttemptCountAggregateInputType = {
   id?: true
   examId?: true
   studentId?: true
+  status?: true
   startedAt?: true
+  expiresAt?: true
   submittedAt?: true
   _all?: true
 }
@@ -191,7 +203,9 @@ export type AttemptGroupByOutputType = {
   id: number
   examId: number
   studentId: number
+  status: $Enums.AttemptStatus
   startedAt: Date
+  expiresAt: Date
   submittedAt: Date | null
   _count: AttemptCountAggregateOutputType | null
   _avg: AttemptAvgAggregateOutputType | null
@@ -222,7 +236,9 @@ export type AttemptWhereInput = {
   id?: Prisma.IntFilter<"Attempt"> | number
   examId?: Prisma.IntFilter<"Attempt"> | number
   studentId?: Prisma.IntFilter<"Attempt"> | number
+  status?: Prisma.EnumAttemptStatusFilter<"Attempt"> | $Enums.AttemptStatus
   startedAt?: Prisma.DateTimeFilter<"Attempt"> | Date | string
+  expiresAt?: Prisma.DateTimeFilter<"Attempt"> | Date | string
   submittedAt?: Prisma.DateTimeNullableFilter<"Attempt"> | Date | string | null
   exam?: Prisma.XOR<Prisma.ExamScalarRelationFilter, Prisma.ExamWhereInput>
   student?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -234,7 +250,9 @@ export type AttemptOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   examId?: Prisma.SortOrder
   studentId?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
+  expiresAt?: Prisma.SortOrder
   submittedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   exam?: Prisma.ExamOrderByWithRelationInput
   student?: Prisma.UserOrderByWithRelationInput
@@ -249,7 +267,9 @@ export type AttemptWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.AttemptWhereInput | Prisma.AttemptWhereInput[]
   examId?: Prisma.IntFilter<"Attempt"> | number
   studentId?: Prisma.IntFilter<"Attempt"> | number
+  status?: Prisma.EnumAttemptStatusFilter<"Attempt"> | $Enums.AttemptStatus
   startedAt?: Prisma.DateTimeFilter<"Attempt"> | Date | string
+  expiresAt?: Prisma.DateTimeFilter<"Attempt"> | Date | string
   submittedAt?: Prisma.DateTimeNullableFilter<"Attempt"> | Date | string | null
   exam?: Prisma.XOR<Prisma.ExamScalarRelationFilter, Prisma.ExamWhereInput>
   student?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -261,7 +281,9 @@ export type AttemptOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   examId?: Prisma.SortOrder
   studentId?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
+  expiresAt?: Prisma.SortOrder
   submittedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.AttemptCountOrderByAggregateInput
   _avg?: Prisma.AttemptAvgOrderByAggregateInput
@@ -277,12 +299,16 @@ export type AttemptScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"Attempt"> | number
   examId?: Prisma.IntWithAggregatesFilter<"Attempt"> | number
   studentId?: Prisma.IntWithAggregatesFilter<"Attempt"> | number
+  status?: Prisma.EnumAttemptStatusWithAggregatesFilter<"Attempt"> | $Enums.AttemptStatus
   startedAt?: Prisma.DateTimeWithAggregatesFilter<"Attempt"> | Date | string
+  expiresAt?: Prisma.DateTimeWithAggregatesFilter<"Attempt"> | Date | string
   submittedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Attempt"> | Date | string | null
 }
 
 export type AttemptCreateInput = {
+  status?: $Enums.AttemptStatus
   startedAt?: Date | string
+  expiresAt: Date | string
   submittedAt?: Date | string | null
   exam: Prisma.ExamCreateNestedOneWithoutAttemptsInput
   student: Prisma.UserCreateNestedOneWithoutAttemptsInput
@@ -294,14 +320,18 @@ export type AttemptUncheckedCreateInput = {
   id?: number
   examId: number
   studentId: number
+  status?: $Enums.AttemptStatus
   startedAt?: Date | string
+  expiresAt: Date | string
   submittedAt?: Date | string | null
   answers?: Prisma.AnswerUncheckedCreateNestedManyWithoutAttemptInput
   result?: Prisma.ResultUncheckedCreateNestedOneWithoutAttemptInput
 }
 
 export type AttemptUpdateInput = {
+  status?: Prisma.EnumAttemptStatusFieldUpdateOperationsInput | $Enums.AttemptStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   exam?: Prisma.ExamUpdateOneRequiredWithoutAttemptsNestedInput
   student?: Prisma.UserUpdateOneRequiredWithoutAttemptsNestedInput
@@ -313,7 +343,9 @@ export type AttemptUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   examId?: Prisma.IntFieldUpdateOperationsInput | number
   studentId?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumAttemptStatusFieldUpdateOperationsInput | $Enums.AttemptStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   answers?: Prisma.AnswerUncheckedUpdateManyWithoutAttemptNestedInput
   result?: Prisma.ResultUncheckedUpdateOneWithoutAttemptNestedInput
@@ -323,12 +355,16 @@ export type AttemptCreateManyInput = {
   id?: number
   examId: number
   studentId: number
+  status?: $Enums.AttemptStatus
   startedAt?: Date | string
+  expiresAt: Date | string
   submittedAt?: Date | string | null
 }
 
 export type AttemptUpdateManyMutationInput = {
+  status?: Prisma.EnumAttemptStatusFieldUpdateOperationsInput | $Enums.AttemptStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
@@ -336,7 +372,9 @@ export type AttemptUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   examId?: Prisma.IntFieldUpdateOperationsInput | number
   studentId?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumAttemptStatusFieldUpdateOperationsInput | $Enums.AttemptStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
@@ -354,7 +392,9 @@ export type AttemptCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   examId?: Prisma.SortOrder
   studentId?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
+  expiresAt?: Prisma.SortOrder
   submittedAt?: Prisma.SortOrder
 }
 
@@ -368,7 +408,9 @@ export type AttemptMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   examId?: Prisma.SortOrder
   studentId?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
+  expiresAt?: Prisma.SortOrder
   submittedAt?: Prisma.SortOrder
 }
 
@@ -376,7 +418,9 @@ export type AttemptMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   examId?: Prisma.SortOrder
   studentId?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
+  expiresAt?: Prisma.SortOrder
   submittedAt?: Prisma.SortOrder
 }
 
@@ -475,6 +519,10 @@ export type AttemptUncheckedUpdateManyWithoutExamNestedInput = {
   deleteMany?: Prisma.AttemptScalarWhereInput | Prisma.AttemptScalarWhereInput[]
 }
 
+export type EnumAttemptStatusFieldUpdateOperationsInput = {
+  set?: $Enums.AttemptStatus
+}
+
 export type AttemptCreateNestedOneWithoutAnswersInput = {
   create?: Prisma.XOR<Prisma.AttemptCreateWithoutAnswersInput, Prisma.AttemptUncheckedCreateWithoutAnswersInput>
   connectOrCreate?: Prisma.AttemptCreateOrConnectWithoutAnswersInput
@@ -504,7 +552,9 @@ export type AttemptUpdateOneRequiredWithoutResultNestedInput = {
 }
 
 export type AttemptCreateWithoutStudentInput = {
+  status?: $Enums.AttemptStatus
   startedAt?: Date | string
+  expiresAt: Date | string
   submittedAt?: Date | string | null
   exam: Prisma.ExamCreateNestedOneWithoutAttemptsInput
   answers?: Prisma.AnswerCreateNestedManyWithoutAttemptInput
@@ -514,7 +564,9 @@ export type AttemptCreateWithoutStudentInput = {
 export type AttemptUncheckedCreateWithoutStudentInput = {
   id?: number
   examId: number
+  status?: $Enums.AttemptStatus
   startedAt?: Date | string
+  expiresAt: Date | string
   submittedAt?: Date | string | null
   answers?: Prisma.AnswerUncheckedCreateNestedManyWithoutAttemptInput
   result?: Prisma.ResultUncheckedCreateNestedOneWithoutAttemptInput
@@ -553,12 +605,16 @@ export type AttemptScalarWhereInput = {
   id?: Prisma.IntFilter<"Attempt"> | number
   examId?: Prisma.IntFilter<"Attempt"> | number
   studentId?: Prisma.IntFilter<"Attempt"> | number
+  status?: Prisma.EnumAttemptStatusFilter<"Attempt"> | $Enums.AttemptStatus
   startedAt?: Prisma.DateTimeFilter<"Attempt"> | Date | string
+  expiresAt?: Prisma.DateTimeFilter<"Attempt"> | Date | string
   submittedAt?: Prisma.DateTimeNullableFilter<"Attempt"> | Date | string | null
 }
 
 export type AttemptCreateWithoutExamInput = {
+  status?: $Enums.AttemptStatus
   startedAt?: Date | string
+  expiresAt: Date | string
   submittedAt?: Date | string | null
   student: Prisma.UserCreateNestedOneWithoutAttemptsInput
   answers?: Prisma.AnswerCreateNestedManyWithoutAttemptInput
@@ -568,7 +624,9 @@ export type AttemptCreateWithoutExamInput = {
 export type AttemptUncheckedCreateWithoutExamInput = {
   id?: number
   studentId: number
+  status?: $Enums.AttemptStatus
   startedAt?: Date | string
+  expiresAt: Date | string
   submittedAt?: Date | string | null
   answers?: Prisma.AnswerUncheckedCreateNestedManyWithoutAttemptInput
   result?: Prisma.ResultUncheckedCreateNestedOneWithoutAttemptInput
@@ -601,7 +659,9 @@ export type AttemptUpdateManyWithWhereWithoutExamInput = {
 }
 
 export type AttemptCreateWithoutAnswersInput = {
+  status?: $Enums.AttemptStatus
   startedAt?: Date | string
+  expiresAt: Date | string
   submittedAt?: Date | string | null
   exam: Prisma.ExamCreateNestedOneWithoutAttemptsInput
   student: Prisma.UserCreateNestedOneWithoutAttemptsInput
@@ -612,7 +672,9 @@ export type AttemptUncheckedCreateWithoutAnswersInput = {
   id?: number
   examId: number
   studentId: number
+  status?: $Enums.AttemptStatus
   startedAt?: Date | string
+  expiresAt: Date | string
   submittedAt?: Date | string | null
   result?: Prisma.ResultUncheckedCreateNestedOneWithoutAttemptInput
 }
@@ -634,7 +696,9 @@ export type AttemptUpdateToOneWithWhereWithoutAnswersInput = {
 }
 
 export type AttemptUpdateWithoutAnswersInput = {
+  status?: Prisma.EnumAttemptStatusFieldUpdateOperationsInput | $Enums.AttemptStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   exam?: Prisma.ExamUpdateOneRequiredWithoutAttemptsNestedInput
   student?: Prisma.UserUpdateOneRequiredWithoutAttemptsNestedInput
@@ -645,13 +709,17 @@ export type AttemptUncheckedUpdateWithoutAnswersInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   examId?: Prisma.IntFieldUpdateOperationsInput | number
   studentId?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumAttemptStatusFieldUpdateOperationsInput | $Enums.AttemptStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   result?: Prisma.ResultUncheckedUpdateOneWithoutAttemptNestedInput
 }
 
 export type AttemptCreateWithoutResultInput = {
+  status?: $Enums.AttemptStatus
   startedAt?: Date | string
+  expiresAt: Date | string
   submittedAt?: Date | string | null
   exam: Prisma.ExamCreateNestedOneWithoutAttemptsInput
   student: Prisma.UserCreateNestedOneWithoutAttemptsInput
@@ -662,7 +730,9 @@ export type AttemptUncheckedCreateWithoutResultInput = {
   id?: number
   examId: number
   studentId: number
+  status?: $Enums.AttemptStatus
   startedAt?: Date | string
+  expiresAt: Date | string
   submittedAt?: Date | string | null
   answers?: Prisma.AnswerUncheckedCreateNestedManyWithoutAttemptInput
 }
@@ -684,7 +754,9 @@ export type AttemptUpdateToOneWithWhereWithoutResultInput = {
 }
 
 export type AttemptUpdateWithoutResultInput = {
+  status?: Prisma.EnumAttemptStatusFieldUpdateOperationsInput | $Enums.AttemptStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   exam?: Prisma.ExamUpdateOneRequiredWithoutAttemptsNestedInput
   student?: Prisma.UserUpdateOneRequiredWithoutAttemptsNestedInput
@@ -695,7 +767,9 @@ export type AttemptUncheckedUpdateWithoutResultInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   examId?: Prisma.IntFieldUpdateOperationsInput | number
   studentId?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumAttemptStatusFieldUpdateOperationsInput | $Enums.AttemptStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   answers?: Prisma.AnswerUncheckedUpdateManyWithoutAttemptNestedInput
 }
@@ -703,12 +777,16 @@ export type AttemptUncheckedUpdateWithoutResultInput = {
 export type AttemptCreateManyStudentInput = {
   id?: number
   examId: number
+  status?: $Enums.AttemptStatus
   startedAt?: Date | string
+  expiresAt: Date | string
   submittedAt?: Date | string | null
 }
 
 export type AttemptUpdateWithoutStudentInput = {
+  status?: Prisma.EnumAttemptStatusFieldUpdateOperationsInput | $Enums.AttemptStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   exam?: Prisma.ExamUpdateOneRequiredWithoutAttemptsNestedInput
   answers?: Prisma.AnswerUpdateManyWithoutAttemptNestedInput
@@ -718,7 +796,9 @@ export type AttemptUpdateWithoutStudentInput = {
 export type AttemptUncheckedUpdateWithoutStudentInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   examId?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumAttemptStatusFieldUpdateOperationsInput | $Enums.AttemptStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   answers?: Prisma.AnswerUncheckedUpdateManyWithoutAttemptNestedInput
   result?: Prisma.ResultUncheckedUpdateOneWithoutAttemptNestedInput
@@ -727,19 +807,25 @@ export type AttemptUncheckedUpdateWithoutStudentInput = {
 export type AttemptUncheckedUpdateManyWithoutStudentInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   examId?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumAttemptStatusFieldUpdateOperationsInput | $Enums.AttemptStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type AttemptCreateManyExamInput = {
   id?: number
   studentId: number
+  status?: $Enums.AttemptStatus
   startedAt?: Date | string
+  expiresAt: Date | string
   submittedAt?: Date | string | null
 }
 
 export type AttemptUpdateWithoutExamInput = {
+  status?: Prisma.EnumAttemptStatusFieldUpdateOperationsInput | $Enums.AttemptStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   student?: Prisma.UserUpdateOneRequiredWithoutAttemptsNestedInput
   answers?: Prisma.AnswerUpdateManyWithoutAttemptNestedInput
@@ -749,7 +835,9 @@ export type AttemptUpdateWithoutExamInput = {
 export type AttemptUncheckedUpdateWithoutExamInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   studentId?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumAttemptStatusFieldUpdateOperationsInput | $Enums.AttemptStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   answers?: Prisma.AnswerUncheckedUpdateManyWithoutAttemptNestedInput
   result?: Prisma.ResultUncheckedUpdateOneWithoutAttemptNestedInput
@@ -758,7 +846,9 @@ export type AttemptUncheckedUpdateWithoutExamInput = {
 export type AttemptUncheckedUpdateManyWithoutExamInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   studentId?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumAttemptStatusFieldUpdateOperationsInput | $Enums.AttemptStatus
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
@@ -797,7 +887,9 @@ export type AttemptSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   id?: boolean
   examId?: boolean
   studentId?: boolean
+  status?: boolean
   startedAt?: boolean
+  expiresAt?: boolean
   submittedAt?: boolean
   exam?: boolean | Prisma.ExamDefaultArgs<ExtArgs>
   student?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -810,7 +902,9 @@ export type AttemptSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   id?: boolean
   examId?: boolean
   studentId?: boolean
+  status?: boolean
   startedAt?: boolean
+  expiresAt?: boolean
   submittedAt?: boolean
   exam?: boolean | Prisma.ExamDefaultArgs<ExtArgs>
   student?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -820,7 +914,9 @@ export type AttemptSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   id?: boolean
   examId?: boolean
   studentId?: boolean
+  status?: boolean
   startedAt?: boolean
+  expiresAt?: boolean
   submittedAt?: boolean
   exam?: boolean | Prisma.ExamDefaultArgs<ExtArgs>
   student?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -830,11 +926,13 @@ export type AttemptSelectScalar = {
   id?: boolean
   examId?: boolean
   studentId?: boolean
+  status?: boolean
   startedAt?: boolean
+  expiresAt?: boolean
   submittedAt?: boolean
 }
 
-export type AttemptOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "examId" | "studentId" | "startedAt" | "submittedAt", ExtArgs["result"]["attempt"]>
+export type AttemptOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "examId" | "studentId" | "status" | "startedAt" | "expiresAt" | "submittedAt", ExtArgs["result"]["attempt"]>
 export type AttemptInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   exam?: boolean | Prisma.ExamDefaultArgs<ExtArgs>
   student?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -863,7 +961,9 @@ export type $AttemptPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     id: number
     examId: number
     studentId: number
+    status: $Enums.AttemptStatus
     startedAt: Date
+    expiresAt: Date
     submittedAt: Date | null
   }, ExtArgs["result"]["attempt"]>
   composites: {}
@@ -1295,7 +1395,9 @@ export interface AttemptFieldRefs {
   readonly id: Prisma.FieldRef<"Attempt", 'Int'>
   readonly examId: Prisma.FieldRef<"Attempt", 'Int'>
   readonly studentId: Prisma.FieldRef<"Attempt", 'Int'>
+  readonly status: Prisma.FieldRef<"Attempt", 'AttemptStatus'>
   readonly startedAt: Prisma.FieldRef<"Attempt", 'DateTime'>
+  readonly expiresAt: Prisma.FieldRef<"Attempt", 'DateTime'>
   readonly submittedAt: Prisma.FieldRef<"Attempt", 'DateTime'>
 }
     

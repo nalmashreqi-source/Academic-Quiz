@@ -46,6 +46,7 @@ export type AnswerMinAggregateOutputType = {
   questionId: number | null
   choiceId: number | null
   createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type AnswerMaxAggregateOutputType = {
@@ -54,6 +55,7 @@ export type AnswerMaxAggregateOutputType = {
   questionId: number | null
   choiceId: number | null
   createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type AnswerCountAggregateOutputType = {
@@ -62,6 +64,7 @@ export type AnswerCountAggregateOutputType = {
   questionId: number
   choiceId: number
   createdAt: number
+  updatedAt: number
   _all: number
 }
 
@@ -86,6 +89,7 @@ export type AnswerMinAggregateInputType = {
   questionId?: true
   choiceId?: true
   createdAt?: true
+  updatedAt?: true
 }
 
 export type AnswerMaxAggregateInputType = {
@@ -94,6 +98,7 @@ export type AnswerMaxAggregateInputType = {
   questionId?: true
   choiceId?: true
   createdAt?: true
+  updatedAt?: true
 }
 
 export type AnswerCountAggregateInputType = {
@@ -102,6 +107,7 @@ export type AnswerCountAggregateInputType = {
   questionId?: true
   choiceId?: true
   createdAt?: true
+  updatedAt?: true
   _all?: true
 }
 
@@ -197,6 +203,7 @@ export type AnswerGroupByOutputType = {
   questionId: number
   choiceId: number
   createdAt: Date
+  updatedAt: Date
   _count: AnswerCountAggregateOutputType | null
   _avg: AnswerAvgAggregateOutputType | null
   _sum: AnswerSumAggregateOutputType | null
@@ -228,6 +235,7 @@ export type AnswerWhereInput = {
   questionId?: Prisma.IntFilter<"Answer"> | number
   choiceId?: Prisma.IntFilter<"Answer"> | number
   createdAt?: Prisma.DateTimeFilter<"Answer"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Answer"> | Date | string
   attempt?: Prisma.XOR<Prisma.AttemptScalarRelationFilter, Prisma.AttemptWhereInput>
   question?: Prisma.XOR<Prisma.QuestionScalarRelationFilter, Prisma.QuestionWhereInput>
   choice?: Prisma.XOR<Prisma.ChoiceScalarRelationFilter, Prisma.ChoiceWhereInput>
@@ -239,6 +247,7 @@ export type AnswerOrderByWithRelationInput = {
   questionId?: Prisma.SortOrder
   choiceId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   attempt?: Prisma.AttemptOrderByWithRelationInput
   question?: Prisma.QuestionOrderByWithRelationInput
   choice?: Prisma.ChoiceOrderByWithRelationInput
@@ -254,6 +263,7 @@ export type AnswerWhereUniqueInput = Prisma.AtLeast<{
   questionId?: Prisma.IntFilter<"Answer"> | number
   choiceId?: Prisma.IntFilter<"Answer"> | number
   createdAt?: Prisma.DateTimeFilter<"Answer"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Answer"> | Date | string
   attempt?: Prisma.XOR<Prisma.AttemptScalarRelationFilter, Prisma.AttemptWhereInput>
   question?: Prisma.XOR<Prisma.QuestionScalarRelationFilter, Prisma.QuestionWhereInput>
   choice?: Prisma.XOR<Prisma.ChoiceScalarRelationFilter, Prisma.ChoiceWhereInput>
@@ -265,6 +275,7 @@ export type AnswerOrderByWithAggregationInput = {
   questionId?: Prisma.SortOrder
   choiceId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   _count?: Prisma.AnswerCountOrderByAggregateInput
   _avg?: Prisma.AnswerAvgOrderByAggregateInput
   _max?: Prisma.AnswerMaxOrderByAggregateInput
@@ -281,10 +292,12 @@ export type AnswerScalarWhereWithAggregatesInput = {
   questionId?: Prisma.IntWithAggregatesFilter<"Answer"> | number
   choiceId?: Prisma.IntWithAggregatesFilter<"Answer"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Answer"> | Date | string
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Answer"> | Date | string
 }
 
 export type AnswerCreateInput = {
   createdAt?: Date | string
+  updatedAt?: Date | string
   attempt: Prisma.AttemptCreateNestedOneWithoutAnswersInput
   question: Prisma.QuestionCreateNestedOneWithoutAnswersInput
   choice: Prisma.ChoiceCreateNestedOneWithoutAnswersInput
@@ -296,10 +309,12 @@ export type AnswerUncheckedCreateInput = {
   questionId: number
   choiceId: number
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type AnswerUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attempt?: Prisma.AttemptUpdateOneRequiredWithoutAnswersNestedInput
   question?: Prisma.QuestionUpdateOneRequiredWithoutAnswersNestedInput
   choice?: Prisma.ChoiceUpdateOneRequiredWithoutAnswersNestedInput
@@ -311,6 +326,7 @@ export type AnswerUncheckedUpdateInput = {
   questionId?: Prisma.IntFieldUpdateOperationsInput | number
   choiceId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type AnswerCreateManyInput = {
@@ -319,10 +335,12 @@ export type AnswerCreateManyInput = {
   questionId: number
   choiceId: number
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type AnswerUpdateManyMutationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type AnswerUncheckedUpdateManyInput = {
@@ -331,6 +349,7 @@ export type AnswerUncheckedUpdateManyInput = {
   questionId?: Prisma.IntFieldUpdateOperationsInput | number
   choiceId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type AnswerListRelationFilter = {
@@ -354,6 +373,7 @@ export type AnswerCountOrderByAggregateInput = {
   questionId?: Prisma.SortOrder
   choiceId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type AnswerAvgOrderByAggregateInput = {
@@ -369,6 +389,7 @@ export type AnswerMaxOrderByAggregateInput = {
   questionId?: Prisma.SortOrder
   choiceId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type AnswerMinOrderByAggregateInput = {
@@ -377,6 +398,7 @@ export type AnswerMinOrderByAggregateInput = {
   questionId?: Prisma.SortOrder
   choiceId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type AnswerSumOrderByAggregateInput = {
@@ -514,6 +536,7 @@ export type AnswerUncheckedUpdateManyWithoutAttemptNestedInput = {
 
 export type AnswerCreateWithoutQuestionInput = {
   createdAt?: Date | string
+  updatedAt?: Date | string
   attempt: Prisma.AttemptCreateNestedOneWithoutAnswersInput
   choice: Prisma.ChoiceCreateNestedOneWithoutAnswersInput
 }
@@ -523,6 +546,7 @@ export type AnswerUncheckedCreateWithoutQuestionInput = {
   attemptId: number
   choiceId: number
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type AnswerCreateOrConnectWithoutQuestionInput = {
@@ -560,10 +584,12 @@ export type AnswerScalarWhereInput = {
   questionId?: Prisma.IntFilter<"Answer"> | number
   choiceId?: Prisma.IntFilter<"Answer"> | number
   createdAt?: Prisma.DateTimeFilter<"Answer"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Answer"> | Date | string
 }
 
 export type AnswerCreateWithoutChoiceInput = {
   createdAt?: Date | string
+  updatedAt?: Date | string
   attempt: Prisma.AttemptCreateNestedOneWithoutAnswersInput
   question: Prisma.QuestionCreateNestedOneWithoutAnswersInput
 }
@@ -573,6 +599,7 @@ export type AnswerUncheckedCreateWithoutChoiceInput = {
   attemptId: number
   questionId: number
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type AnswerCreateOrConnectWithoutChoiceInput = {
@@ -603,6 +630,7 @@ export type AnswerUpdateManyWithWhereWithoutChoiceInput = {
 
 export type AnswerCreateWithoutAttemptInput = {
   createdAt?: Date | string
+  updatedAt?: Date | string
   question: Prisma.QuestionCreateNestedOneWithoutAnswersInput
   choice: Prisma.ChoiceCreateNestedOneWithoutAnswersInput
 }
@@ -612,6 +640,7 @@ export type AnswerUncheckedCreateWithoutAttemptInput = {
   questionId: number
   choiceId: number
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type AnswerCreateOrConnectWithoutAttemptInput = {
@@ -645,10 +674,12 @@ export type AnswerCreateManyQuestionInput = {
   attemptId: number
   choiceId: number
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type AnswerUpdateWithoutQuestionInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attempt?: Prisma.AttemptUpdateOneRequiredWithoutAnswersNestedInput
   choice?: Prisma.ChoiceUpdateOneRequiredWithoutAnswersNestedInput
 }
@@ -658,6 +689,7 @@ export type AnswerUncheckedUpdateWithoutQuestionInput = {
   attemptId?: Prisma.IntFieldUpdateOperationsInput | number
   choiceId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type AnswerUncheckedUpdateManyWithoutQuestionInput = {
@@ -665,6 +697,7 @@ export type AnswerUncheckedUpdateManyWithoutQuestionInput = {
   attemptId?: Prisma.IntFieldUpdateOperationsInput | number
   choiceId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type AnswerCreateManyChoiceInput = {
@@ -672,10 +705,12 @@ export type AnswerCreateManyChoiceInput = {
   attemptId: number
   questionId: number
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type AnswerUpdateWithoutChoiceInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attempt?: Prisma.AttemptUpdateOneRequiredWithoutAnswersNestedInput
   question?: Prisma.QuestionUpdateOneRequiredWithoutAnswersNestedInput
 }
@@ -685,6 +720,7 @@ export type AnswerUncheckedUpdateWithoutChoiceInput = {
   attemptId?: Prisma.IntFieldUpdateOperationsInput | number
   questionId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type AnswerUncheckedUpdateManyWithoutChoiceInput = {
@@ -692,6 +728,7 @@ export type AnswerUncheckedUpdateManyWithoutChoiceInput = {
   attemptId?: Prisma.IntFieldUpdateOperationsInput | number
   questionId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type AnswerCreateManyAttemptInput = {
@@ -699,10 +736,12 @@ export type AnswerCreateManyAttemptInput = {
   questionId: number
   choiceId: number
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type AnswerUpdateWithoutAttemptInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   question?: Prisma.QuestionUpdateOneRequiredWithoutAnswersNestedInput
   choice?: Prisma.ChoiceUpdateOneRequiredWithoutAnswersNestedInput
 }
@@ -712,6 +751,7 @@ export type AnswerUncheckedUpdateWithoutAttemptInput = {
   questionId?: Prisma.IntFieldUpdateOperationsInput | number
   choiceId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type AnswerUncheckedUpdateManyWithoutAttemptInput = {
@@ -719,6 +759,7 @@ export type AnswerUncheckedUpdateManyWithoutAttemptInput = {
   questionId?: Prisma.IntFieldUpdateOperationsInput | number
   choiceId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -729,6 +770,7 @@ export type AnswerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   questionId?: boolean
   choiceId?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
   attempt?: boolean | Prisma.AttemptDefaultArgs<ExtArgs>
   question?: boolean | Prisma.QuestionDefaultArgs<ExtArgs>
   choice?: boolean | Prisma.ChoiceDefaultArgs<ExtArgs>
@@ -740,6 +782,7 @@ export type AnswerSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   questionId?: boolean
   choiceId?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
   attempt?: boolean | Prisma.AttemptDefaultArgs<ExtArgs>
   question?: boolean | Prisma.QuestionDefaultArgs<ExtArgs>
   choice?: boolean | Prisma.ChoiceDefaultArgs<ExtArgs>
@@ -751,6 +794,7 @@ export type AnswerSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   questionId?: boolean
   choiceId?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
   attempt?: boolean | Prisma.AttemptDefaultArgs<ExtArgs>
   question?: boolean | Prisma.QuestionDefaultArgs<ExtArgs>
   choice?: boolean | Prisma.ChoiceDefaultArgs<ExtArgs>
@@ -762,9 +806,10 @@ export type AnswerSelectScalar = {
   questionId?: boolean
   choiceId?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
 }
 
-export type AnswerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "attemptId" | "questionId" | "choiceId" | "createdAt", ExtArgs["result"]["answer"]>
+export type AnswerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "attemptId" | "questionId" | "choiceId" | "createdAt" | "updatedAt", ExtArgs["result"]["answer"]>
 export type AnswerInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   attempt?: boolean | Prisma.AttemptDefaultArgs<ExtArgs>
   question?: boolean | Prisma.QuestionDefaultArgs<ExtArgs>
@@ -794,6 +839,7 @@ export type $AnswerPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     questionId: number
     choiceId: number
     createdAt: Date
+    updatedAt: Date
   }, ExtArgs["result"]["answer"]>
   composites: {}
 }
@@ -1225,6 +1271,7 @@ export interface AnswerFieldRefs {
   readonly questionId: Prisma.FieldRef<"Answer", 'Int'>
   readonly choiceId: Prisma.FieldRef<"Answer", 'Int'>
   readonly createdAt: Prisma.FieldRef<"Answer", 'DateTime'>
+  readonly updatedAt: Prisma.FieldRef<"Answer", 'DateTime'>
 }
     
 

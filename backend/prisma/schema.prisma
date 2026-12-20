@@ -13,21 +13,36 @@ enum UserRole {
   STUDENT
 }
 
+enum ExamStatus {
+  DRAFT
+  PUBLISHED
+  CLOSED
+}
+
+enum AttemptStatus {
+  IN_PROGRESS
+  SUBMITTED
+  EXPIRED
+}
+
 model User {
   id            Int            @id @default(autoincrement())
   email         String         @unique @db.VarChar(320)
   fullName      String         @db.VarChar(120)
   passwordHash  String
   role          UserRole       @default(STUDENT)
+  isActive      Boolean        @default(true)
   createdAt     DateTime       @default(now()) @db.Timestamptz(3)
   updatedAt     DateTime       @updatedAt @db.Timestamptz(3)
   taughtCourses Course[]       @relation("CourseInstructor")
   enrollments   Enrollment[]
+  questions     Question[]     @relation("QuestionAuthor")
   attempts      Attempt[]
 }
 
 model Course {
   id           Int          @id @default(autoincrement())
+  code         String       @unique @db.VarChar(32)
   title        String       @db.VarChar(160)
   description  String?
   instructorId Int
@@ -35,6 +50,7 @@ model Course {
   updatedAt    DateTime     @updatedAt @db.Timestamptz(3)
   instructor   User         @relation("CourseInstructor", fields: [instructorId], references: [id], onDelete: Restrict)
   enrollments  Enrollment[]
+  questions    Question[]
   exams        Exam[]
 
   @@index([instructorId, id])
@@ -52,65 +68,92 @@ model Enrollment {
   @@index([studentId, courseId])
 }
 
-model Exam {
-  id          Int        @id @default(autoincrement())
-  courseId    Int
-  title       String     @db.VarChar(160)
-  description String?
-  publishedAt DateTime?  @db.Timestamptz(3)
-  createdAt   DateTime   @default(now()) @db.Timestamptz(3)
-  updatedAt   DateTime   @updatedAt @db.Timestamptz(3)
-  course      Course     @relation(fields: [courseId], references: [id], onDelete: Cascade)
-  questions   Question[]
-  attempts    Attempt[]
-
-  @@index([courseId, publishedAt])
-}
-
 model Question {
-  id        Int      @id @default(autoincrement())
-  examId    Int
-  text      String
-  points    Int      @default(1)
-  position  Int
-  createdAt DateTime @default(now()) @db.Timestamptz(3)
-  updatedAt DateTime @updatedAt @db.Timestamptz(3)
-  exam      Exam     @relation(fields: [examId], references: [id], onDelete: Cascade)
-  choices   Choice[]
-  answers   Answer[]
+  id          Int            @id @default(autoincrement())
+  courseId    Int
+  createdById Int
+  text        String
+  points      Int            @default(1)
+  createdAt   DateTime       @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime       @updatedAt @db.Timestamptz(3)
+  course      Course         @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  createdBy   User           @relation("QuestionAuthor", fields: [createdById], references: [id], onDelete: Restrict)
+  choices     Choice[]
+  examLinks   ExamQuestion[]
+  answers     Answer[]
 
-  @@unique([examId, position])
-  @@index([examId, id])
+  @@index([courseId, id])
+  @@index([createdById, id])
 }
 
 model Choice {
-  id        Int        @id @default(autoincrement())
+  id         Int      @id @default(autoincrement())
   questionId Int
-  text      String
-  isCorrect Boolean    @default(false)
-  position  Int
-  createdAt DateTime   @default(now()) @db.Timestamptz(3)
-  updatedAt DateTime   @updatedAt @db.Timestamptz(3)
-  question  Question   @relation(fields: [questionId], references: [id], onDelete: Cascade)
-  answers   Answer[]
+  text       String
+  isCorrect  Boolean  @default(false)
+  position   Int
+  createdAt  DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt  DateTime @updatedAt @db.Timestamptz(3)
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  answers    Answer[]
 
   @@unique([questionId, position])
   @@index([questionId, id])
 }
 
+model Exam {
+  id                     Int            @id @default(autoincrement())
+  courseId               Int
+  title                  String         @db.VarChar(160)
+  description            String?
+  code                   String?        @unique @db.VarChar(16)
+  durationMinutes        Int
+  totalPoints            Int            @default(0)
+  status                 ExamStatus     @default(DRAFT)
+  startsAt               DateTime?      @db.Timestamptz(3)
+  endsAt                 DateTime?      @db.Timestamptz(3)
+  publishedAt            DateTime?      @db.Timestamptz(3)
+  maxAttempts            Int            @default(1)
+  showResultsImmediately Boolean        @default(false)
+  createdAt              DateTime       @default(now()) @db.Timestamptz(3)
+  updatedAt              DateTime       @updatedAt @db.Timestamptz(3)
+  course                 Course         @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  examQuestions          ExamQuestion[]
+  attempts               Attempt[]
+
+  @@index([courseId, status])
+  @@index([courseId, publishedAt])
+}
+
+model ExamQuestion {
+  id         Int      @id @default(autoincrement())
+  examId     Int
+  questionId Int
+  position   Int
+  points     Int
+  exam       Exam     @relation(fields: [examId], references: [id], onDelete: Cascade)
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Restrict)
+
+  @@unique([examId, questionId])
+  @@unique([examId, position])
+  @@index([questionId])
+}
+
 model Attempt {
-  id          Int       @id @default(autoincrement())
+  id          Int           @id @default(autoincrement())
   examId      Int
   studentId   Int
-  startedAt   DateTime  @default(now()) @db.Timestamptz(3)
-  submittedAt DateTime? @db.Timestamptz(3)
-  exam        Exam      @relation(fields: [examId], references: [id], onDelete: Cascade)
-  student     User      @relation(fields: [studentId], references: [id], onDelete: Restrict)
+  status      AttemptStatus @default(IN_PROGRESS)
+  startedAt   DateTime      @default(now()) @db.Timestamptz(3)
+  expiresAt   DateTime      @db.Timestamptz(3)
+  submittedAt DateTime?     @db.Timestamptz(3)
+  exam        Exam          @relation(fields: [examId], references: [id], onDelete: Cascade)
+  student     User          @relation(fields: [studentId], references: [id], onDelete: Restrict)
   answers     Answer[]
   result      Result?
 
   @@index([studentId, examId, startedAt])
-  @@index([examId, submittedAt])
+  @@index([examId, status])
 }
 
 model Answer {
@@ -119,6 +162,7 @@ model Answer {
   questionId Int
   choiceId   Int
   createdAt  DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt  DateTime @updatedAt @db.Timestamptz(3)
   attempt    Attempt  @relation(fields: [attemptId], references: [id], onDelete: Cascade)
   question   Question @relation(fields: [questionId], references: [id], onDelete: Restrict)
   choice     Choice   @relation(fields: [choiceId], references: [id], onDelete: Restrict)
@@ -128,10 +172,12 @@ model Answer {
 }
 
 model Result {
-  id        Int      @id @default(autoincrement())
-  attemptId Int      @unique
-  score     Int
-  maxScore  Int
-  createdAt DateTime @default(now()) @db.Timestamptz(3)
-  attempt   Attempt  @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  id          Int       @id @default(autoincrement())
+  attemptId   Int       @unique
+  score       Int
+  maxScore    Int
+  isPublished Boolean   @default(false)
+  publishedAt DateTime? @db.Timestamptz(3)
+  createdAt   DateTime  @default(now()) @db.Timestamptz(3)
+  attempt     Attempt   @relation(fields: [attemptId], references: [id], onDelete: Cascade)
 }

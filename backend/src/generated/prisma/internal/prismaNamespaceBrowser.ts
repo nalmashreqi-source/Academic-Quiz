@@ -54,9 +54,10 @@ export const ModelName = {
   User: 'User',
   Course: 'Course',
   Enrollment: 'Enrollment',
-  Exam: 'Exam',
   Question: 'Question',
   Choice: 'Choice',
+  Exam: 'Exam',
+  ExamQuestion: 'ExamQuestion',
   Attempt: 'Attempt',
   Answer: 'Answer',
   Result: 'Result'
@@ -84,6 +85,7 @@ export const UserScalarFieldEnum = {
   fullName: 'fullName',
   passwordHash: 'passwordHash',
   role: 'role',
+  isActive: 'isActive',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -93,6 +95,7 @@ export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof User
 
 export const CourseScalarFieldEnum = {
   id: 'id',
+  code: 'code',
   title: 'title',
   description: 'description',
   instructorId: 'instructorId',
@@ -113,25 +116,12 @@ export const EnrollmentScalarFieldEnum = {
 export type EnrollmentScalarFieldEnum = (typeof EnrollmentScalarFieldEnum)[keyof typeof EnrollmentScalarFieldEnum]
 
 
-export const ExamScalarFieldEnum = {
-  id: 'id',
-  courseId: 'courseId',
-  title: 'title',
-  description: 'description',
-  publishedAt: 'publishedAt',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type ExamScalarFieldEnum = (typeof ExamScalarFieldEnum)[keyof typeof ExamScalarFieldEnum]
-
-
 export const QuestionScalarFieldEnum = {
   id: 'id',
-  examId: 'examId',
+  courseId: 'courseId',
+  createdById: 'createdById',
   text: 'text',
   points: 'points',
-  position: 'position',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -152,11 +142,45 @@ export const ChoiceScalarFieldEnum = {
 export type ChoiceScalarFieldEnum = (typeof ChoiceScalarFieldEnum)[keyof typeof ChoiceScalarFieldEnum]
 
 
+export const ExamScalarFieldEnum = {
+  id: 'id',
+  courseId: 'courseId',
+  title: 'title',
+  description: 'description',
+  code: 'code',
+  durationMinutes: 'durationMinutes',
+  totalPoints: 'totalPoints',
+  status: 'status',
+  startsAt: 'startsAt',
+  endsAt: 'endsAt',
+  publishedAt: 'publishedAt',
+  maxAttempts: 'maxAttempts',
+  showResultsImmediately: 'showResultsImmediately',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ExamScalarFieldEnum = (typeof ExamScalarFieldEnum)[keyof typeof ExamScalarFieldEnum]
+
+
+export const ExamQuestionScalarFieldEnum = {
+  id: 'id',
+  examId: 'examId',
+  questionId: 'questionId',
+  position: 'position',
+  points: 'points'
+} as const
+
+export type ExamQuestionScalarFieldEnum = (typeof ExamQuestionScalarFieldEnum)[keyof typeof ExamQuestionScalarFieldEnum]
+
+
 export const AttemptScalarFieldEnum = {
   id: 'id',
   examId: 'examId',
   studentId: 'studentId',
+  status: 'status',
   startedAt: 'startedAt',
+  expiresAt: 'expiresAt',
   submittedAt: 'submittedAt'
 } as const
 
@@ -168,7 +192,8 @@ export const AnswerScalarFieldEnum = {
   attemptId: 'attemptId',
   questionId: 'questionId',
   choiceId: 'choiceId',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
 export type AnswerScalarFieldEnum = (typeof AnswerScalarFieldEnum)[keyof typeof AnswerScalarFieldEnum]
@@ -179,6 +204,8 @@ export const ResultScalarFieldEnum = {
   attemptId: 'attemptId',
   score: 'score',
   maxScore: 'maxScore',
+  isPublished: 'isPublished',
+  publishedAt: 'publishedAt',
   createdAt: 'createdAt'
 } as const
 

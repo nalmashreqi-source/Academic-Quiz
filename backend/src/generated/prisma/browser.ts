@@ -33,11 +33,6 @@ export type Course = Prisma.CourseModel
  */
 export type Enrollment = Prisma.EnrollmentModel
 /**
- * Model Exam
- * 
- */
-export type Exam = Prisma.ExamModel
-/**
  * Model Question
  * 
  */
@@ -47,6 +42,16 @@ export type Question = Prisma.QuestionModel
  * 
  */
 export type Choice = Prisma.ChoiceModel
+/**
+ * Model Exam
+ * 
+ */
+export type Exam = Prisma.ExamModel
+/**
+ * Model ExamQuestion
+ * 
+ */
+export type ExamQuestion = Prisma.ExamQuestionModel
 /**
  * Model Attempt
  * 
