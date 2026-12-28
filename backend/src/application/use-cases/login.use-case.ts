@@ -1,0 +1,48 @@
+import { Inject, Injectable } from '@nestjs/common';
+import { UnauthorizedDomainException } from '../../domain/exceptions/domain.exception.js';
+import { USER_REPOSITORY, type UserRepository } from '../../domain/interfaces/user.repository.js';
+import {
+  PASSWORD_HASHER,
+  type PasswordHasher,
+} from '../interfaces/password-hasher.interface.js';
+import { TOKEN_SERVICE, type TokenService } from '../interfaces/token-service.interface.js';
+import type { AuthResponse } from './register.use-case.js';
+
+export interface LoginCommand {
+  email: string;
+  password: string;
+}
+
+@Injectable()
+export class LoginUseCase {
+  constructor(
+    @Inject(USER_REPOSITORY) private readonly users: UserRepository,
+    @Inject(PASSWORD_HASHER) private readonly passwordHasher: PasswordHasher,
+    @Inject(TOKEN_SERVICE) private readonly tokenService: TokenService,
+  ) {}
+
+  async execute(command: LoginCommand): Promise<AuthResponse> {
+    const email = command.email.trim().toLowerCase();
+    const user = await this.users.findByEmail(email);
+    if (!user) {
+      throw new UnauthorizedDomainException('Invalid email or password');
+    }
+
+    const isPasswordValid = await this.passwordHasher.verify(command.password, user.passwordHash);
+    if (!isPasswordValid) {
+      throw new UnauthorizedDomainException('Invalid email or password');
+    }
+
+    if (!user.isActive) {
+      throw new UnauthorizedDomainException('Account is inactive');
+    }
+
+    const accessToken = await this.tokenService.signAccessToken({
+      sub: user.id,
+      email: user.email,
+      role: user.role,
+    });
+
+    return { accessToken, user: user.toPublic() };
+  }
+}
