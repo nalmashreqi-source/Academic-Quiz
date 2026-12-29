@@ -2,7 +2,6 @@ import type {
   Attempt,
   AttemptSessionView,
   AttemptStatus,
-  ExamSummaryForStudent,
 } from '../entities/attempt.entity.js';
 
 export const ATTEMPT_REPOSITORY = Symbol('ATTEMPT_REPOSITORY');
@@ -10,6 +9,7 @@ export const ATTEMPT_REPOSITORY = Symbol('ATTEMPT_REPOSITORY');
 export interface ExamAccessRecord {
   id: number;
   courseId: number;
+  groupId: number | null;
   courseCode: string;
   courseTitle: string;
   instructorId: number;
@@ -31,6 +31,7 @@ export interface CreateAttemptInput {
   studentId: number;
   startedAt: Date;
   expiresAt: Date;
+  maxAttempts: number;
 }
 
 export interface SaveAnswerInput {
@@ -63,13 +64,13 @@ export interface MonitoredAttemptRecord {
 }
 
 export interface AttemptRepository {
-  findAvailableExamsForStudent(studentId: number): Promise<ExamSummaryForStudent[]>;
-  findExamForStudentByCode(code: string, studentId: number): Promise<ExamAccessRecord | null>;
-  findExamForStudentById(examId: number, studentId: number): Promise<ExamAccessRecord | null>;
+  findCandidateExamsForStudent(studentId: number): Promise<ExamAccessRecord[]>;
+  findExamByCode(code: string): Promise<ExamAccessRecord | null>;
+  findExamById(examId: number): Promise<ExamAccessRecord | null>;
   countStudentAttempts(examId: number, studentId: number): Promise<number>;
   findActiveAttempt(examId: number, studentId: number): Promise<Attempt | null>;
   findAttemptById(attemptId: number): Promise<Attempt | null>;
-  createAttempt(input: CreateAttemptInput): Promise<Attempt>;
+  createOrResumeAttemptAtomic(input: CreateAttemptInput): Promise<Attempt | null>;
   getAttemptSession(attemptId: number, now: Date): Promise<AttemptSessionView | null>;
   isQuestionInExam(examId: number, questionId: number): Promise<boolean>;
   isChoiceInQuestion(questionId: number, choiceId: number): Promise<boolean>;

@@ -2,9 +2,7 @@ import { Injectable } from '@nestjs/common';
 import {
   Attempt,
   AttemptStatus,
-  ExamStatus,
   type AttemptSessionView,
-  type ExamSummaryForStudent,
 } from '../../domain/entities/attempt.entity.js';
 import type {
   AttemptRepository,
@@ -24,8 +22,7 @@ import { PrismaService } from '../database/prisma.service.js';
 export class PrismaAttemptRepository implements AttemptRepository {
   constructor(private readonly prisma: PrismaService) {}
 
-  async findAvailableExamsForStudent(studentId: number): Promise<ExamSummaryForStudent[]> {
-    const now = new Date();
+  async findCandidateExamsForStudent(studentId: number): Promise<ExamAccessRecord[]> {
     const exams = await this.prisma.exam.findMany({
       where: {
         status: 'PUBLISHED',
@@ -41,67 +38,38 @@ export class PrismaAttemptRepository implements AttemptRepository {
             id: true,
             code: true,
             title: true,
+            instructorId: true,
           },
         },
         _count: {
           select: { examQuestions: true },
         },
-        attempts: {
-          where: { studentId },
-          orderBy: { startedAt: 'desc' },
-        },
       },
       orderBy: [{ publishedAt: 'desc' }, { createdAt: 'desc' }],
     });
 
-    return exams.map((exam) => {
-      const attemptsUsed = exam.attempts.length;
-      const activeAttempt =
-        exam.attempts.find(
-          (a) => a.status === PrismaAttemptStatus.IN_PROGRESS && a.expiresAt.getTime() > now.getTime(),
-        ) ?? null;
-
-      let canStart = true;
-      let unavailableReason: string | null = null;
-
-      if (activeAttempt) {
-        canStart = true;
-      } else if (exam.startsAt && now.getTime() < exam.startsAt.getTime()) {
-        canStart = false;
-        unavailableReason = 'Exam has not started yet';
-      } else if (exam.endsAt && now.getTime() > exam.endsAt.getTime()) {
-        canStart = false;
-        unavailableReason = 'Exam time window has ended';
-      } else if (attemptsUsed >= exam.maxAttempts) {
-        canStart = false;
-        unavailableReason = 'Maximum number of attempts reached';
-      }
-
-      return {
-        id: exam.id,
-        courseId: exam.course.id,
-        courseCode: exam.course.code,
-        courseTitle: exam.course.title,
-        title: exam.title,
-        description: exam.description,
-        code: exam.code,
-        durationMinutes: exam.durationMinutes,
-        totalPoints: exam.totalPoints,
-        questionCount: exam._count.examQuestions,
-        status: exam.status as ExamStatus,
-        startsAt: exam.startsAt,
-        endsAt: exam.endsAt,
-        maxAttempts: exam.maxAttempts,
-        showResultsImmediately: exam.showResultsImmediately,
-        attemptsUsed,
-        activeAttemptId: activeAttempt ? activeAttempt.id : null,
-        canStart,
-        unavailableReason,
-      };
-    });
+    return exams.map((exam) => ({
+      id: exam.id,
+      courseId: exam.course.id,
+      groupId: exam.groupId,
+      courseCode: exam.course.code,
+      courseTitle: exam.course.title,
+      instructorId: exam.course.instructorId,
+      title: exam.title,
+      description: exam.description,
+      code: exam.code,
+      durationMinutes: exam.durationMinutes,
+      totalPoints: exam.totalPoints,
+      questionCount: exam._count.examQuestions,
+      status: exam.status,
+      startsAt: exam.startsAt,
+      endsAt: exam.endsAt,
+      maxAttempts: exam.maxAttempts,
+      showResultsImmediately: exam.showResultsImmediately,
+    }));
   }
 
-  async findExamForStudentByCode(code: string, studentId: number): Promise<ExamAccessRecord | null> {
+  async findExamByCode(code: string): Promise<ExamAccessRecord | null> {
     const exam = await this.prisma.exam.findFirst({
       where: {
         code: {
@@ -116,10 +84,6 @@ export class PrismaAttemptRepository implements AttemptRepository {
             code: true,
             title: true,
             instructorId: true,
-            enrollments: {
-              where: { studentId },
-              select: { id: true },
-            },
           },
         },
         _count: {
@@ -132,13 +96,10 @@ export class PrismaAttemptRepository implements AttemptRepository {
       return null;
     }
 
-    if (exam.course.enrollments.length === 0) {
-      return null;
-    }
-
     return {
       id: exam.id,
       courseId: exam.course.id,
+      groupId: exam.groupId,
       courseCode: exam.course.code,
       courseTitle: exam.course.title,
       instructorId: exam.course.instructorId,
@@ -156,7 +117,7 @@ export class PrismaAttemptRepository implements AttemptRepository {
     };
   }
 
-  async findExamForStudentById(examId: number, studentId: number): Promise<ExamAccessRecord | null> {
+  async findExamById(examId: number): Promise<ExamAccessRecord | null> {
     const exam = await this.prisma.exam.findUnique({
       where: { id: examId },
       include: {
@@ -166,10 +127,6 @@ export class PrismaAttemptRepository implements AttemptRepository {
             code: true,
             title: true,
             instructorId: true,
-            enrollments: {
-              where: { studentId },
-              select: { id: true },
-            },
           },
         },
         _count: {
@@ -178,13 +135,14 @@ export class PrismaAttemptRepository implements AttemptRepository {
       },
     });
 
-    if (!exam || exam.course.enrollments.length === 0) {
+    if (!exam) {
       return null;
     }
 
     return {
       id: exam.id,
       courseId: exam.course.id,
+      groupId: exam.groupId,
       courseCode: exam.course.code,
       courseTitle: exam.course.title,
       instructorId: exam.course.instructorId,
@@ -227,17 +185,44 @@ export class PrismaAttemptRepository implements AttemptRepository {
     return record ? this.toDomain(record) : null;
   }
 
-  async createAttempt(input: CreateAttemptInput): Promise<Attempt> {
-    const record = await this.prisma.attempt.create({
-      data: {
-        examId: input.examId,
-        studentId: input.studentId,
-        status: PrismaAttemptStatus.IN_PROGRESS,
-        startedAt: input.startedAt,
-        expiresAt: input.expiresAt,
-      },
+  async createOrResumeAttemptAtomic(input: CreateAttemptInput): Promise<Attempt | null> {
+    return this.prisma.$transaction(async (tx) => {
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(${input.examId}, ${input.studentId})`;
+
+      const existingActive = await tx.attempt.findFirst({
+        where: {
+          examId: input.examId,
+          studentId: input.studentId,
+          status: PrismaAttemptStatus.IN_PROGRESS,
+          expiresAt: { gt: input.startedAt },
+        },
+        orderBy: { startedAt: 'desc' },
+      });
+
+      if (existingActive) {
+        return this.toDomain(existingActive);
+      }
+
+      const usedCount = await tx.attempt.count({
+        where: { examId: input.examId, studentId: input.studentId },
+      });
+
+      if (usedCount >= input.maxAttempts) {
+        return null;
+      }
+
+      const created = await tx.attempt.create({
+        data: {
+          examId: input.examId,
+          studentId: input.studentId,
+          status: PrismaAttemptStatus.IN_PROGRESS,
+          startedAt: input.startedAt,
+          expiresAt: input.expiresAt,
+        },
+      });
+
+      return this.toDomain(created);
     });
-    return this.toDomain(record);
   }
 
   async getAttemptSession(attemptId: number, now: Date): Promise<AttemptSessionView | null> {

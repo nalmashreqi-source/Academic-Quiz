@@ -1,4 +1,4 @@
-import { ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsInt, IsOptional, IsString, MaxLength, Min, MinLength } from 'class-validator';
 
 export class JoinExamDto {
@@ -14,4 +14,16 @@ export class JoinExamDto {
   @IsInt()
   @Min(1)
   examId?: number;
+}
+
+export class SaveAnswerDto {
+  @ApiProperty({ example: 101 })
+  @IsInt()
+  @Min(1)
+  questionId!: number;
+
+  @ApiProperty({ example: 1001 })
+  @IsInt()
+  @Min(1)
+  choiceId!: number;
 }

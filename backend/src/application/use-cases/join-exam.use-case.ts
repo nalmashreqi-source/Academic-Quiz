@@ -14,6 +14,7 @@ import {
   type AttemptRepository,
   type ExamAccessRecord,
 } from '../../domain/interfaces/attempt.repository.js';
+import { ExamEligibilityService } from '../services/exam-eligibility.service.js';
 
 export interface JoinExamInput {
   studentId: number;
@@ -26,6 +27,7 @@ export class JoinExamUseCase {
   constructor(
     @Inject(ATTEMPT_REPOSITORY)
     private readonly attemptRepository: AttemptRepository,
+    private readonly examEligibilityService: ExamEligibilityService,
   ) {}
 
   async execute(input: JoinExamInput): Promise<ExamSummaryForStudent> {
@@ -34,12 +36,18 @@ export class JoinExamUseCase {
     }
 
     const exam: ExamAccessRecord | null = input.code
-      ? await this.attemptRepository.findExamForStudentByCode(input.code, input.studentId)
-      : await this.attemptRepository.findExamForStudentById(input.examId!, input.studentId);
+      ? await this.attemptRepository.findExamByCode(input.code)
+      : await this.attemptRepository.findExamById(input.examId!);
 
     if (!exam) {
-      throw new NotFoundDomainException('Exam not found or you are not enrolled in its course');
+      throw new NotFoundDomainException('Exam not found');
     }
+
+    await this.examEligibilityService.assertEligible({
+      courseId: exam.courseId,
+      studentId: input.studentId,
+      examGroupId: exam.groupId,
+    });
 
     if (exam.status !== ExamStatus.PUBLISHED) {
       throw new ForbiddenDomainException('This exam is not currently published');
