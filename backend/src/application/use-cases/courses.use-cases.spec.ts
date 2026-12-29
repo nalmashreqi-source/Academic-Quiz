@@ -60,6 +60,7 @@ function makeDeps() {
     create: vi.fn(),
     update: vi.fn(),
     delete: vi.fn(),
+    deleteIfNoAssessments: vi.fn(),
   };
   const enrollments: EnrollmentRepository = {
     findByCourseAndStudent: vi.fn(),
@@ -265,7 +266,7 @@ describe('Course & Enrollment use cases (FR-02, FR-03, NFR-04)', () => {
   });
 
   describe('DeleteCourseUseCase', () => {
-    it('deletes a course for owner instructor and admin', async () => {
+    it('deletes a course atomically for owner instructor and admin', async () => {
       const { courses } = makeDeps();
       vi.mocked(courses.findById).mockResolvedValue(makeCourse({ instructorId: 1 }));
       const useCase = new DeleteCourseUseCase(courses);
@@ -273,8 +274,8 @@ describe('Course & Enrollment use cases (FR-02, FR-03, NFR-04)', () => {
       await useCase.execute(10, 1, UserRole.INSTRUCTOR);
       await useCase.execute(10, 99, UserRole.ADMIN);
 
-      expect(courses.delete).toHaveBeenCalledTimes(2);
-      expect(courses.delete).toHaveBeenCalledWith(10);
+      expect(courses.deleteIfNoAssessments).toHaveBeenCalledTimes(2);
+      expect(courses.deleteIfNoAssessments).toHaveBeenCalledWith(10);
     });
 
     it('rejects deleting a missing course or by non-owner instructor/student', async () => {
@@ -293,41 +294,20 @@ describe('Course & Enrollment use cases (FR-02, FR-03, NFR-04)', () => {
       await expect(useCase.execute(10, 2, UserRole.STUDENT)).rejects.toBeInstanceOf(
         ForbiddenDomainException,
       );
-      expect(courses.delete).not.toHaveBeenCalled();
+      expect(courses.deleteIfNoAssessments).not.toHaveBeenCalled();
     });
 
-    it('blocks deleting a course that has linked exams, questions, or attempts', async () => {
+    it('propagates ConflictDomainException when atomic delete finds linked assessment data', async () => {
       const { courses } = makeDeps();
       vi.mocked(courses.findById).mockResolvedValue(makeCourse({ instructorId: 1 }));
+      vi.mocked(courses.deleteIfNoAssessments).mockRejectedValue(
+        new ConflictDomainException('Cannot delete course while it has 1 exam(s)'),
+      );
       const useCase = new DeleteCourseUseCase(courses);
 
-      vi.mocked(courses.countAssessmentDependencies).mockResolvedValue({
-        examsCount: 1,
-        questionsCount: 0,
-        attemptsCount: 0,
-      });
       await expect(useCase.execute(10, 1, UserRole.INSTRUCTOR)).rejects.toBeInstanceOf(
         ConflictDomainException,
       );
-
-      vi.mocked(courses.countAssessmentDependencies).mockResolvedValue({
-        examsCount: 0,
-        questionsCount: 3,
-        attemptsCount: 0,
-      });
-      await expect(useCase.execute(10, 1, UserRole.INSTRUCTOR)).rejects.toBeInstanceOf(
-        ConflictDomainException,
-      );
-
-      vi.mocked(courses.countAssessmentDependencies).mockResolvedValue({
-        examsCount: 0,
-        questionsCount: 0,
-        attemptsCount: 2,
-      });
-      await expect(useCase.execute(10, 99, UserRole.ADMIN)).rejects.toBeInstanceOf(
-        ConflictDomainException,
-      );
-      expect(courses.delete).not.toHaveBeenCalled();
     });
   });
 

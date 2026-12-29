@@ -62,7 +62,14 @@ export class ExamEligibilityService {
     input: ExamEligibilityInput,
   ): Promise<{ result: ExamEligibilityResult; enrollment: Enrollment | null }> {
     if (input.examGroupId !== null) {
-      // Fail closed if the exam references a group outside the given course.
+      // Fail closed if examGroupId is invalid or belongs to a different course.
+      if (
+        typeof input.examGroupId !== 'number' ||
+        !Number.isInteger(input.examGroupId) ||
+        input.examGroupId <= 0
+      ) {
+        return { result: { eligible: false, reason: 'GROUP_MISMATCH' }, enrollment: null };
+      }
       const group = await this.groups.findByCourseAndId(input.courseId, input.examGroupId);
       if (!group) {
         return { result: { eligible: false, reason: 'GROUP_MISMATCH' }, enrollment: null };

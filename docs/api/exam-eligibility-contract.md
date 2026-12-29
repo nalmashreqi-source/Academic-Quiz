@@ -54,3 +54,9 @@ await this.examEligibility.assertEligible({
 - `Exam.groupId` اختياري (`NULL` = لجميع طلاب المقرر).
 - `Enrollment.groupId` اختياري (طالب واحد في مجموعة واحدة كحد أقصى داخل المقرر).
 - مفتاح أجنبي مركّب `(groupId, courseId) -> Group(id, courseId)` مع `ON DELETE RESTRICT` يضمن منع ربط مجموعة بمقرر مختلف ومنع حذف مجموعة مرتبطة بطلاب أو اختبارات.
+
+## حدود المسؤولية مع موديول `Exams`
+تتحقق `ExamEligibilityService` فقط من التسجيل في المقرر ومطابقة المجموعة (مع Fail-Closed لأي `examGroupId` غير صالح أو خارج المقرر). يبقى على موديول `Exams` التحقق من:
+- حالة الاختبار (`PUBLISHED`) ونطاق الإتاحة الزمني (`startsAt` / `endsAt`).
+- سياسة عدد المحاولات (`maxAttempts`).
+- حالة حساب الطالب (`User.isActive`) على مستوى المصادقة/الدخول.

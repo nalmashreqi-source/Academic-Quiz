@@ -237,6 +237,20 @@ describe('Courses & Students HTTP Integration (in-memory repositories)', () => {
         }
         coursesStore.splice(index, 1);
       },
+      async deleteIfNoAssessments(id) {
+        const exists = coursesStore.some((c) => c.id === id);
+        if (!exists) {
+          throw new NotFoundDomainException('Course not found');
+        }
+        const deps = assessmentDepsByCourse.get(id);
+        if (deps && (deps.examsCount > 0 || deps.questionsCount > 0 || deps.attemptsCount > 0)) {
+          throw new ConflictDomainException(
+            `Cannot delete course while it has ${deps.examsCount} exam(s), ${deps.questionsCount} question(s), and ${deps.attemptsCount} attempt(s)`,
+          );
+        }
+        const index = coursesStore.findIndex((c) => c.id === id);
+        coursesStore.splice(index, 1);
+      },
     };
 
     const groupRepo: GroupRepository = {
