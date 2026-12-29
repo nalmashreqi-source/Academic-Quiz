@@ -50,10 +50,12 @@ function makeDeps() {
     findAll: vi.fn(),
     findByInstructor: vi.fn(),
     findByStudent: vi.fn(),
+    countAssessmentDependencies: vi.fn(),
     create: vi.fn(),
     update: vi.fn(),
     delete: vi.fn(),
-  };
+    deleteIfNoAssessments: vi.fn(),
+};
   const groups: GroupRepository = {
     findById: vi.fn(),
     findByCourseAndId: vi.fn(),
@@ -432,6 +434,15 @@ describe('Group use cases & ExamEligibilityService', () => {
       await expect(
         service.checkEligibility({ courseId: 10, studentId: 2, examGroupId: 999 }),
       ).resolves.toMatchObject({ eligible: false, reason: 'GROUP_MISMATCH' });
+
+      await expect(
+        service.checkEligibility({ courseId: 10, studentId: 2, examGroupId: 0 }),
+      ).resolves.toMatchObject({ eligible: false, reason: 'GROUP_MISMATCH' });
+
+      await expect(
+        service.checkEligibility({ courseId: 10, studentId: 2, examGroupId: -3 }),
+      ).resolves.toMatchObject({ eligible: false, reason: 'GROUP_MISMATCH' });
+      expect(groups.findByCourseAndId).toHaveBeenCalledTimes(1);
 
       vi.mocked(groups.findByCourseAndId).mockResolvedValue(makeGroup({ id: 100, courseId: 10 }));
       vi.mocked(enrollments.findByCourseAndStudent).mockResolvedValue(

@@ -29,6 +29,7 @@ export interface CourseRepository {
   create(data: CreateCourseInput): Promise<Course>;
   update(id: number, data: UpdateCourseInput): Promise<Course>;
   delete(id: number): Promise<void>;
+  deleteIfNoAssessments(id: number): Promise<void>;
 }
 
 export const COURSE_REPOSITORY = Symbol('COURSE_REPOSITORY');

@@ -1,7 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { UserRole } from '../../domain/enums/user-role.enum.js';
 import {
-  ConflictDomainException,
   ForbiddenDomainException,
   NotFoundDomainException,
 } from '../../domain/exceptions/domain.exception.js';
@@ -24,14 +23,6 @@ export class DeleteCourseUseCase {
       throw new ForbiddenDomainException('You do not have permission to delete this course');
     }
 
-    const { examsCount, questionsCount, attemptsCount } =
-      await this.courses.countAssessmentDependencies(course.id);
-    if (examsCount > 0 || questionsCount > 0 || attemptsCount > 0) {
-      throw new ConflictDomainException(
-        `Cannot delete course while it has ${examsCount} exam(s), ${questionsCount} question(s), and ${attemptsCount} attempt(s)`,
-      );
-    }
-
-    await this.courses.delete(course.id);
+    await this.courses.deleteIfNoAssessments(course.id);
   }
 }

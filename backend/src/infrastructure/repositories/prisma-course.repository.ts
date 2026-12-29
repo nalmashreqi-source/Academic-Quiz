@@ -29,7 +29,9 @@ export class PrismaCourseRepository implements CourseRepository {
   }
 
   async findAll(): Promise<Course[]> {
-    const records = await this.prisma.course.findMany({ orderBy: { createdAt: 'desc' } });
+    const records = await this.prisma.course.findMany({
+      orderBy: { createdAt: 'desc' },
+    });
     return records.map((record) => this.toDomain(record));
   }
 
@@ -49,7 +51,9 @@ export class PrismaCourseRepository implements CourseRepository {
     return records.map((record) => this.toDomain(record));
   }
 
-  async countAssessmentDependencies(courseId: number): Promise<CourseAssessmentDependencies> {
+  async countAssessmentDependencies(
+    courseId: number,
+  ): Promise<CourseAssessmentDependencies> {
     const [courseCounts, attemptsCount] = await Promise.all([
       this.prisma.course.findUnique({
         where: { id: courseId },
@@ -88,11 +92,15 @@ export class PrismaCourseRepository implements CourseRepository {
           instructorId: data.instructorId,
         },
       });
+
       return this.toDomain(record);
     } catch (error) {
       if (isPrismaErrorCode(error, 'P2002')) {
-        throw new ConflictDomainException(`Course code "${data.code}" is already in use`);
+        throw new ConflictDomainException(
+          `Course code "${data.code}" is already in use`,
+        );
       }
+
       throw error;
     }
   }
@@ -103,33 +111,109 @@ export class PrismaCourseRepository implements CourseRepository {
         where: { id },
         data,
       });
+
       return this.toDomain(record);
     } catch (error) {
       if (isPrismaErrorCode(error, 'P2002')) {
         const message = data.code
           ? `Course code "${data.code}" is already in use`
           : 'Course code is already in use';
+
         throw new ConflictDomainException(message);
       }
+
       if (isPrismaErrorCode(error, 'P2025')) {
         throw new NotFoundDomainException('Course not found');
       }
+
       throw error;
     }
   }
 
   async delete(id: number): Promise<void> {
     try {
-      await this.prisma.course.delete({ where: { id } });
+      await this.prisma.course.delete({
+        where: { id },
+      });
     } catch (error) {
       if (isPrismaErrorCode(error, 'P2003')) {
         throw new ConflictDomainException(
           'Cannot delete course while related records still exist',
         );
       }
+
       if (isPrismaErrorCode(error, 'P2025')) {
         throw new NotFoundDomainException('Course not found');
       }
+
+      throw error;
+    }
+  }
+
+  async deleteIfNoAssessments(id: number): Promise<void> {
+    try {
+      await this.prisma.$transaction(
+        async (tx) => {
+          // Lock the Course row to prevent concurrent deletion
+          // and assessment creation from causing data loss.
+          const lockedRows = await tx.$queryRaw<Array<{ id: number }>>`
+            SELECT id FROM "Course"
+            WHERE id = ${id}
+            FOR UPDATE
+          `;
+
+          if (lockedRows.length === 0) {
+            throw new NotFoundDomainException('Course not found');
+          }
+
+          const examsCount = await tx.exam.count({
+            where: { courseId: id },
+          });
+
+          const questionsCount = await tx.question.count({
+            where: { courseId: id },
+          });
+
+          const attemptsCount = await tx.attempt.count({
+            where: { exam: { courseId: id } },
+          });
+
+          if (
+            examsCount > 0 ||
+            questionsCount > 0 ||
+            attemptsCount > 0
+          ) {
+            throw new ConflictDomainException(
+              `Cannot delete course while it has ${examsCount} exam(s), ${questionsCount} question(s), and ${attemptsCount} attempt(s)`,
+            );
+          }
+
+          await tx.course.delete({
+            where: { id },
+          });
+        },
+        {
+          isolationLevel: 'ReadCommitted',
+        },
+      );
+    } catch (error) {
+      if (
+        error instanceof ConflictDomainException ||
+        error instanceof NotFoundDomainException
+      ) {
+        throw error;
+      }
+
+      if (isPrismaErrorCode(error, 'P2003')) {
+        throw new ConflictDomainException(
+          'Cannot delete course while related records still exist',
+        );
+      }
+
+      if (isPrismaErrorCode(error, 'P2025')) {
+        throw new NotFoundDomainException('Course not found');
+      }
+
       throw error;
     }
   }

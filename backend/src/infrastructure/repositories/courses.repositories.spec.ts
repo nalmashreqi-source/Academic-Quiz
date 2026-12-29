@@ -119,4 +119,25 @@ describe('Prisma course & enrollment repository error mapping', () => {
       repo.create({ code: 'CS301', title: 'SE II', description: null, instructorId: 1 }),
     ).rejects.toBe(unexpected);
   });
+
+  it('deleteIfNoAssessments locks the course row and blocks deletion when assessments exist', async () => {
+    const tx = {
+      $queryRaw: vi.fn().mockResolvedValueOnce([]).mockResolvedValue([{ id: 10 }]),
+      exam: { count: vi.fn().mockResolvedValueOnce(1).mockResolvedValue(0) },
+      question: { count: vi.fn().mockResolvedValue(0) },
+      attempt: { count: vi.fn().mockResolvedValue(0) },
+      course: { delete: vi.fn().mockResolvedValue(undefined) },
+    };
+    const prisma = {
+      $transaction: vi.fn(async (callback: (client: typeof tx) => Promise<void>) => callback(tx)),
+    } as unknown as PrismaService;
+    const repo = new PrismaCourseRepository(prisma);
+
+    await expect(repo.deleteIfNoAssessments(999)).rejects.toBeInstanceOf(NotFoundDomainException);
+    await expect(repo.deleteIfNoAssessments(10)).rejects.toBeInstanceOf(ConflictDomainException);
+    expect(tx.course.delete).not.toHaveBeenCalled();
+
+    await expect(repo.deleteIfNoAssessments(10)).resolves.toBeUndefined();
+    expect(tx.course.delete).toHaveBeenCalledWith({ where: { id: 10 } });
+  });
 });

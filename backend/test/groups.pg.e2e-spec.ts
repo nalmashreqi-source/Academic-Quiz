@@ -365,4 +365,79 @@ describePg('PostgreSQL Groups Constraints & Eligibility (local academia_quiz_fat
       deleteCourseUseCase.execute(fixture.courseAId, fixture.instructorId, UserRole.INSTRUCTOR),
     ).resolves.toBeUndefined();
   });
+
+  it('prevents silent cascade deletion when deleting a course concurrently with exam creation', async () => {
+    let releaseExamCommit!: () => void;
+    const examInserted = new Promise<void>((resolve) => {
+      releaseExamCommit = resolve;
+    });
+    let commitExam!: () => void;
+    const readyToCommit = new Promise<void>((resolve) => {
+      commitExam = resolve;
+    });
+
+    const examTx = prisma.$transaction(async (tx) => {
+      const created = await tx.exam.create({
+        data: {
+          courseId: fixture.courseAId,
+          title: 'Concurrent Exam',
+          durationMinutes: 30,
+        },
+      });
+      fixture.examIds.push(created.id);
+      releaseExamCommit();
+      await readyToCommit;
+      return created;
+    });
+
+    await examInserted;
+    const deletePromise = deleteCourseUseCase.execute(
+      fixture.courseAId,
+      fixture.instructorId,
+      UserRole.INSTRUCTOR,
+    );
+
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    commitExam();
+
+    await examTx;
+    await expect(deletePromise).rejects.toBeInstanceOf(ConflictDomainException);
+
+    // Both the course and the newly committed exam must still exist.
+    const remainingCourse = await prisma.course.findUnique({ where: { id: fixture.courseAId } });
+    const remainingExams = await prisma.exam.count({ where: { courseId: fixture.courseAId } });
+    expect(remainingCourse).not.toBeNull();
+    expect(remainingExams).toBe(1);
+  });
+
+  it('maintains data integrity when racing course deletion against question creation', async () => {
+    const [deleteResult, questionResult] = await Promise.allSettled([
+      deleteCourseUseCase.execute(fixture.courseAId, fixture.instructorId, UserRole.INSTRUCTOR),
+      prisma.question.create({
+        data: {
+          courseId: fixture.courseAId,
+          createdById: fixture.instructorId,
+          text: 'Concurrent Question',
+          points: 1,
+        },
+      }),
+    ]);
+
+    if (questionResult.status === 'fulfilled') {
+      fixture.questionIds.push(questionResult.value.id);
+      expect(deleteResult.status).toBe('rejected');
+      expect((deleteResult as PromiseRejectedResult).reason).toBeInstanceOf(
+        ConflictDomainException,
+      );
+      const remainingQuestion = await prisma.question.findUnique({
+        where: { id: questionResult.value.id },
+      });
+      expect(remainingQuestion).not.toBeNull();
+    } else {
+      expect(deleteResult.status).toBe('fulfilled');
+      expect(questionResult.reason).toMatchObject({ code: 'P2003' });
+      const remainingCourse = await prisma.course.findUnique({ where: { id: fixture.courseAId } });
+      expect(remainingCourse).toBeNull();
+    }
+  });
 });
