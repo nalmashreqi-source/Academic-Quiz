@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+﻿import { useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useAuth } from '../../features/auth/hooks/use-auth';
 import { ROLE_LABELS, getInitials } from '../../features/auth/utils/auth-error-messages';
@@ -32,9 +32,14 @@ const ROUTE_TITLES: Array<{ match: (path: string) => boolean; title: string; sub
     subtitle: 'إدارة المجموعات والطلاب المسجلين',
   },
   {
-    match: (p) => p === '/exams' || p.startsWith('/exams/'),
-    title: 'إدارة الاختبارات',
-    subtitle: 'إنشاء الاختبارات وجدولتها ونشرها',
+    match: (p) => p.startsWith('/exams') || p.startsWith('/attempts'),
+    title: 'الاختبارات والمحاولات',
+    subtitle: 'أداء الاختبارات والمتابعة الفورية',
+  },
+  {
+    match: (p) => p.startsWith('/results'),
+    title: 'النتائج والتقارير',
+    subtitle: 'استعراض الدرجات وسجل المحاولات',
   },
   {
     match: (p) => p === '/users',
@@ -74,6 +79,25 @@ function CoursesIcon() {
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
       <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
       <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+    </svg>
+  );
+}
+
+function ExamsIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+      <path d="M9 11l3 3L22 4" />
+      <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+    </svg>
+  );
+}
+
+function ResultsIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+      <line x1="18" y1="20" x2="18" y2="10" />
+      <line x1="12" y1="20" x2="12" y2="4" />
+      <line x1="6" y1="20" x2="6" y2="14" />
     </svg>
   );
 }
@@ -143,7 +167,12 @@ export function AppHeader() {
       label: isStaff ? 'المقررات والطلاب' : 'مقرراتي الدراسية',
       icon: <CoursesIcon />,
     },
-    ...(user.role === 'INSTRUCTOR' ? [{ to: '/exams', label: 'الاختبارات', icon: <CoursesIcon /> }] : []),
+    ...(user.role === 'STUDENT'
+      ? [
+          { to: '/exams/join', label: 'الاختبارات المتاحة', icon: <ExamsIcon /> },
+          { to: '/results/history', label: 'نتائجي ومحاولاتي', icon: <ResultsIcon /> },
+        ]
+      : []),
   ];
 
   const managementNav: NavItem[] = [
