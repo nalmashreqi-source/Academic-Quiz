@@ -38,6 +38,7 @@ model User {
   enrollments   Enrollment[]
   questions     Question[]     @relation("QuestionAuthor")
   attempts      Attempt[]
+  learningFiles LearningFile[]
 }
 
 model Course {
@@ -53,6 +54,7 @@ model Course {
   enrollments  Enrollment[]
   questions    Question[]
   exams        Exam[]
+  learningFiles LearningFile[]
 
   @@index([instructorId, id])
 }
@@ -204,4 +206,20 @@ model Result {
   publishedAt DateTime? @db.Timestamptz(3)
   createdAt   DateTime  @default(now()) @db.Timestamptz(3)
   attempt     Attempt   @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+}
+
+model LearningFile {
+  id           Int      @id @default(autoincrement())
+  courseId     Int
+  uploadedById Int
+  displayName  String   @db.VarChar(255)
+  storageKey   String   @unique @db.VarChar(512)
+  mimeType     String   @db.VarChar(128)
+  sizeBytes    Int
+  createdAt    DateTime @default(now()) @db.Timestamptz(3)
+  course       Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  uploadedBy   User     @relation(fields: [uploadedById], references: [id], onDelete: Restrict)
+
+  @@index([courseId, createdAt])
+  @@index([uploadedById, createdAt])
 }

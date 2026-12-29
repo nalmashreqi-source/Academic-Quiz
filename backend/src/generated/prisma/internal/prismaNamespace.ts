@@ -407,7 +407,8 @@ export const ModelName = {
   ExamQuestion: 'ExamQuestion',
   Attempt: 'Attempt',
   Answer: 'Answer',
-  Result: 'Result'
+  Result: 'Result',
+  LearningFile: 'LearningFile'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -423,7 +424,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "course" | "group" | "enrollment" | "question" | "choice" | "exam" | "examQuestion" | "attempt" | "answer" | "result"
+    modelProps: "user" | "course" | "group" | "enrollment" | "question" | "choice" | "exam" | "examQuestion" | "attempt" | "answer" | "result" | "learningFile"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1241,6 +1242,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    LearningFile: {
+      payload: Prisma.$LearningFilePayload<ExtArgs>
+      fields: Prisma.LearningFileFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LearningFileFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningFilePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LearningFileFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningFilePayload>
+        }
+        findFirst: {
+          args: Prisma.LearningFileFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningFilePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LearningFileFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningFilePayload>
+        }
+        findMany: {
+          args: Prisma.LearningFileFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningFilePayload>[]
+        }
+        create: {
+          args: Prisma.LearningFileCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningFilePayload>
+        }
+        createMany: {
+          args: Prisma.LearningFileCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LearningFileCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningFilePayload>[]
+        }
+        delete: {
+          args: Prisma.LearningFileDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningFilePayload>
+        }
+        update: {
+          args: Prisma.LearningFileUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningFilePayload>
+        }
+        deleteMany: {
+          args: Prisma.LearningFileDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LearningFileUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LearningFileUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningFilePayload>[]
+        }
+        upsert: {
+          args: Prisma.LearningFileUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningFilePayload>
+        }
+        aggregate: {
+          args: Prisma.LearningFileAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLearningFile>
+        }
+        groupBy: {
+          args: Prisma.LearningFileGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LearningFileGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LearningFileCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LearningFileCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1425,6 +1500,20 @@ export const ResultScalarFieldEnum = {
 } as const
 
 export type ResultScalarFieldEnum = (typeof ResultScalarFieldEnum)[keyof typeof ResultScalarFieldEnum]
+
+
+export const LearningFileScalarFieldEnum = {
+  id: 'id',
+  courseId: 'courseId',
+  uploadedById: 'uploadedById',
+  displayName: 'displayName',
+  storageKey: 'storageKey',
+  mimeType: 'mimeType',
+  sizeBytes: 'sizeBytes',
+  createdAt: 'createdAt'
+} as const
+
+export type LearningFileScalarFieldEnum = (typeof LearningFileScalarFieldEnum)[keyof typeof LearningFileScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1723,6 +1812,7 @@ export type GlobalOmitConfig = {
   attempt?: Prisma.AttemptOmit
   answer?: Prisma.AnswerOmit
   result?: Prisma.ResultOmit
+  learningFile?: Prisma.LearningFileOmit
 }
 
 /* Types for Logging */

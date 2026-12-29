@@ -37,6 +37,14 @@ export function AppHeader() {
           >
             المقررات
           </NavLink>
+          {(user.role === 'ADMIN' || user.role === 'INSTRUCTOR') && (
+            <NavLink
+              to="/question-bank"
+              className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
+            >
+              بنك الأسئلة
+            </NavLink>
+          )}
           {user.role === 'ADMIN' && (
             <NavLink
               to="/users"

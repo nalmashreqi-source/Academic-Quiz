@@ -586,3 +586,48 @@ button:disabled {
   opacity: 0.55;
   cursor: not-allowed;
 }
+
+.question-bank-page {
+  max-width: 1240px;
+}
+
+.question-form-modal {
+  max-width: 720px;
+}
+
+.question-choices-form {
+  display: grid;
+  gap: 10px;
+}
+
+.question-choice-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.question-choice-row input[type='text'],
+.question-choice-row input:not([type]) {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font: inherit;
+}
+
+.question-choice-row input:focus {
+  outline: 2px solid #93c5fd;
+  border-color: var(--primary);
+}
+
+@media (max-width: 760px) {
+  .question-choice-row {
+    grid-template-columns: auto 1fr;
+  }
+
+  .question-choice-row button {
+    grid-column: 2;
+    justify-self: start;
+  }
+}

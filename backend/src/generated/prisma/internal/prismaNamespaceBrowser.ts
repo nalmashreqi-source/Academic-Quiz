@@ -61,7 +61,8 @@ export const ModelName = {
   ExamQuestion: 'ExamQuestion',
   Attempt: 'Attempt',
   Answer: 'Answer',
-  Result: 'Result'
+  Result: 'Result',
+  LearningFile: 'LearningFile'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -225,6 +226,20 @@ export const ResultScalarFieldEnum = {
 } as const
 
 export type ResultScalarFieldEnum = (typeof ResultScalarFieldEnum)[keyof typeof ResultScalarFieldEnum]
+
+
+export const LearningFileScalarFieldEnum = {
+  id: 'id',
+  courseId: 'courseId',
+  uploadedById: 'uploadedById',
+  displayName: 'displayName',
+  storageKey: 'storageKey',
+  mimeType: 'mimeType',
+  sizeBytes: 'sizeBytes',
+  createdAt: 'createdAt'
+} as const
+
+export type LearningFileScalarFieldEnum = (typeof LearningFileScalarFieldEnum)[keyof typeof LearningFileScalarFieldEnum]
 
 
 export const SortOrder = {

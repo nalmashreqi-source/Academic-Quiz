@@ -45,6 +45,9 @@ export const apiClient = axios.create({
 
 apiClient.interceptors.request.use((config) => {
   const customConfig = config as ApiRequestConfig;
+  if (typeof FormData !== 'undefined' && customConfig.data instanceof FormData) {
+    delete config.headers['Content-Type'];
+  }
   if (customConfig.requiresAuth !== false) {
     const token = getStoredToken();
     if (token) {

@@ -241,6 +241,7 @@ export type CourseWhereInput = {
   enrollments?: Prisma.EnrollmentListRelationFilter
   questions?: Prisma.QuestionListRelationFilter
   exams?: Prisma.ExamListRelationFilter
+  learningFiles?: Prisma.LearningFileListRelationFilter
 }
 
 export type CourseOrderByWithRelationInput = {
@@ -256,6 +257,7 @@ export type CourseOrderByWithRelationInput = {
   enrollments?: Prisma.EnrollmentOrderByRelationAggregateInput
   questions?: Prisma.QuestionOrderByRelationAggregateInput
   exams?: Prisma.ExamOrderByRelationAggregateInput
+  learningFiles?: Prisma.LearningFileOrderByRelationAggregateInput
 }
 
 export type CourseWhereUniqueInput = Prisma.AtLeast<{
@@ -274,6 +276,7 @@ export type CourseWhereUniqueInput = Prisma.AtLeast<{
   enrollments?: Prisma.EnrollmentListRelationFilter
   questions?: Prisma.QuestionListRelationFilter
   exams?: Prisma.ExamListRelationFilter
+  learningFiles?: Prisma.LearningFileListRelationFilter
 }, "id" | "code">
 
 export type CourseOrderByWithAggregationInput = {
@@ -315,6 +318,7 @@ export type CourseCreateInput = {
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutCourseInput
   questions?: Prisma.QuestionCreateNestedManyWithoutCourseInput
   exams?: Prisma.ExamCreateNestedManyWithoutCourseInput
+  learningFiles?: Prisma.LearningFileCreateNestedManyWithoutCourseInput
 }
 
 export type CourseUncheckedCreateInput = {
@@ -329,6 +333,7 @@ export type CourseUncheckedCreateInput = {
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCourseInput
   questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutCourseInput
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutCourseInput
+  learningFiles?: Prisma.LearningFileUncheckedCreateNestedManyWithoutCourseInput
 }
 
 export type CourseUpdateInput = {
@@ -342,6 +347,7 @@ export type CourseUpdateInput = {
   enrollments?: Prisma.EnrollmentUpdateManyWithoutCourseNestedInput
   questions?: Prisma.QuestionUpdateManyWithoutCourseNestedInput
   exams?: Prisma.ExamUpdateManyWithoutCourseNestedInput
+  learningFiles?: Prisma.LearningFileUpdateManyWithoutCourseNestedInput
 }
 
 export type CourseUncheckedUpdateInput = {
@@ -356,6 +362,7 @@ export type CourseUncheckedUpdateInput = {
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutCourseNestedInput
   questions?: Prisma.QuestionUncheckedUpdateManyWithoutCourseNestedInput
   exams?: Prisma.ExamUncheckedUpdateManyWithoutCourseNestedInput
+  learningFiles?: Prisma.LearningFileUncheckedUpdateManyWithoutCourseNestedInput
 }
 
 export type CourseCreateManyInput = {
@@ -543,6 +550,20 @@ export type CourseUpdateOneRequiredWithoutExamsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CourseUpdateToOneWithWhereWithoutExamsInput, Prisma.CourseUpdateWithoutExamsInput>, Prisma.CourseUncheckedUpdateWithoutExamsInput>
 }
 
+export type CourseCreateNestedOneWithoutLearningFilesInput = {
+  create?: Prisma.XOR<Prisma.CourseCreateWithoutLearningFilesInput, Prisma.CourseUncheckedCreateWithoutLearningFilesInput>
+  connectOrCreate?: Prisma.CourseCreateOrConnectWithoutLearningFilesInput
+  connect?: Prisma.CourseWhereUniqueInput
+}
+
+export type CourseUpdateOneRequiredWithoutLearningFilesNestedInput = {
+  create?: Prisma.XOR<Prisma.CourseCreateWithoutLearningFilesInput, Prisma.CourseUncheckedCreateWithoutLearningFilesInput>
+  connectOrCreate?: Prisma.CourseCreateOrConnectWithoutLearningFilesInput
+  upsert?: Prisma.CourseUpsertWithoutLearningFilesInput
+  connect?: Prisma.CourseWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CourseUpdateToOneWithWhereWithoutLearningFilesInput, Prisma.CourseUpdateWithoutLearningFilesInput>, Prisma.CourseUncheckedUpdateWithoutLearningFilesInput>
+}
+
 export type CourseCreateWithoutInstructorInput = {
   code: string
   title: string
@@ -553,6 +574,7 @@ export type CourseCreateWithoutInstructorInput = {
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutCourseInput
   questions?: Prisma.QuestionCreateNestedManyWithoutCourseInput
   exams?: Prisma.ExamCreateNestedManyWithoutCourseInput
+  learningFiles?: Prisma.LearningFileCreateNestedManyWithoutCourseInput
 }
 
 export type CourseUncheckedCreateWithoutInstructorInput = {
@@ -566,6 +588,7 @@ export type CourseUncheckedCreateWithoutInstructorInput = {
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCourseInput
   questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutCourseInput
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutCourseInput
+  learningFiles?: Prisma.LearningFileUncheckedCreateNestedManyWithoutCourseInput
 }
 
 export type CourseCreateOrConnectWithoutInstructorInput = {
@@ -617,6 +640,7 @@ export type CourseCreateWithoutGroupsInput = {
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutCourseInput
   questions?: Prisma.QuestionCreateNestedManyWithoutCourseInput
   exams?: Prisma.ExamCreateNestedManyWithoutCourseInput
+  learningFiles?: Prisma.LearningFileCreateNestedManyWithoutCourseInput
 }
 
 export type CourseUncheckedCreateWithoutGroupsInput = {
@@ -630,6 +654,7 @@ export type CourseUncheckedCreateWithoutGroupsInput = {
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCourseInput
   questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutCourseInput
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutCourseInput
+  learningFiles?: Prisma.LearningFileUncheckedCreateNestedManyWithoutCourseInput
 }
 
 export type CourseCreateOrConnectWithoutGroupsInput = {
@@ -658,6 +683,7 @@ export type CourseUpdateWithoutGroupsInput = {
   enrollments?: Prisma.EnrollmentUpdateManyWithoutCourseNestedInput
   questions?: Prisma.QuestionUpdateManyWithoutCourseNestedInput
   exams?: Prisma.ExamUpdateManyWithoutCourseNestedInput
+  learningFiles?: Prisma.LearningFileUpdateManyWithoutCourseNestedInput
 }
 
 export type CourseUncheckedUpdateWithoutGroupsInput = {
@@ -671,6 +697,7 @@ export type CourseUncheckedUpdateWithoutGroupsInput = {
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutCourseNestedInput
   questions?: Prisma.QuestionUncheckedUpdateManyWithoutCourseNestedInput
   exams?: Prisma.ExamUncheckedUpdateManyWithoutCourseNestedInput
+  learningFiles?: Prisma.LearningFileUncheckedUpdateManyWithoutCourseNestedInput
 }
 
 export type CourseCreateWithoutEnrollmentsInput = {
@@ -683,6 +710,7 @@ export type CourseCreateWithoutEnrollmentsInput = {
   groups?: Prisma.GroupCreateNestedManyWithoutCourseInput
   questions?: Prisma.QuestionCreateNestedManyWithoutCourseInput
   exams?: Prisma.ExamCreateNestedManyWithoutCourseInput
+  learningFiles?: Prisma.LearningFileCreateNestedManyWithoutCourseInput
 }
 
 export type CourseUncheckedCreateWithoutEnrollmentsInput = {
@@ -696,6 +724,7 @@ export type CourseUncheckedCreateWithoutEnrollmentsInput = {
   groups?: Prisma.GroupUncheckedCreateNestedManyWithoutCourseInput
   questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutCourseInput
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutCourseInput
+  learningFiles?: Prisma.LearningFileUncheckedCreateNestedManyWithoutCourseInput
 }
 
 export type CourseCreateOrConnectWithoutEnrollmentsInput = {
@@ -724,6 +753,7 @@ export type CourseUpdateWithoutEnrollmentsInput = {
   groups?: Prisma.GroupUpdateManyWithoutCourseNestedInput
   questions?: Prisma.QuestionUpdateManyWithoutCourseNestedInput
   exams?: Prisma.ExamUpdateManyWithoutCourseNestedInput
+  learningFiles?: Prisma.LearningFileUpdateManyWithoutCourseNestedInput
 }
 
 export type CourseUncheckedUpdateWithoutEnrollmentsInput = {
@@ -737,6 +767,7 @@ export type CourseUncheckedUpdateWithoutEnrollmentsInput = {
   groups?: Prisma.GroupUncheckedUpdateManyWithoutCourseNestedInput
   questions?: Prisma.QuestionUncheckedUpdateManyWithoutCourseNestedInput
   exams?: Prisma.ExamUncheckedUpdateManyWithoutCourseNestedInput
+  learningFiles?: Prisma.LearningFileUncheckedUpdateManyWithoutCourseNestedInput
 }
 
 export type CourseCreateWithoutQuestionsInput = {
@@ -749,6 +780,7 @@ export type CourseCreateWithoutQuestionsInput = {
   groups?: Prisma.GroupCreateNestedManyWithoutCourseInput
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutCourseInput
   exams?: Prisma.ExamCreateNestedManyWithoutCourseInput
+  learningFiles?: Prisma.LearningFileCreateNestedManyWithoutCourseInput
 }
 
 export type CourseUncheckedCreateWithoutQuestionsInput = {
@@ -762,6 +794,7 @@ export type CourseUncheckedCreateWithoutQuestionsInput = {
   groups?: Prisma.GroupUncheckedCreateNestedManyWithoutCourseInput
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCourseInput
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutCourseInput
+  learningFiles?: Prisma.LearningFileUncheckedCreateNestedManyWithoutCourseInput
 }
 
 export type CourseCreateOrConnectWithoutQuestionsInput = {
@@ -790,6 +823,7 @@ export type CourseUpdateWithoutQuestionsInput = {
   groups?: Prisma.GroupUpdateManyWithoutCourseNestedInput
   enrollments?: Prisma.EnrollmentUpdateManyWithoutCourseNestedInput
   exams?: Prisma.ExamUpdateManyWithoutCourseNestedInput
+  learningFiles?: Prisma.LearningFileUpdateManyWithoutCourseNestedInput
 }
 
 export type CourseUncheckedUpdateWithoutQuestionsInput = {
@@ -803,6 +837,7 @@ export type CourseUncheckedUpdateWithoutQuestionsInput = {
   groups?: Prisma.GroupUncheckedUpdateManyWithoutCourseNestedInput
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutCourseNestedInput
   exams?: Prisma.ExamUncheckedUpdateManyWithoutCourseNestedInput
+  learningFiles?: Prisma.LearningFileUncheckedUpdateManyWithoutCourseNestedInput
 }
 
 export type CourseCreateWithoutExamsInput = {
@@ -815,6 +850,7 @@ export type CourseCreateWithoutExamsInput = {
   groups?: Prisma.GroupCreateNestedManyWithoutCourseInput
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutCourseInput
   questions?: Prisma.QuestionCreateNestedManyWithoutCourseInput
+  learningFiles?: Prisma.LearningFileCreateNestedManyWithoutCourseInput
 }
 
 export type CourseUncheckedCreateWithoutExamsInput = {
@@ -828,6 +864,7 @@ export type CourseUncheckedCreateWithoutExamsInput = {
   groups?: Prisma.GroupUncheckedCreateNestedManyWithoutCourseInput
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCourseInput
   questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutCourseInput
+  learningFiles?: Prisma.LearningFileUncheckedCreateNestedManyWithoutCourseInput
 }
 
 export type CourseCreateOrConnectWithoutExamsInput = {
@@ -856,6 +893,7 @@ export type CourseUpdateWithoutExamsInput = {
   groups?: Prisma.GroupUpdateManyWithoutCourseNestedInput
   enrollments?: Prisma.EnrollmentUpdateManyWithoutCourseNestedInput
   questions?: Prisma.QuestionUpdateManyWithoutCourseNestedInput
+  learningFiles?: Prisma.LearningFileUpdateManyWithoutCourseNestedInput
 }
 
 export type CourseUncheckedUpdateWithoutExamsInput = {
@@ -869,6 +907,77 @@ export type CourseUncheckedUpdateWithoutExamsInput = {
   groups?: Prisma.GroupUncheckedUpdateManyWithoutCourseNestedInput
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutCourseNestedInput
   questions?: Prisma.QuestionUncheckedUpdateManyWithoutCourseNestedInput
+  learningFiles?: Prisma.LearningFileUncheckedUpdateManyWithoutCourseNestedInput
+}
+
+export type CourseCreateWithoutLearningFilesInput = {
+  code: string
+  title: string
+  description?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  instructor: Prisma.UserCreateNestedOneWithoutTaughtCoursesInput
+  groups?: Prisma.GroupCreateNestedManyWithoutCourseInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutCourseInput
+  questions?: Prisma.QuestionCreateNestedManyWithoutCourseInput
+  exams?: Prisma.ExamCreateNestedManyWithoutCourseInput
+}
+
+export type CourseUncheckedCreateWithoutLearningFilesInput = {
+  id?: number
+  code: string
+  title: string
+  description?: string | null
+  instructorId: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  groups?: Prisma.GroupUncheckedCreateNestedManyWithoutCourseInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCourseInput
+  questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutCourseInput
+  exams?: Prisma.ExamUncheckedCreateNestedManyWithoutCourseInput
+}
+
+export type CourseCreateOrConnectWithoutLearningFilesInput = {
+  where: Prisma.CourseWhereUniqueInput
+  create: Prisma.XOR<Prisma.CourseCreateWithoutLearningFilesInput, Prisma.CourseUncheckedCreateWithoutLearningFilesInput>
+}
+
+export type CourseUpsertWithoutLearningFilesInput = {
+  update: Prisma.XOR<Prisma.CourseUpdateWithoutLearningFilesInput, Prisma.CourseUncheckedUpdateWithoutLearningFilesInput>
+  create: Prisma.XOR<Prisma.CourseCreateWithoutLearningFilesInput, Prisma.CourseUncheckedCreateWithoutLearningFilesInput>
+  where?: Prisma.CourseWhereInput
+}
+
+export type CourseUpdateToOneWithWhereWithoutLearningFilesInput = {
+  where?: Prisma.CourseWhereInput
+  data: Prisma.XOR<Prisma.CourseUpdateWithoutLearningFilesInput, Prisma.CourseUncheckedUpdateWithoutLearningFilesInput>
+}
+
+export type CourseUpdateWithoutLearningFilesInput = {
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  instructor?: Prisma.UserUpdateOneRequiredWithoutTaughtCoursesNestedInput
+  groups?: Prisma.GroupUpdateManyWithoutCourseNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutCourseNestedInput
+  questions?: Prisma.QuestionUpdateManyWithoutCourseNestedInput
+  exams?: Prisma.ExamUpdateManyWithoutCourseNestedInput
+}
+
+export type CourseUncheckedUpdateWithoutLearningFilesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instructorId?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  groups?: Prisma.GroupUncheckedUpdateManyWithoutCourseNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutCourseNestedInput
+  questions?: Prisma.QuestionUncheckedUpdateManyWithoutCourseNestedInput
+  exams?: Prisma.ExamUncheckedUpdateManyWithoutCourseNestedInput
 }
 
 export type CourseCreateManyInstructorInput = {
@@ -890,6 +999,7 @@ export type CourseUpdateWithoutInstructorInput = {
   enrollments?: Prisma.EnrollmentUpdateManyWithoutCourseNestedInput
   questions?: Prisma.QuestionUpdateManyWithoutCourseNestedInput
   exams?: Prisma.ExamUpdateManyWithoutCourseNestedInput
+  learningFiles?: Prisma.LearningFileUpdateManyWithoutCourseNestedInput
 }
 
 export type CourseUncheckedUpdateWithoutInstructorInput = {
@@ -903,6 +1013,7 @@ export type CourseUncheckedUpdateWithoutInstructorInput = {
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutCourseNestedInput
   questions?: Prisma.QuestionUncheckedUpdateManyWithoutCourseNestedInput
   exams?: Prisma.ExamUncheckedUpdateManyWithoutCourseNestedInput
+  learningFiles?: Prisma.LearningFileUncheckedUpdateManyWithoutCourseNestedInput
 }
 
 export type CourseUncheckedUpdateManyWithoutInstructorInput = {
@@ -924,6 +1035,7 @@ export type CourseCountOutputType = {
   enrollments: number
   questions: number
   exams: number
+  learningFiles: number
 }
 
 export type CourseCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -931,6 +1043,7 @@ export type CourseCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   enrollments?: boolean | CourseCountOutputTypeCountEnrollmentsArgs
   questions?: boolean | CourseCountOutputTypeCountQuestionsArgs
   exams?: boolean | CourseCountOutputTypeCountExamsArgs
+  learningFiles?: boolean | CourseCountOutputTypeCountLearningFilesArgs
 }
 
 /**
@@ -971,6 +1084,13 @@ export type CourseCountOutputTypeCountExamsArgs<ExtArgs extends runtime.Types.Ex
   where?: Prisma.ExamWhereInput
 }
 
+/**
+ * CourseCountOutputType without action
+ */
+export type CourseCountOutputTypeCountLearningFilesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LearningFileWhereInput
+}
+
 
 export type CourseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -985,6 +1105,7 @@ export type CourseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   enrollments?: boolean | Prisma.Course$enrollmentsArgs<ExtArgs>
   questions?: boolean | Prisma.Course$questionsArgs<ExtArgs>
   exams?: boolean | Prisma.Course$examsArgs<ExtArgs>
+  learningFiles?: boolean | Prisma.Course$learningFilesArgs<ExtArgs>
   _count?: boolean | Prisma.CourseCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["course"]>
 
@@ -1027,6 +1148,7 @@ export type CourseInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   enrollments?: boolean | Prisma.Course$enrollmentsArgs<ExtArgs>
   questions?: boolean | Prisma.Course$questionsArgs<ExtArgs>
   exams?: boolean | Prisma.Course$examsArgs<ExtArgs>
+  learningFiles?: boolean | Prisma.Course$learningFilesArgs<ExtArgs>
   _count?: boolean | Prisma.CourseCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CourseIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1044,6 +1166,7 @@ export type $CoursePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     enrollments: Prisma.$EnrollmentPayload<ExtArgs>[]
     questions: Prisma.$QuestionPayload<ExtArgs>[]
     exams: Prisma.$ExamPayload<ExtArgs>[]
+    learningFiles: Prisma.$LearningFilePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1452,6 +1575,7 @@ export interface Prisma__CourseClient<T, Null = never, ExtArgs extends runtime.T
   enrollments<T extends Prisma.Course$enrollmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Course$enrollmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EnrollmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   questions<T extends Prisma.Course$questionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Course$questionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$QuestionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   exams<T extends Prisma.Course$examsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Course$examsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExamPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  learningFiles<T extends Prisma.Course$learningFilesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Course$learningFilesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LearningFilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1982,6 +2106,30 @@ export type Course$examsArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
   take?: number
   skip?: number
   distinct?: Prisma.ExamScalarFieldEnum | Prisma.ExamScalarFieldEnum[]
+}
+
+/**
+ * Course.learningFiles
+ */
+export type Course$learningFilesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LearningFile
+   */
+  select?: Prisma.LearningFileSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LearningFile
+   */
+  omit?: Prisma.LearningFileOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LearningFileInclude<ExtArgs> | null
+  where?: Prisma.LearningFileWhereInput
+  orderBy?: Prisma.LearningFileOrderByWithRelationInput | Prisma.LearningFileOrderByWithRelationInput[]
+  cursor?: Prisma.LearningFileWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LearningFileScalarFieldEnum | Prisma.LearningFileScalarFieldEnum[]
 }
 
 /**

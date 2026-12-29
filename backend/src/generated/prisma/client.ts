@@ -96,3 +96,8 @@ export type Answer = Prisma.AnswerModel
  * 
  */
 export type Result = Prisma.ResultModel
+/**
+ * Model LearningFile
+ * 
+ */
+export type LearningFile = Prisma.LearningFileModel
