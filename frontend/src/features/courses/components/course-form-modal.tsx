@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { ApiError } from '../../../services/api/api-client';
+import { formatCourseError } from '../utils/course-error-messages';
 import type { Course, CreateCoursePayload, UpdateCoursePayload } from '../types/course.types';
 
 interface CourseFormModalProps {
@@ -23,14 +23,16 @@ export function CourseFormModal({ initialCourse, onClose, onSubmit }: CourseForm
     setIsSubmitting(true);
 
     try {
+      const trimmedDescription = description.trim();
       await onSubmit({
         code: code.trim(),
         title: title.trim(),
-        description: description.trim() || undefined,
+        // Send explicit null when clearing an existing description during edit.
+        description: trimmedDescription || (isEditing ? null : undefined),
       });
       onClose();
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'تعذر حفظ بيانات المقرر.');
+      setError(formatCourseError(err, 'تعذر حفظ بيانات المقرر.'));
     } finally {
       setIsSubmitting(false);
     }

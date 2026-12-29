@@ -6,13 +6,13 @@ import {
   HttpCode,
   HttpStatus,
   Param,
-  ParseIntPipe,
   Patch,
   Post,
   UseGuards,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import type { TokenPayload } from '../../application/interfaces/token-service.interface.js';
+import { AssignStudentGroupUseCase } from '../../application/use-cases/assign-student-group.use-case.js';
 import { CreateCourseUseCase } from '../../application/use-cases/create-course.use-case.js';
 import { DeleteCourseUseCase } from '../../application/use-cases/delete-course.use-case.js';
 import { EnrollStudentUseCase } from '../../application/use-cases/enroll-student.use-case.js';
@@ -25,8 +25,10 @@ import { UserRole } from '../../domain/enums/user-role.enum.js';
 import { CurrentUser } from '../decorators/current-user.decorator.js';
 import { Roles } from '../decorators/roles.decorator.js';
 import { CreateCourseDto, EnrollStudentDto, UpdateCourseDto } from '../dto/course.dto.js';
+import { AssignStudentGroupDto } from '../dto/group.dto.js';
 import { JwtAuthGuard } from '../guards/jwt-auth.guard.js';
 import { RolesGuard } from '../guards/roles.guard.js';
+import { PositiveIntPipe } from '../pipes/positive-int.pipe.js';
 
 @ApiTags('courses')
 @ApiBearerAuth()
@@ -42,6 +44,7 @@ export class CoursesController {
     private readonly enrollStudentUseCase: EnrollStudentUseCase,
     private readonly listCourseStudentsUseCase: ListCourseStudentsUseCase,
     private readonly unenrollStudentUseCase: UnenrollStudentUseCase,
+    private readonly assignStudentGroupUseCase: AssignStudentGroupUseCase,
   ) {}
 
   @Post()
@@ -63,7 +66,7 @@ export class CoursesController {
   @Get(':courseId')
   @ApiOperation({ summary: 'Get a single course with access check (FR-02)' })
   getOne(
-    @Param('courseId', ParseIntPipe) courseId: number,
+    @Param('courseId', PositiveIntPipe) courseId: number,
     @CurrentUser() user: TokenPayload,
   ) {
     return this.getCourseUseCase.execute(courseId, user.sub, user.role);
@@ -73,7 +76,7 @@ export class CoursesController {
   @Roles(UserRole.INSTRUCTOR, UserRole.ADMIN)
   @ApiOperation({ summary: 'Update a course (owner or admin only, FR-02)' })
   update(
-    @Param('courseId', ParseIntPipe) courseId: number,
+    @Param('courseId', PositiveIntPipe) courseId: number,
     @Body() body: UpdateCourseDto,
     @CurrentUser() user: TokenPayload,
   ) {
@@ -90,7 +93,7 @@ export class CoursesController {
   @Roles(UserRole.INSTRUCTOR, UserRole.ADMIN)
   @ApiOperation({ summary: 'Delete a course (owner or admin only)' })
   remove(
-    @Param('courseId', ParseIntPipe) courseId: number,
+    @Param('courseId', PositiveIntPipe) courseId: number,
     @CurrentUser() user: TokenPayload,
   ) {
     return this.deleteCourseUseCase.execute(courseId, user.sub, user.role);
@@ -100,7 +103,7 @@ export class CoursesController {
   @Roles(UserRole.INSTRUCTOR, UserRole.ADMIN)
   @ApiOperation({ summary: 'Enroll an existing student into a course by email (FR-03)' })
   enrollStudent(
-    @Param('courseId', ParseIntPipe) courseId: number,
+    @Param('courseId', PositiveIntPipe) courseId: number,
     @Body() body: EnrollStudentDto,
     @CurrentUser() user: TokenPayload,
   ) {
@@ -116,10 +119,28 @@ export class CoursesController {
   @Roles(UserRole.INSTRUCTOR, UserRole.ADMIN)
   @ApiOperation({ summary: 'List students enrolled in a course (FR-03)' })
   listStudents(
-    @Param('courseId', ParseIntPipe) courseId: number,
+    @Param('courseId', PositiveIntPipe) courseId: number,
     @CurrentUser() user: TokenPayload,
   ) {
     return this.listCourseStudentsUseCase.execute(courseId, user.sub, user.role);
+  }
+
+  @Patch(':courseId/students/:studentId/group')
+  @Roles(UserRole.INSTRUCTOR, UserRole.ADMIN)
+  @ApiOperation({ summary: 'Assign, move, or remove an enrolled student group' })
+  assignStudentGroup(
+    @Param('courseId', PositiveIntPipe) courseId: number,
+    @Param('studentId', PositiveIntPipe) studentId: number,
+    @Body() body: AssignStudentGroupDto,
+    @CurrentUser() user: TokenPayload,
+  ) {
+    return this.assignStudentGroupUseCase.execute({
+      courseId,
+      studentId,
+      groupId: body.groupId,
+      actorId: user.sub,
+      actorRole: user.role,
+    });
   }
 
   @Delete(':courseId/students/:studentId')
@@ -127,8 +148,8 @@ export class CoursesController {
   @Roles(UserRole.INSTRUCTOR, UserRole.ADMIN)
   @ApiOperation({ summary: 'Remove a student from a course (FR-03)' })
   unenrollStudent(
-    @Param('courseId', ParseIntPipe) courseId: number,
-    @Param('studentId', ParseIntPipe) studentId: number,
+    @Param('courseId', PositiveIntPipe) courseId: number,
+    @Param('studentId', PositiveIntPipe) studentId: number,
     @CurrentUser() user: TokenPayload,
   ) {
     return this.unenrollStudentUseCase.execute(courseId, studentId, user.sub, user.role);

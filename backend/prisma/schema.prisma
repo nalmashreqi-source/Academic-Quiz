@@ -49,6 +49,7 @@ model Course {
   createdAt    DateTime     @default(now()) @db.Timestamptz(3)
   updatedAt    DateTime     @updatedAt @db.Timestamptz(3)
   instructor   User         @relation("CourseInstructor", fields: [instructorId], references: [id], onDelete: Restrict)
+  groups       Group[]
   enrollments  Enrollment[]
   questions    Question[]
   exams        Exam[]
@@ -56,16 +57,36 @@ model Course {
   @@index([instructorId, id])
 }
 
+model Group {
+  id          Int          @id @default(autoincrement())
+  courseId    Int
+  name        String       @db.VarChar(120)
+  description String?
+  createdAt   DateTime     @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime     @updatedAt @db.Timestamptz(3)
+  course      Course       @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  enrollments Enrollment[]
+  exams       Exam[]
+
+  @@unique([courseId, name])
+  // Composite key backs same-course foreign keys on Enrollment and Exam.
+  @@unique([id, courseId])
+  @@index([courseId, id])
+}
+
 model Enrollment {
   id         Int      @id @default(autoincrement())
   courseId   Int
   studentId  Int
+  groupId    Int?
   enrolledAt DateTime @default(now()) @db.Timestamptz(3)
   course     Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
   student    User     @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  group      Group?   @relation(fields: [groupId, courseId], references: [id, courseId], onDelete: Restrict)
 
   @@unique([courseId, studentId])
   @@index([studentId, courseId])
+  @@index([courseId, groupId])
 }
 
 model Question {
@@ -104,6 +125,7 @@ model Choice {
 model Exam {
   id                     Int            @id @default(autoincrement())
   courseId               Int
+  groupId                Int?
   title                  String         @db.VarChar(160)
   description            String?
   code                   String?        @unique @db.VarChar(16)
@@ -118,11 +140,13 @@ model Exam {
   createdAt              DateTime       @default(now()) @db.Timestamptz(3)
   updatedAt              DateTime       @updatedAt @db.Timestamptz(3)
   course                 Course         @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  group                  Group?         @relation(fields: [groupId, courseId], references: [id, courseId], onDelete: Restrict)
   examQuestions          ExamQuestion[]
   attempts               Attempt[]
 
   @@index([courseId, status])
   @@index([courseId, publishedAt])
+  @@index([courseId, groupId])
 }
 
 model ExamQuestion {

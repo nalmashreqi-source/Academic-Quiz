@@ -29,6 +29,7 @@ export type AggregateExam = {
 export type ExamAvgAggregateOutputType = {
   id: number | null
   courseId: number | null
+  groupId: number | null
   durationMinutes: number | null
   totalPoints: number | null
   maxAttempts: number | null
@@ -37,6 +38,7 @@ export type ExamAvgAggregateOutputType = {
 export type ExamSumAggregateOutputType = {
   id: number | null
   courseId: number | null
+  groupId: number | null
   durationMinutes: number | null
   totalPoints: number | null
   maxAttempts: number | null
@@ -45,6 +47,7 @@ export type ExamSumAggregateOutputType = {
 export type ExamMinAggregateOutputType = {
   id: number | null
   courseId: number | null
+  groupId: number | null
   title: string | null
   description: string | null
   code: string | null
@@ -63,6 +66,7 @@ export type ExamMinAggregateOutputType = {
 export type ExamMaxAggregateOutputType = {
   id: number | null
   courseId: number | null
+  groupId: number | null
   title: string | null
   description: string | null
   code: string | null
@@ -81,6 +85,7 @@ export type ExamMaxAggregateOutputType = {
 export type ExamCountAggregateOutputType = {
   id: number
   courseId: number
+  groupId: number
   title: number
   description: number
   code: number
@@ -101,6 +106,7 @@ export type ExamCountAggregateOutputType = {
 export type ExamAvgAggregateInputType = {
   id?: true
   courseId?: true
+  groupId?: true
   durationMinutes?: true
   totalPoints?: true
   maxAttempts?: true
@@ -109,6 +115,7 @@ export type ExamAvgAggregateInputType = {
 export type ExamSumAggregateInputType = {
   id?: true
   courseId?: true
+  groupId?: true
   durationMinutes?: true
   totalPoints?: true
   maxAttempts?: true
@@ -117,6 +124,7 @@ export type ExamSumAggregateInputType = {
 export type ExamMinAggregateInputType = {
   id?: true
   courseId?: true
+  groupId?: true
   title?: true
   description?: true
   code?: true
@@ -135,6 +143,7 @@ export type ExamMinAggregateInputType = {
 export type ExamMaxAggregateInputType = {
   id?: true
   courseId?: true
+  groupId?: true
   title?: true
   description?: true
   code?: true
@@ -153,6 +162,7 @@ export type ExamMaxAggregateInputType = {
 export type ExamCountAggregateInputType = {
   id?: true
   courseId?: true
+  groupId?: true
   title?: true
   description?: true
   code?: true
@@ -258,6 +268,7 @@ export type ExamGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
 export type ExamGroupByOutputType = {
   id: number
   courseId: number
+  groupId: number | null
   title: string
   description: string | null
   code: string | null
@@ -299,6 +310,7 @@ export type ExamWhereInput = {
   NOT?: Prisma.ExamWhereInput | Prisma.ExamWhereInput[]
   id?: Prisma.IntFilter<"Exam"> | number
   courseId?: Prisma.IntFilter<"Exam"> | number
+  groupId?: Prisma.IntNullableFilter<"Exam"> | number | null
   title?: Prisma.StringFilter<"Exam"> | string
   description?: Prisma.StringNullableFilter<"Exam"> | string | null
   code?: Prisma.StringNullableFilter<"Exam"> | string | null
@@ -313,6 +325,7 @@ export type ExamWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Exam"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Exam"> | Date | string
   course?: Prisma.XOR<Prisma.CourseScalarRelationFilter, Prisma.CourseWhereInput>
+  group?: Prisma.XOR<Prisma.GroupNullableScalarRelationFilter, Prisma.GroupWhereInput> | null
   examQuestions?: Prisma.ExamQuestionListRelationFilter
   attempts?: Prisma.AttemptListRelationFilter
 }
@@ -320,6 +333,7 @@ export type ExamWhereInput = {
 export type ExamOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   courseId?: Prisma.SortOrder
+  groupId?: Prisma.SortOrderInput | Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   code?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -334,6 +348,7 @@ export type ExamOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   course?: Prisma.CourseOrderByWithRelationInput
+  group?: Prisma.GroupOrderByWithRelationInput
   examQuestions?: Prisma.ExamQuestionOrderByRelationAggregateInput
   attempts?: Prisma.AttemptOrderByRelationAggregateInput
 }
@@ -345,6 +360,7 @@ export type ExamWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.ExamWhereInput[]
   NOT?: Prisma.ExamWhereInput | Prisma.ExamWhereInput[]
   courseId?: Prisma.IntFilter<"Exam"> | number
+  groupId?: Prisma.IntNullableFilter<"Exam"> | number | null
   title?: Prisma.StringFilter<"Exam"> | string
   description?: Prisma.StringNullableFilter<"Exam"> | string | null
   durationMinutes?: Prisma.IntFilter<"Exam"> | number
@@ -358,6 +374,7 @@ export type ExamWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Exam"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Exam"> | Date | string
   course?: Prisma.XOR<Prisma.CourseScalarRelationFilter, Prisma.CourseWhereInput>
+  group?: Prisma.XOR<Prisma.GroupNullableScalarRelationFilter, Prisma.GroupWhereInput> | null
   examQuestions?: Prisma.ExamQuestionListRelationFilter
   attempts?: Prisma.AttemptListRelationFilter
 }, "id" | "code">
@@ -365,6 +382,7 @@ export type ExamWhereUniqueInput = Prisma.AtLeast<{
 export type ExamOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   courseId?: Prisma.SortOrder
+  groupId?: Prisma.SortOrderInput | Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   code?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -391,6 +409,7 @@ export type ExamScalarWhereWithAggregatesInput = {
   NOT?: Prisma.ExamScalarWhereWithAggregatesInput | Prisma.ExamScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Exam"> | number
   courseId?: Prisma.IntWithAggregatesFilter<"Exam"> | number
+  groupId?: Prisma.IntNullableWithAggregatesFilter<"Exam"> | number | null
   title?: Prisma.StringWithAggregatesFilter<"Exam"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"Exam"> | string | null
   code?: Prisma.StringNullableWithAggregatesFilter<"Exam"> | string | null
@@ -421,6 +440,7 @@ export type ExamCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   course: Prisma.CourseCreateNestedOneWithoutExamsInput
+  group?: Prisma.GroupCreateNestedOneWithoutExamsInput
   examQuestions?: Prisma.ExamQuestionCreateNestedManyWithoutExamInput
   attempts?: Prisma.AttemptCreateNestedManyWithoutExamInput
 }
@@ -428,6 +448,7 @@ export type ExamCreateInput = {
 export type ExamUncheckedCreateInput = {
   id?: number
   courseId: number
+  groupId?: number | null
   title: string
   description?: string | null
   code?: string | null
@@ -460,6 +481,7 @@ export type ExamUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   course?: Prisma.CourseUpdateOneRequiredWithoutExamsNestedInput
+  group?: Prisma.GroupUpdateOneWithoutExamsNestedInput
   examQuestions?: Prisma.ExamQuestionUpdateManyWithoutExamNestedInput
   attempts?: Prisma.AttemptUpdateManyWithoutExamNestedInput
 }
@@ -467,6 +489,7 @@ export type ExamUpdateInput = {
 export type ExamUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   courseId?: Prisma.IntFieldUpdateOperationsInput | number
+  groupId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -487,6 +510,7 @@ export type ExamUncheckedUpdateInput = {
 export type ExamCreateManyInput = {
   id?: number
   courseId: number
+  groupId?: number | null
   title: string
   description?: string | null
   code?: string | null
@@ -521,6 +545,7 @@ export type ExamUpdateManyMutationInput = {
 export type ExamUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   courseId?: Prisma.IntFieldUpdateOperationsInput | number
+  groupId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -549,6 +574,7 @@ export type ExamOrderByRelationAggregateInput = {
 export type ExamCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   courseId?: Prisma.SortOrder
+  groupId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   code?: Prisma.SortOrder
@@ -567,6 +593,7 @@ export type ExamCountOrderByAggregateInput = {
 export type ExamAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   courseId?: Prisma.SortOrder
+  groupId?: Prisma.SortOrder
   durationMinutes?: Prisma.SortOrder
   totalPoints?: Prisma.SortOrder
   maxAttempts?: Prisma.SortOrder
@@ -575,6 +602,7 @@ export type ExamAvgOrderByAggregateInput = {
 export type ExamMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   courseId?: Prisma.SortOrder
+  groupId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   code?: Prisma.SortOrder
@@ -593,6 +621,7 @@ export type ExamMaxOrderByAggregateInput = {
 export type ExamMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   courseId?: Prisma.SortOrder
+  groupId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   code?: Prisma.SortOrder
@@ -611,6 +640,7 @@ export type ExamMinOrderByAggregateInput = {
 export type ExamSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   courseId?: Prisma.SortOrder
+  groupId?: Prisma.SortOrder
   durationMinutes?: Prisma.SortOrder
   totalPoints?: Prisma.SortOrder
   maxAttempts?: Prisma.SortOrder
@@ -660,6 +690,48 @@ export type ExamUncheckedUpdateManyWithoutCourseNestedInput = {
   connect?: Prisma.ExamWhereUniqueInput | Prisma.ExamWhereUniqueInput[]
   update?: Prisma.ExamUpdateWithWhereUniqueWithoutCourseInput | Prisma.ExamUpdateWithWhereUniqueWithoutCourseInput[]
   updateMany?: Prisma.ExamUpdateManyWithWhereWithoutCourseInput | Prisma.ExamUpdateManyWithWhereWithoutCourseInput[]
+  deleteMany?: Prisma.ExamScalarWhereInput | Prisma.ExamScalarWhereInput[]
+}
+
+export type ExamCreateNestedManyWithoutGroupInput = {
+  create?: Prisma.XOR<Prisma.ExamCreateWithoutGroupInput, Prisma.ExamUncheckedCreateWithoutGroupInput> | Prisma.ExamCreateWithoutGroupInput[] | Prisma.ExamUncheckedCreateWithoutGroupInput[]
+  connectOrCreate?: Prisma.ExamCreateOrConnectWithoutGroupInput | Prisma.ExamCreateOrConnectWithoutGroupInput[]
+  createMany?: Prisma.ExamCreateManyGroupInputEnvelope
+  connect?: Prisma.ExamWhereUniqueInput | Prisma.ExamWhereUniqueInput[]
+}
+
+export type ExamUncheckedCreateNestedManyWithoutGroupInput = {
+  create?: Prisma.XOR<Prisma.ExamCreateWithoutGroupInput, Prisma.ExamUncheckedCreateWithoutGroupInput> | Prisma.ExamCreateWithoutGroupInput[] | Prisma.ExamUncheckedCreateWithoutGroupInput[]
+  connectOrCreate?: Prisma.ExamCreateOrConnectWithoutGroupInput | Prisma.ExamCreateOrConnectWithoutGroupInput[]
+  createMany?: Prisma.ExamCreateManyGroupInputEnvelope
+  connect?: Prisma.ExamWhereUniqueInput | Prisma.ExamWhereUniqueInput[]
+}
+
+export type ExamUpdateManyWithoutGroupNestedInput = {
+  create?: Prisma.XOR<Prisma.ExamCreateWithoutGroupInput, Prisma.ExamUncheckedCreateWithoutGroupInput> | Prisma.ExamCreateWithoutGroupInput[] | Prisma.ExamUncheckedCreateWithoutGroupInput[]
+  connectOrCreate?: Prisma.ExamCreateOrConnectWithoutGroupInput | Prisma.ExamCreateOrConnectWithoutGroupInput[]
+  upsert?: Prisma.ExamUpsertWithWhereUniqueWithoutGroupInput | Prisma.ExamUpsertWithWhereUniqueWithoutGroupInput[]
+  createMany?: Prisma.ExamCreateManyGroupInputEnvelope
+  set?: Prisma.ExamWhereUniqueInput | Prisma.ExamWhereUniqueInput[]
+  disconnect?: Prisma.ExamWhereUniqueInput | Prisma.ExamWhereUniqueInput[]
+  delete?: Prisma.ExamWhereUniqueInput | Prisma.ExamWhereUniqueInput[]
+  connect?: Prisma.ExamWhereUniqueInput | Prisma.ExamWhereUniqueInput[]
+  update?: Prisma.ExamUpdateWithWhereUniqueWithoutGroupInput | Prisma.ExamUpdateWithWhereUniqueWithoutGroupInput[]
+  updateMany?: Prisma.ExamUpdateManyWithWhereWithoutGroupInput | Prisma.ExamUpdateManyWithWhereWithoutGroupInput[]
+  deleteMany?: Prisma.ExamScalarWhereInput | Prisma.ExamScalarWhereInput[]
+}
+
+export type ExamUncheckedUpdateManyWithoutGroupNestedInput = {
+  create?: Prisma.XOR<Prisma.ExamCreateWithoutGroupInput, Prisma.ExamUncheckedCreateWithoutGroupInput> | Prisma.ExamCreateWithoutGroupInput[] | Prisma.ExamUncheckedCreateWithoutGroupInput[]
+  connectOrCreate?: Prisma.ExamCreateOrConnectWithoutGroupInput | Prisma.ExamCreateOrConnectWithoutGroupInput[]
+  upsert?: Prisma.ExamUpsertWithWhereUniqueWithoutGroupInput | Prisma.ExamUpsertWithWhereUniqueWithoutGroupInput[]
+  createMany?: Prisma.ExamCreateManyGroupInputEnvelope
+  set?: Prisma.ExamWhereUniqueInput | Prisma.ExamWhereUniqueInput[]
+  disconnect?: Prisma.ExamWhereUniqueInput | Prisma.ExamWhereUniqueInput[]
+  delete?: Prisma.ExamWhereUniqueInput | Prisma.ExamWhereUniqueInput[]
+  connect?: Prisma.ExamWhereUniqueInput | Prisma.ExamWhereUniqueInput[]
+  update?: Prisma.ExamUpdateWithWhereUniqueWithoutGroupInput | Prisma.ExamUpdateWithWhereUniqueWithoutGroupInput[]
+  updateMany?: Prisma.ExamUpdateManyWithWhereWithoutGroupInput | Prisma.ExamUpdateManyWithWhereWithoutGroupInput[]
   deleteMany?: Prisma.ExamScalarWhereInput | Prisma.ExamScalarWhereInput[]
 }
 
@@ -713,12 +785,14 @@ export type ExamCreateWithoutCourseInput = {
   showResultsImmediately?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  group?: Prisma.GroupCreateNestedOneWithoutExamsInput
   examQuestions?: Prisma.ExamQuestionCreateNestedManyWithoutExamInput
   attempts?: Prisma.AttemptCreateNestedManyWithoutExamInput
 }
 
 export type ExamUncheckedCreateWithoutCourseInput = {
   id?: number
+  groupId?: number | null
   title: string
   description?: string | null
   code?: string | null
@@ -768,6 +842,7 @@ export type ExamScalarWhereInput = {
   NOT?: Prisma.ExamScalarWhereInput | Prisma.ExamScalarWhereInput[]
   id?: Prisma.IntFilter<"Exam"> | number
   courseId?: Prisma.IntFilter<"Exam"> | number
+  groupId?: Prisma.IntNullableFilter<"Exam"> | number | null
   title?: Prisma.StringFilter<"Exam"> | string
   description?: Prisma.StringNullableFilter<"Exam"> | string | null
   code?: Prisma.StringNullableFilter<"Exam"> | string | null
@@ -781,6 +856,70 @@ export type ExamScalarWhereInput = {
   showResultsImmediately?: Prisma.BoolFilter<"Exam"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Exam"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Exam"> | Date | string
+}
+
+export type ExamCreateWithoutGroupInput = {
+  title: string
+  description?: string | null
+  code?: string | null
+  durationMinutes: number
+  totalPoints?: number
+  status?: $Enums.ExamStatus
+  startsAt?: Date | string | null
+  endsAt?: Date | string | null
+  publishedAt?: Date | string | null
+  maxAttempts?: number
+  showResultsImmediately?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  course: Prisma.CourseCreateNestedOneWithoutExamsInput
+  examQuestions?: Prisma.ExamQuestionCreateNestedManyWithoutExamInput
+  attempts?: Prisma.AttemptCreateNestedManyWithoutExamInput
+}
+
+export type ExamUncheckedCreateWithoutGroupInput = {
+  id?: number
+  title: string
+  description?: string | null
+  code?: string | null
+  durationMinutes: number
+  totalPoints?: number
+  status?: $Enums.ExamStatus
+  startsAt?: Date | string | null
+  endsAt?: Date | string | null
+  publishedAt?: Date | string | null
+  maxAttempts?: number
+  showResultsImmediately?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  examQuestions?: Prisma.ExamQuestionUncheckedCreateNestedManyWithoutExamInput
+  attempts?: Prisma.AttemptUncheckedCreateNestedManyWithoutExamInput
+}
+
+export type ExamCreateOrConnectWithoutGroupInput = {
+  where: Prisma.ExamWhereUniqueInput
+  create: Prisma.XOR<Prisma.ExamCreateWithoutGroupInput, Prisma.ExamUncheckedCreateWithoutGroupInput>
+}
+
+export type ExamCreateManyGroupInputEnvelope = {
+  data: Prisma.ExamCreateManyGroupInput | Prisma.ExamCreateManyGroupInput[]
+  skipDuplicates?: boolean
+}
+
+export type ExamUpsertWithWhereUniqueWithoutGroupInput = {
+  where: Prisma.ExamWhereUniqueInput
+  update: Prisma.XOR<Prisma.ExamUpdateWithoutGroupInput, Prisma.ExamUncheckedUpdateWithoutGroupInput>
+  create: Prisma.XOR<Prisma.ExamCreateWithoutGroupInput, Prisma.ExamUncheckedCreateWithoutGroupInput>
+}
+
+export type ExamUpdateWithWhereUniqueWithoutGroupInput = {
+  where: Prisma.ExamWhereUniqueInput
+  data: Prisma.XOR<Prisma.ExamUpdateWithoutGroupInput, Prisma.ExamUncheckedUpdateWithoutGroupInput>
+}
+
+export type ExamUpdateManyWithWhereWithoutGroupInput = {
+  where: Prisma.ExamScalarWhereInput
+  data: Prisma.XOR<Prisma.ExamUpdateManyMutationInput, Prisma.ExamUncheckedUpdateManyWithoutGroupInput>
 }
 
 export type ExamCreateWithoutExamQuestionsInput = {
@@ -798,12 +937,14 @@ export type ExamCreateWithoutExamQuestionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   course: Prisma.CourseCreateNestedOneWithoutExamsInput
+  group?: Prisma.GroupCreateNestedOneWithoutExamsInput
   attempts?: Prisma.AttemptCreateNestedManyWithoutExamInput
 }
 
 export type ExamUncheckedCreateWithoutExamQuestionsInput = {
   id?: number
   courseId: number
+  groupId?: number | null
   title: string
   description?: string | null
   code?: string | null
@@ -851,12 +992,14 @@ export type ExamUpdateWithoutExamQuestionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   course?: Prisma.CourseUpdateOneRequiredWithoutExamsNestedInput
+  group?: Prisma.GroupUpdateOneWithoutExamsNestedInput
   attempts?: Prisma.AttemptUpdateManyWithoutExamNestedInput
 }
 
 export type ExamUncheckedUpdateWithoutExamQuestionsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   courseId?: Prisma.IntFieldUpdateOperationsInput | number
+  groupId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -888,12 +1031,14 @@ export type ExamCreateWithoutAttemptsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   course: Prisma.CourseCreateNestedOneWithoutExamsInput
+  group?: Prisma.GroupCreateNestedOneWithoutExamsInput
   examQuestions?: Prisma.ExamQuestionCreateNestedManyWithoutExamInput
 }
 
 export type ExamUncheckedCreateWithoutAttemptsInput = {
   id?: number
   courseId: number
+  groupId?: number | null
   title: string
   description?: string | null
   code?: string | null
@@ -941,12 +1086,14 @@ export type ExamUpdateWithoutAttemptsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   course?: Prisma.CourseUpdateOneRequiredWithoutExamsNestedInput
+  group?: Prisma.GroupUpdateOneWithoutExamsNestedInput
   examQuestions?: Prisma.ExamQuestionUpdateManyWithoutExamNestedInput
 }
 
 export type ExamUncheckedUpdateWithoutAttemptsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   courseId?: Prisma.IntFieldUpdateOperationsInput | number
+  groupId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -965,6 +1112,7 @@ export type ExamUncheckedUpdateWithoutAttemptsInput = {
 
 export type ExamCreateManyCourseInput = {
   id?: number
+  groupId?: number | null
   title: string
   description?: string | null
   code?: string | null
@@ -994,12 +1142,14 @@ export type ExamUpdateWithoutCourseInput = {
   showResultsImmediately?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  group?: Prisma.GroupUpdateOneWithoutExamsNestedInput
   examQuestions?: Prisma.ExamQuestionUpdateManyWithoutExamNestedInput
   attempts?: Prisma.AttemptUpdateManyWithoutExamNestedInput
 }
 
 export type ExamUncheckedUpdateWithoutCourseInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  groupId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1018,6 +1168,79 @@ export type ExamUncheckedUpdateWithoutCourseInput = {
 }
 
 export type ExamUncheckedUpdateManyWithoutCourseInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  groupId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  totalPoints?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumExamStatusFieldUpdateOperationsInput | $Enums.ExamStatus
+  startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  maxAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  showResultsImmediately?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ExamCreateManyGroupInput = {
+  id?: number
+  title: string
+  description?: string | null
+  code?: string | null
+  durationMinutes: number
+  totalPoints?: number
+  status?: $Enums.ExamStatus
+  startsAt?: Date | string | null
+  endsAt?: Date | string | null
+  publishedAt?: Date | string | null
+  maxAttempts?: number
+  showResultsImmediately?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ExamUpdateWithoutGroupInput = {
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  totalPoints?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumExamStatusFieldUpdateOperationsInput | $Enums.ExamStatus
+  startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  maxAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  showResultsImmediately?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  course?: Prisma.CourseUpdateOneRequiredWithoutExamsNestedInput
+  examQuestions?: Prisma.ExamQuestionUpdateManyWithoutExamNestedInput
+  attempts?: Prisma.AttemptUpdateManyWithoutExamNestedInput
+}
+
+export type ExamUncheckedUpdateWithoutGroupInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  totalPoints?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumExamStatusFieldUpdateOperationsInput | $Enums.ExamStatus
+  startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  maxAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  showResultsImmediately?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  examQuestions?: Prisma.ExamQuestionUncheckedUpdateManyWithoutExamNestedInput
+  attempts?: Prisma.AttemptUncheckedUpdateManyWithoutExamNestedInput
+}
+
+export type ExamUncheckedUpdateManyWithoutGroupInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1077,6 +1300,7 @@ export type ExamCountOutputTypeCountAttemptsArgs<ExtArgs extends runtime.Types.E
 export type ExamSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   courseId?: boolean
+  groupId?: boolean
   title?: boolean
   description?: boolean
   code?: boolean
@@ -1091,6 +1315,7 @@ export type ExamSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   createdAt?: boolean
   updatedAt?: boolean
   course?: boolean | Prisma.CourseDefaultArgs<ExtArgs>
+  group?: boolean | Prisma.Exam$groupArgs<ExtArgs>
   examQuestions?: boolean | Prisma.Exam$examQuestionsArgs<ExtArgs>
   attempts?: boolean | Prisma.Exam$attemptsArgs<ExtArgs>
   _count?: boolean | Prisma.ExamCountOutputTypeDefaultArgs<ExtArgs>
@@ -1099,6 +1324,7 @@ export type ExamSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
 export type ExamSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   courseId?: boolean
+  groupId?: boolean
   title?: boolean
   description?: boolean
   code?: boolean
@@ -1113,11 +1339,13 @@ export type ExamSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   createdAt?: boolean
   updatedAt?: boolean
   course?: boolean | Prisma.CourseDefaultArgs<ExtArgs>
+  group?: boolean | Prisma.Exam$groupArgs<ExtArgs>
 }, ExtArgs["result"]["exam"]>
 
 export type ExamSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   courseId?: boolean
+  groupId?: boolean
   title?: boolean
   description?: boolean
   code?: boolean
@@ -1132,11 +1360,13 @@ export type ExamSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   createdAt?: boolean
   updatedAt?: boolean
   course?: boolean | Prisma.CourseDefaultArgs<ExtArgs>
+  group?: boolean | Prisma.Exam$groupArgs<ExtArgs>
 }, ExtArgs["result"]["exam"]>
 
 export type ExamSelectScalar = {
   id?: boolean
   courseId?: boolean
+  groupId?: boolean
   title?: boolean
   description?: boolean
   code?: boolean
@@ -1152,30 +1382,35 @@ export type ExamSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ExamOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "courseId" | "title" | "description" | "code" | "durationMinutes" | "totalPoints" | "status" | "startsAt" | "endsAt" | "publishedAt" | "maxAttempts" | "showResultsImmediately" | "createdAt" | "updatedAt", ExtArgs["result"]["exam"]>
+export type ExamOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "courseId" | "groupId" | "title" | "description" | "code" | "durationMinutes" | "totalPoints" | "status" | "startsAt" | "endsAt" | "publishedAt" | "maxAttempts" | "showResultsImmediately" | "createdAt" | "updatedAt", ExtArgs["result"]["exam"]>
 export type ExamInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   course?: boolean | Prisma.CourseDefaultArgs<ExtArgs>
+  group?: boolean | Prisma.Exam$groupArgs<ExtArgs>
   examQuestions?: boolean | Prisma.Exam$examQuestionsArgs<ExtArgs>
   attempts?: boolean | Prisma.Exam$attemptsArgs<ExtArgs>
   _count?: boolean | Prisma.ExamCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ExamIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   course?: boolean | Prisma.CourseDefaultArgs<ExtArgs>
+  group?: boolean | Prisma.Exam$groupArgs<ExtArgs>
 }
 export type ExamIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   course?: boolean | Prisma.CourseDefaultArgs<ExtArgs>
+  group?: boolean | Prisma.Exam$groupArgs<ExtArgs>
 }
 
 export type $ExamPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Exam"
   objects: {
     course: Prisma.$CoursePayload<ExtArgs>
+    group: Prisma.$GroupPayload<ExtArgs> | null
     examQuestions: Prisma.$ExamQuestionPayload<ExtArgs>[]
     attempts: Prisma.$AttemptPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     courseId: number
+    groupId: number | null
     title: string
     description: string | null
     code: string | null
@@ -1584,6 +1819,7 @@ readonly fields: ExamFieldRefs;
 export interface Prisma__ExamClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   course<T extends Prisma.CourseDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CourseDefaultArgs<ExtArgs>>): Prisma.Prisma__CourseClient<runtime.Types.Result.GetResult<Prisma.$CoursePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  group<T extends Prisma.Exam$groupArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Exam$groupArgs<ExtArgs>>): Prisma.Prisma__GroupClient<runtime.Types.Result.GetResult<Prisma.$GroupPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   examQuestions<T extends Prisma.Exam$examQuestionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Exam$examQuestionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExamQuestionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   attempts<T extends Prisma.Exam$attemptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Exam$attemptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AttemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -1617,6 +1853,7 @@ export interface Prisma__ExamClient<T, Null = never, ExtArgs extends runtime.Typ
 export interface ExamFieldRefs {
   readonly id: Prisma.FieldRef<"Exam", 'Int'>
   readonly courseId: Prisma.FieldRef<"Exam", 'Int'>
+  readonly groupId: Prisma.FieldRef<"Exam", 'Int'>
   readonly title: Prisma.FieldRef<"Exam", 'String'>
   readonly description: Prisma.FieldRef<"Exam", 'String'>
   readonly code: Prisma.FieldRef<"Exam", 'String'>
@@ -2028,6 +2265,25 @@ export type ExamDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Limit how many Exams to delete.
    */
   limit?: number
+}
+
+/**
+ * Exam.group
+ */
+export type Exam$groupArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Group
+   */
+  select?: Prisma.GroupSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Group
+   */
+  omit?: Prisma.GroupOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GroupInclude<ExtArgs> | null
+  where?: Prisma.GroupWhereInput
 }
 
 /**
