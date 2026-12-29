@@ -1,0 +1,30 @@
+digraph G {
+graph [bgcolor="#F7FBFE",fontname="DejaVu Sans",fontsize=23,pad=0.35,nodesep=0.50,ranksep=0.75,labelloc=t,fontcolor="#0E2247",dpi=170];
+node [fontname="DejaVu Sans",fontsize=12,style="rounded,filled",shape=box,fillcolor="white",color="#07738F",fontcolor="#0E2247",margin="0.18,0.12"];
+edge [fontname="DejaVu Sans",fontsize=10,color="#07738F",fontcolor="#0E2247",arrowsize=0.7];
+label="Courses, Students & Groups | Implemented ERD";
+rankdir=TB; node [shape=plain];
+u [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#07738F" BGCOLOR="white"><TR><TD BGCOLOR="#E8F5F6"><B>User</B></TD></TR><TR><TD ALIGN="LEFT">PK id : Int</TD></TR><TR><TD ALIGN="LEFT">email : String UNIQUE</TD></TR><TR><TD ALIGN="LEFT">fullName : String</TD></TR><TR><TD ALIGN="LEFT">passwordHash : String</TD></TR><TR><TD ALIGN="LEFT">role : UserRole</TD></TR><TR><TD ALIGN="LEFT">isActive : Boolean</TD></TR><TR><TD ALIGN="LEFT">createdAt, updatedAt : DateTime</TD></TR></TABLE>>];
+c [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#07738F" BGCOLOR="white"><TR><TD BGCOLOR="#E8F5F6"><B>Course</B></TD></TR><TR><TD ALIGN="LEFT">PK id : Int</TD></TR><TR><TD ALIGN="LEFT">code : String UNIQUE</TD></TR><TR><TD ALIGN="LEFT">title : String</TD></TR><TR><TD ALIGN="LEFT">description : String?</TD></TR><TR><TD ALIGN="LEFT">FK instructorId : Int</TD></TR><TR><TD ALIGN="LEFT">createdAt, updatedAt : DateTime</TD></TR></TABLE>>];
+g [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#07738F" BGCOLOR="white"><TR><TD BGCOLOR="#E8F5F6"><B>Group</B></TD></TR><TR><TD ALIGN="LEFT">PK id : Int</TD></TR><TR><TD ALIGN="LEFT">FK courseId : Int</TD></TR><TR><TD ALIGN="LEFT">name : String</TD></TR><TR><TD ALIGN="LEFT">description : String?</TD></TR><TR><TD ALIGN="LEFT">createdAt, updatedAt : DateTime</TD></TR><TR><TD ALIGN="LEFT">UQ(courseId, name)</TD></TR><TR><TD ALIGN="LEFT">UQ(id, courseId)</TD></TR><TR><TD ALIGN="LEFT">UQ(courseId, LOWER(BTRIM(name))) *</TD></TR></TABLE>>];
+en [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#07738F" BGCOLOR="white"><TR><TD BGCOLOR="#E8F5F6"><B>Enrollment</B></TD></TR><TR><TD ALIGN="LEFT">PK id : Int</TD></TR><TR><TD ALIGN="LEFT">FK courseId : Int</TD></TR><TR><TD ALIGN="LEFT">FK studentId : Int</TD></TR><TR><TD ALIGN="LEFT">FK groupId : Int?</TD></TR><TR><TD ALIGN="LEFT">enrolledAt : DateTime</TD></TR><TR><TD ALIGN="LEFT">UQ(courseId, studentId)</TD></TR><TR><TD ALIGN="LEFT">FK(groupId, courseId) -&gt; Group(id, courseId)</TD></TR></TABLE>>];
+e [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#07738F" BGCOLOR="white"><TR><TD BGCOLOR="#FFF0C9"><B>Exam (boundary: selected fields)</B></TD></TR><TR><TD ALIGN="LEFT">PK id : Int</TD></TR><TR><TD ALIGN="LEFT">FK courseId : Int</TD></TR><TR><TD ALIGN="LEFT">FK groupId : Int?</TD></TR><TR><TD ALIGN="LEFT">title : String</TD></TR><TR><TD ALIGN="LEFT">status : ExamStatus</TD></TR><TR><TD ALIGN="LEFT">FK(groupId, courseId) -&gt; Group(id, courseId)</TD></TR></TABLE>>];
+q [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#07738F" BGCOLOR="white"><TR><TD BGCOLOR="#FFF0C9"><B>Question (boundary)</B></TD></TR><TR><TD ALIGN="LEFT">PK id : Int</TD></TR><TR><TD ALIGN="LEFT">FK courseId : Int</TD></TR><TR><TD ALIGN="LEFT">FK createdById : Int</TD></TR></TABLE>>];
+a [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#07738F" BGCOLOR="white"><TR><TD BGCOLOR="#FFF0C9"><B>Attempt (boundary)</B></TD></TR><TR><TD ALIGN="LEFT">PK id : Int</TD></TR><TR><TD ALIGN="LEFT">FK examId : Int</TD></TR><TR><TD ALIGN="LEFT">FK studentId : Int</TD></TR></TABLE>>];
+u -> c [label="1 : 0..* instructor"];
+u -> en [label="1 : 0..* student"];
+c -> g [label="1 : 0..*"];
+c -> en [label="1 : 0..*"];
+g -> en [label="0..1 : 0..*\nRESTRICT",penwidth=2];
+c -> e [label="1 : 0..*"];
+g -> e [label="0..1 : 0..*\nRESTRICT",penwidth=2];
+c -> q [label="1 : 0..*"];
+e -> a [label="1 : 0..*"];
+u -> q [label="1 : 0..* author",style=dashed,constraint=false];
+u -> a [label="1 : 0..* student",style=dashed,constraint=false];
+{rank=same;g;q;}
+{rank=same;en;e;}
+n [shape=note,style=filled,fillcolor="#FFF0C9",label="* SQL expression index; not expressed as a Prisma field.\n? = nullable; UQ = unique. Group references require the same course.\nExam groupId NULL means all enrolled students.\nAssessment entities are shown only as module boundaries."];
+a -> n [style=dotted,dir=none];
+
+}

@@ -1,0 +1,169 @@
+{
+  "title": "Students | Sequence — enroll student",
+  "participants": [
+    "Manager",
+    "React\nStudentsPanel",
+    "CoursesController\n+ guards",
+    "EnrollStudent\nUseCase",
+    "Repositories\nCourse / User /\nEnrollment",
+    "PostgreSQL"
+  ],
+  "steps": [
+    [
+      0,
+      1,
+      "Enter registered student email",
+      "call"
+    ],
+    [
+      1,
+      2,
+      "POST /api/courses/:id/students + JWT",
+      "call"
+    ],
+    [
+      2,
+      3,
+      "execute(courseId, email, actorId, role)",
+      "call"
+    ],
+    [
+      3,
+      4,
+      "courses.findById(courseId)",
+      "call"
+    ],
+    [
+      4,
+      5,
+      "SELECT Course",
+      "call"
+    ],
+    [
+      5,
+      4,
+      "Course or none",
+      "return"
+    ],
+    [
+      4,
+      3,
+      "Course or null",
+      "return"
+    ],
+    [
+      2,
+      5,
+      "Stop on 404 (missing course), 403 (not owner/admin), or guard/DTO rejection.",
+      "note"
+    ],
+    [
+      3,
+      4,
+      "users.findByEmail(normalized email)",
+      "call"
+    ],
+    [
+      4,
+      5,
+      "SELECT User",
+      "call"
+    ],
+    [
+      5,
+      4,
+      "User or none",
+      "return"
+    ],
+    [
+      4,
+      3,
+      "User or null",
+      "return"
+    ],
+    [
+      2,
+      5,
+      "Stop on 404 missing account; 400 if not active or not STUDENT.",
+      "note"
+    ],
+    [
+      3,
+      4,
+      "enrollments.findByCourseAndStudent",
+      "call"
+    ],
+    [
+      4,
+      5,
+      "SELECT Enrollment by unique pair",
+      "call"
+    ],
+    [
+      5,
+      4,
+      "Enrollment or none",
+      "return"
+    ],
+    [
+      4,
+      3,
+      "Enrollment or null",
+      "return"
+    ],
+    [
+      3,
+      5,
+      "If already enrolled: 409 (stop).",
+      "note"
+    ],
+    [
+      3,
+      4,
+      "enroll(courseId, studentId)",
+      "call"
+    ],
+    [
+      4,
+      5,
+      "INSERT Enrollment (groupId NULL)",
+      "call"
+    ],
+    [
+      3,
+      5,
+      "Concurrent duplicate: unique violation -> 409 (stop).",
+      "note"
+    ],
+    [
+      5,
+      4,
+      "Enrollment",
+      "return"
+    ],
+    [
+      4,
+      3,
+      "Enrollment entity",
+      "return"
+    ],
+    [
+      3,
+      2,
+      "EnrolledStudent DTO",
+      "return"
+    ],
+    [
+      2,
+      1,
+      "201 Created",
+      "return"
+    ],
+    [
+      1,
+      0,
+      "Refresh management data",
+      "return"
+    ]
+  ]
+}

@@ -1,0 +1,20 @@
+digraph G {
+graph [bgcolor="#F7FBFE",fontname="DejaVu Sans",fontsize=23,pad=0.35,nodesep=0.50,ranksep=0.75,labelloc=t,fontcolor="#0E2247",dpi=170];
+node [fontname="DejaVu Sans",fontsize=12,style="rounded,filled",shape=box,fillcolor="white",color="#07738F",fontcolor="#0E2247",margin="0.18,0.12"];
+edge [fontname="DejaVu Sans",fontsize=10,color="#07738F",fontcolor="#0E2247",arrowsize=0.7];
+label="Exam eligibility | Activity — reusable service";
+
+rankdir=TB;
+start [shape=circle,label="",width=.23,height=.23,fixedsize=true,fillcolor="#07738F"]; stop [shape=doublecircle,label="",width=.28,height=.28,fixedsize=true,fillcolor="#07738F"];
+input [label="Receive courseId, studentId, examGroupId\nfrom future Exams integration",fillcolor="#FFF0C9"];
+all [shape=diamond,label="examGroupId\nis NULL?",fillcolor="#E8F5F6"];
+valid [shape=diamond,label="Positive integer and group\nexists in same course?",fillcolor="#E8F5F6"];
+en [shape=diamond,label="Enrollment exists\nfor course + student?",fillcolor="#E8F5F6"];
+match [shape=diamond,label="All-course exam OR\nstudent group matches?",fillcolor="#E8F5F6"];
+bad1 [label="GROUP_MISMATCH",fillcolor="#FDEBEC"]; bad2 [label="NOT_ENROLLED",fillcolor="#FDEBEC"]; bad3 [label="WRONG_GROUP",fillcolor="#FDEBEC"]; ok [label="ELIGIBLE",fillcolor="#E8F5F6"];
+reject [label="checkEligibility: eligible=false\nassertEligible: throws 403",fillcolor="#FDEBEC"];
+accept [label="checkEligibility: eligible=true\nassertEligible: returns Enrollment",fillcolor="#E8F5F6"];
+start -> input -> all; all -> en [label="yes"]; all -> valid [label="no"]; valid -> en [label="yes"]; valid -> bad1 [label="no"]; en -> match [label="yes"]; en -> bad2 [label="no"]; match -> ok [label="yes"]; match -> bad3 [label="no"]; {bad1 bad2 bad3} -> reject; ok -> accept; {reject accept} -> stop;
+n [shape=note,label="Exam status, time, attempts, account checks\nbelong to the Exams / Auth modules.",fillcolor="#FFF0C9"]; accept -> n [dir=none,style=dotted];
+
+}

@@ -1,0 +1,19 @@
+digraph G {
+graph [bgcolor="#F7FBFE",fontname="DejaVu Sans",fontsize=23,pad=0.35,nodesep=0.50,ranksep=0.75,labelloc=t,fontcolor="#0E2247",dpi=170];
+node [fontname="DejaVu Sans",fontsize=12,style="rounded,filled",shape=box,fillcolor="white",color="#07738F",fontcolor="#0E2247",margin="0.18,0.12"];
+edge [fontname="DejaVu Sans",fontsize=10,color="#07738F",fontcolor="#0E2247",arrowsize=0.7];
+label="Courses | Lifecycle — implemented (conceptual)";
+
+rankdir=LR;
+start [shape=circle,label="",width=.24,height=.24,fixedsize=true,fillcolor="#07738F"];
+active [label="Existing course\n(no status field)",fillcolor="#E8F5F6"];
+gone [label="Deleted\nrecord removed",fillcolor="#FDEBEC"];
+stop [shape=doublecircle,label="",width=.30,height=.30,fixedsize=true,fillcolor="#07738F"];
+start -> active [label="create"];
+active -> active [label="edit / manage enrollments and groups\nOR delete rejected (409): assessments exist"];
+active -> gone [label="authorized atomic deletion\nno exams / questions / attempts"];
+gone -> stop;
+note [shape=note,label="Conceptual lifecycle, not a Course.status enum.\nNo archive or restore implementation.\nDeletion is not reversible through this module.",fillcolor="#FFF0C9"];
+active -> note [style=dotted,dir=none];
+
+}

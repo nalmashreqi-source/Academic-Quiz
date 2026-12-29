@@ -1,0 +1,26 @@
+digraph G {
+graph [bgcolor="#F7FBFE",fontname="DejaVu Sans",fontsize=23,pad=0.35,nodesep=0.50,ranksep=0.75,labelloc=t,fontcolor="#0E2247",dpi=170];
+node [fontname="DejaVu Sans",fontsize=12,style="rounded,filled",shape=box,fillcolor="white",color="#07738F",fontcolor="#0E2247",margin="0.18,0.12"];
+edge [fontname="DejaVu Sans",fontsize=10,color="#07738F",fontcolor="#0E2247",arrowsize=0.7];
+label="Courses, Students & Groups | Clean architecture";
+
+rankdir=TB;
+subgraph cluster_front {label="Frontend | React + TypeScript"; color="#07738F"; style=rounded;
+pages [label="CoursesPage / CourseDetailPage\nCourseFormModal"]; panels [label="CourseStudentsPanel\nCourseGroupsPanel / GroupFormModal"]; api [label="coursesApi / groupsApi\nshared apiRequest",fillcolor="#E8F5F6"]; pages -> panels; {pages panels} -> api;}
+subgraph cluster_back {label="Backend | NestJS"; color="#07738F"; style=rounded;
+p [label="Presentation\nCoursesController / GroupsController\nJWT + Roles guards, DTOs, PositiveIntPipe"];
+app [label="Application\nCourse / Enrollment / Group use cases\nExamEligibilityService",fillcolor="#E8F5F6"];
+d [label="Domain\nCourse, Enrollment, Group\nCourseRepository, EnrollmentRepository, GroupRepository",fillcolor="#E8F5F6"];
+infra [label="Infrastructure\nPrisma repositories + PrismaService"];
+di [label="AppModule\nDI binds repository tokens",shape=component];
+p -> app; app -> d [label="depends on contracts"];
+infra -> d [label="implements",style=dashed,arrowhead=empty];
+di -> app [style=dotted]; di -> infra [style=dotted];}
+db [shape=cylinder,label="PostgreSQL\nConstraints + transactions"];
+other [label="Exams / Attempts module\nFuture caller of eligibility service",style="rounded,filled,dashed",fillcolor="#FFF0C9"];
+api -> p [label="REST / JSON + JWT"];
+infra -> db [label="Prisma ORM"];
+other -> app [label="integration pending",style=dashed];
+
+
+}

@@ -1,0 +1,15 @@
+digraph G {
+graph [bgcolor="#F7FBFE",fontname="DejaVu Sans",fontsize=23,pad=0.35,nodesep=0.50,ranksep=0.75,labelloc=t,fontcolor="#0E2247",dpi=170];
+node [fontname="DejaVu Sans",fontsize=12,style="rounded,filled",shape=box,fillcolor="white",color="#07738F",fontcolor="#0E2247",margin="0.18,0.12"];
+edge [fontname="DejaVu Sans",fontsize=10,color="#07738F",fontcolor="#0E2247",arrowsize=0.7];
+label="Students | Activity — enroll student";
+
+rankdir=TB;
+start [shape=circle,label="",width=.23,height=.23,fixedsize=true,fillcolor="#07738F"]; stop [shape=doublecircle,label="",width=.28,height=.28,fixedsize=true,fillcolor="#07738F"];
+form [label="Select course and enter student email"]; valid [shape=diamond,label="Authenticated, valid DTO,\nmanager role?",fillcolor="#E8F5F6"]; owned [shape=diamond,label="Course exists and\nowner or admin?",fillcolor="#E8F5F6"];
+lookup [label="Normalize email; find user"]; eligible [shape=diamond,label="Existing active\nSTUDENT account?",fillcolor="#E8F5F6"]; dup [shape=diamond,label="Already enrolled?",fillcolor="#E8F5F6"];
+insert [label="Insert Enrollment\n(groupId = NULL, unique course/student)"]; constraint [shape=diamond,label="Unique conflict?",fillcolor="#E8F5F6"]; ok [label="201 Created; return enrolled student DTO\nrefresh student and group data",fillcolor="#E8F5F6"];
+bad [label="400 / 401 / 403",fillcolor="#FDEBEC"]; no [label="404 missing / 403 forbidden",fillcolor="#FDEBEC"]; invalid [label="404 missing / 400 invalid account",fillcolor="#FDEBEC"]; conflict [label="409 duplicate enrollment",fillcolor="#FDEBEC"];
+start -> form -> valid; valid -> owned [label="yes"]; valid -> bad [label="no"]; owned -> lookup [label="yes"]; owned -> no [label="no"]; lookup -> eligible; eligible -> dup [label="yes"]; eligible -> invalid [label="no"]; dup -> conflict [label="yes"]; dup -> insert [label="no"]; insert -> constraint; constraint -> conflict [label="yes"]; constraint -> ok [label="no"]; {bad no invalid conflict ok} -> stop;
+
+}

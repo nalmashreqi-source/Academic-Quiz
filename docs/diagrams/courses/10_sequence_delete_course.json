@@ -1,0 +1,151 @@
+{
+  "title": "Courses | Sequence — atomic course deletion",
+  "participants": [
+    "Manager",
+    "React\nCourses UI",
+    "CoursesController\n+ guards",
+    "DeleteCourse\nUseCase",
+    "PrismaCourse\nRepository",
+    "PostgreSQL"
+  ],
+  "steps": [
+    [
+      0,
+      1,
+      "Confirm deletion",
+      "call"
+    ],
+    [
+      1,
+      2,
+      "DELETE /api/courses/:id + JWT",
+      "call"
+    ],
+    [
+      2,
+      3,
+      "execute(courseId, userId, role)",
+      "call"
+    ],
+    [
+      3,
+      4,
+      "findById(courseId)",
+      "call"
+    ],
+    [
+      4,
+      5,
+      "SELECT Course",
+      "call"
+    ],
+    [
+      5,
+      4,
+      "Course or none",
+      "return"
+    ],
+    [
+      4,
+      3,
+      "Course entity or null",
+      "return"
+    ],
+    [
+      2,
+      5,
+      "Stop on 404 missing course or 403 not owner/admin; guard/DTO errors also stop.",
+      "note"
+    ],
+    [
+      3,
+      4,
+      "deleteIfNoAssessments(courseId)",
+      "call"
+    ],
+    [
+      4,
+      5,
+      "BEGIN transaction (ReadCommitted)",
+      "call"
+    ],
+    [
+      4,
+      5,
+      "SELECT id FROM Course ... FOR UPDATE",
+      "call"
+    ],
+    [
+      5,
+      4,
+      "Locked row or none",
+      "return"
+    ],
+    [
+      3,
+      5,
+      "If row absent: rollback and return 404.",
+      "note"
+    ],
+    [
+      4,
+      5,
+      "Count exams, questions and attempts",
+      "call"
+    ],
+    [
+      5,
+      4,
+      "Dependency counts",
+      "return"
+    ],
+    [
+      3,
+      5,
+      "If any count > 0: ROLLBACK, return 409. Otherwise continue.",
+      "note"
+    ],
+    [
+      4,
+      5,
+      "DELETE Course in same transaction",
+      "call"
+    ],
+    [
+      4,
+      5,
+      "COMMIT",
+      "call"
+    ],
+    [
+      3,
+      5,
+      "FK conflict: rollback and 409; missing record: 404.",
+      "note"
+    ],
+    [
+      4,
+      3,
+      "Success (void)",
+      "return"
+    ],
+    [
+      3,
+      2,
+      "Success",
+      "return"
+    ],
+    [
+      2,
+      1,
+      "204 No Content",
+      "return"
+    ],
+    [
+      1,
+      0,
+      "Return to refreshed course list",
+      "return"
+    ]
+  ]
+}

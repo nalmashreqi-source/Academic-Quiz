@@ -1,0 +1,49 @@
+@startuml
+skinparam backgroundColor #F7FBFE
+skinparam ArrowColor #07738F
+skinparam shadowing false
+title Groups | Sequence — assign, move or unassign
+actor "Manager" as P0
+participant "React\nStudentsPanel" as P1
+participant "CoursesController\n+ guards" as P2
+participant "AssignStudentGroup\nUseCase" as P3
+participant "Repositories\nCourse / Group /\nEnrollment" as P4
+database "PostgreSQL" as P5
+P0 -> P1 : Choose group or “no group”
+P1 -> P2 : PATCH /api/courses/:id/students/:studentId/group
+P2 -> P3 : execute(courseId, studentId, groupId, actor)
+P3 -> P4 : courses.findById(courseId)
+P4 -> P5 : SELECT Course
+P5 --> P4 : Course or none
+P4 --> P3 : Course or null
+note over P2,P5
+Stop: 403 unauthorized; 404 missing course.
+end note
+P3 -> P4 : enrollments.findByCourseAndStudent
+P4 -> P5 : SELECT Enrollment by unique pair
+P5 --> P4 : Enrollment or none
+P4 --> P3 : Enrollment or null
+note over P3,P5
+Enrollment missing: 404 (stop).
+end note
+note over P3,P5
+Only if groupId is not NULL: resolve group and check belongsToCourse.
+end note
+P3 -> P4 : groups.findById(groupId) [non-null only]
+P4 -> P5 : SELECT Group [non-null only]
+P5 --> P4 : Group record or none
+P4 --> P3 : Group or null
+note over P3,P5
+Non-null group: 404 if missing; 400 if from another course. NULL skips lookup.
+end note
+P3 -> P4 : assignGroup(courseId, studentId, groupId)
+P4 -> P5 : UPDATE Enrollment.groupId (composite FK)
+note over P3,P5
+Constraint rejection: 400; enrollment deleted concurrently: 404.
+end note
+P5 --> P4 : Updated record
+P4 --> P3 : Enrollment entity
+P3 --> P2 : AssignedStudentGroup DTO
+P2 --> P1 : 200 OK
+P1 --> P0 : Refresh students and group counts
+@enduml
