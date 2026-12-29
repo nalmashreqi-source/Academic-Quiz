@@ -1,3 +1,7 @@
+import { ExamsService } from './application/services/exams.service.js';
+import { EXAM_REPOSITORY } from './domain/interfaces/exam.repository.js';
+import { PrismaExamRepository } from './infrastructure/repositories/prisma-exam.repository.js';
+import { ExamsController } from './presentation/controllers/exams.controller.js';
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { APP_FILTER } from '@nestjs/core';
@@ -79,6 +83,7 @@ import { RolesGuard } from './presentation/guards/roles.guard.js';
     WorkspaceController,
     CoursesController,
     GroupsController,
+    ExamsController,
   ],
   providers: [
     AppService,
@@ -114,6 +119,8 @@ import { RolesGuard } from './presentation/guards/roles.guard.js';
     DeleteGroupUseCase,
     AssignStudentGroupUseCase,
     ExamEligibilityService,
+    ExamsService,
+    { provide: EXAM_REPOSITORY, useClass: PrismaExamRepository },
     JwtAuthGuard,
     ActiveUserGuard,
     RolesGuard,

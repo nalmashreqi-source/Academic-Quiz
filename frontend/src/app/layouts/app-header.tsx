@@ -32,6 +32,11 @@ const ROUTE_TITLES: Array<{ match: (path: string) => boolean; title: string; sub
     subtitle: 'إدارة المجموعات والطلاب المسجلين',
   },
   {
+    match: (p) => p === '/exams' || p.startsWith('/exams/'),
+    title: 'إدارة الاختبارات',
+    subtitle: 'إنشاء الاختبارات وجدولتها ونشرها',
+  },
+  {
     match: (p) => p === '/users',
     title: 'إدارة المستخدمين',
     subtitle: 'إدارة الحسابات والأدوار والصلاحيات',
@@ -138,6 +143,7 @@ export function AppHeader() {
       label: isStaff ? 'المقررات والطلاب' : 'مقرراتي الدراسية',
       icon: <CoursesIcon />,
     },
+    ...(user.role === 'INSTRUCTOR' ? [{ to: '/exams', label: 'الاختبارات', icon: <CoursesIcon /> }] : []),
   ];
 
   const managementNav: NavItem[] = [
