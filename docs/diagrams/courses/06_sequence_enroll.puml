@@ -1,0 +1,46 @@
+@startuml
+skinparam backgroundColor #F7FBFE
+skinparam ArrowColor #07738F
+skinparam shadowing false
+title Students | Sequence — enroll student
+actor "Manager" as P0
+participant "React\nStudentsPanel" as P1
+participant "CoursesController\n+ guards" as P2
+participant "EnrollStudent\nUseCase" as P3
+participant "Repositories\nCourse / User /\nEnrollment" as P4
+database "PostgreSQL" as P5
+P0 -> P1 : Enter registered student email
+P1 -> P2 : POST /api/courses/:id/students + JWT
+P2 -> P3 : execute(courseId, email, actorId, role)
+P3 -> P4 : courses.findById(courseId)
+P4 -> P5 : SELECT Course
+P5 --> P4 : Course or none
+P4 --> P3 : Course or null
+note over P2,P5
+Stop on 404 (missing course), 403 (not owner/admin), or guard/DTO rejection.
+end note
+P3 -> P4 : users.findByEmail(normalized email)
+P4 -> P5 : SELECT User
+P5 --> P4 : User or none
+P4 --> P3 : User or null
+note over P2,P5
+Stop on 404 missing account; 400 if not active or not STUDENT.
+end note
+P3 -> P4 : enrollments.findByCourseAndStudent
+P4 -> P5 : SELECT Enrollment by unique pair
+P5 --> P4 : Enrollment or none
+P4 --> P3 : Enrollment or null
+note over P3,P5
+If already enrolled: 409 (stop).
+end note
+P3 -> P4 : enroll(courseId, studentId)
+P4 -> P5 : INSERT Enrollment (groupId NULL)
+note over P3,P5
+Concurrent duplicate: unique violation -> 409 (stop).
+end note
+P5 --> P4 : Enrollment
+P4 --> P3 : Enrollment entity
+P3 --> P2 : EnrolledStudent DTO
+P2 --> P1 : 201 Created
+P1 --> P0 : Refresh management data
+@enduml

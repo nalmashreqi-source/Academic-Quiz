@@ -1,0 +1,22 @@
+digraph G {
+graph [bgcolor="#F7FBFE",fontname="DejaVu Sans",fontsize=23,pad=0.35,nodesep=0.50,ranksep=0.75,labelloc=t,fontcolor="#0E2247",dpi=170];
+node [fontname="DejaVu Sans",fontsize=12,style="rounded,filled",shape=box,fillcolor="white",color="#07738F",fontcolor="#0E2247",margin="0.18,0.12"];
+edge [fontname="DejaVu Sans",fontsize=10,color="#07738F",fontcolor="#0E2247",arrowsize=0.7];
+label="Courses, Students & Groups | Use cases";
+
+rankdir=LR;
+actor [shape=plaintext,label="«actor»\nInstructor"]; admin [shape=plaintext,label="«actor»\nAdmin"];
+student [shape=plaintext,label="«actor»\nStudent"]; exams [shape=plaintext,label="«external module»\nExams / Attempts\n(integration pending)"];
+manager [shape=plaintext,label="«actor»\nAuthorized manager"];
+actor -> manager [arrowhead=empty]; admin -> manager [arrowhead=empty];
+subgraph cluster_system { label="Courses, Students & Groups module"; color="#07738F"; style=rounded;
+node [shape=ellipse,fillcolor="#E8F5F6"];
+list [label="List / view authorized\ncourses"]; create [label="Create / update course"]; del [label="Delete course\nif no assessments"]; enroll [label="Enroll / list / remove\ncourse students"]; groups [label="Create / list / update / delete\ncourse groups"]; assign [label="Assign / move / unassign\nenrolled student"]; eligibility [label="Check exam eligibility\n(service implemented)"];
+{rank=same;list;create;del;enroll;groups;assign;eligibility;}
+}
+manager -> {list create del enroll groups assign} [dir=none];
+student -> list [dir=none]; exams -> eligibility [style=dashed,dir=none];
+note [shape=note,label="Managers: owner instructor or admin\nCreate: instructorId from authenticated user\nStudent: enrolled courses only\nExam eligibility: course + target group",fillcolor="#FFF0C9"];
+assign -> note [style=dotted,dir=none];
+
+}

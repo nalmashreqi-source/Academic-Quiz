@@ -8,6 +8,9 @@ import { UsersPage } from '../../features/auth/pages/users-page';
 import { WorkspacePage } from '../../features/auth/pages/workspace-page';
 import { CourseDetailPage } from '../../features/courses/pages/course-detail-page';
 import { CoursesPage } from '../../features/courses/pages/courses-page';
+import { ExamsPage } from '../../features/exams/pages/exams-page';
+import { ExamEditorPage } from '../../features/exams/pages/exam-editor-page';
+import { ExamDetailsPage } from '../../features/exams/pages/exam-details-page';
 import { DashboardPage } from '../../features/dashboard/pages/dashboard-page';
 import { ExamMonitoringPage } from '../../features/monitoring/pages/exam-monitoring-page';
 import { ExamResultsPage } from '../../features/results/pages/exam-results-page';
@@ -42,6 +45,13 @@ export function AppRouter() {
             <Route path="/workspace" element={<WorkspacePage />} />
             <Route path="/exams/:examId/results" element={<ExamResultsPage />} />
             <Route path="/exams/:examId/monitoring" element={<ExamMonitoringPage />} />
+          </Route>
+
+          <Route element={<RoleRoute allowedRoles={['INSTRUCTOR']} />}>
+            <Route path="/exams" element={<ExamsPage />} />
+            <Route path="/exams/new" element={<ExamEditorPage />} />
+            <Route path="/exams/:examId/edit" element={<ExamEditorPage />} />
+            <Route path="/exams/:examId" element={<ExamDetailsPage />} />
           </Route>
 
           <Route element={<RoleRoute allowedRoles={['ADMIN']} />}>

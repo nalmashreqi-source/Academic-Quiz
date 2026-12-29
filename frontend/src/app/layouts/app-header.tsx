@@ -32,6 +32,7 @@ const ROUTE_TITLES: Array<{ match: (path: string) => boolean; title: string; sub
     subtitle: 'إدارة المجموعات والطلاب المسجلين',
   },
   {
+<<<<<<< HEAD
     match: (p) => p.startsWith('/exams') || p.startsWith('/attempts'),
     title: 'الاختبارات والمحاولات',
     subtitle: 'أداء الاختبارات والمتابعة الفورية',
@@ -40,6 +41,11 @@ const ROUTE_TITLES: Array<{ match: (path: string) => boolean; title: string; sub
     match: (p) => p.startsWith('/results'),
     title: 'النتائج والتقارير',
     subtitle: 'استعراض الدرجات وسجل المحاولات',
+=======
+    match: (p) => p === '/exams' || p.startsWith('/exams/'),
+    title: 'إدارة الاختبارات',
+    subtitle: 'إنشاء الاختبارات وجدولتها ونشرها',
+>>>>>>> origin/dev
   },
   {
     match: (p) => p === '/users',
@@ -167,12 +173,16 @@ export function AppHeader() {
       label: isStaff ? 'المقررات والطلاب' : 'مقرراتي الدراسية',
       icon: <CoursesIcon />,
     },
+<<<<<<< HEAD
     ...(user.role === 'STUDENT'
       ? [
           { to: '/exams/join', label: 'الاختبارات المتاحة', icon: <ExamsIcon /> },
           { to: '/results/history', label: 'نتائجي ومحاولاتي', icon: <ResultsIcon /> },
         ]
       : []),
+=======
+    ...(user.role === 'INSTRUCTOR' ? [{ to: '/exams', label: 'الاختبارات', icon: <CoursesIcon /> }] : []),
+>>>>>>> origin/dev
   ];
 
   const managementNav: NavItem[] = [

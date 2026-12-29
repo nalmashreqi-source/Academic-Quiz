@@ -1,0 +1,121 @@
+{
+  "title": "Courses | Sequence — create course",
+  "participants": [
+    "Manager",
+    "React\nCourseFormModal",
+    "CoursesController\n+ guards",
+    "CreateCourse\nUseCase",
+    "CourseRepository",
+    "PostgreSQL"
+  ],
+  "steps": [
+    [
+      0,
+      1,
+      "Enter code, title, description",
+      "call"
+    ],
+    [
+      1,
+      2,
+      "POST /api/courses + JWT",
+      "call"
+    ],
+    [
+      1,
+      3,
+      "Stop on invalid DTO / authentication / role: 400 / 401 / 403.",
+      "note"
+    ],
+    [
+      2,
+      3,
+      "execute(body, instructorId = user.sub)",
+      "call"
+    ],
+    [
+      3,
+      3,
+      "Validate / normalize fields",
+      "call"
+    ],
+    [
+      3,
+      4,
+      "findByCode(normalized code)",
+      "call"
+    ],
+    [
+      4,
+      5,
+      "SELECT Course by code",
+      "call"
+    ],
+    [
+      5,
+      4,
+      "Existing course or none",
+      "return"
+    ],
+    [
+      4,
+      3,
+      "Course or null",
+      "return"
+    ],
+    [
+      2,
+      5,
+      "If code exists: 409 (stop).",
+      "note"
+    ],
+    [
+      3,
+      4,
+      "create(normalized data)",
+      "call"
+    ],
+    [
+      4,
+      5,
+      "INSERT Course (unique code)",
+      "call"
+    ],
+    [
+      3,
+      5,
+      "Concurrent duplicate: unique violation -> 409 (stop).",
+      "note"
+    ],
+    [
+      5,
+      4,
+      "Saved record",
+      "return"
+    ],
+    [
+      4,
+      3,
+      "Course entity",
+      "return"
+    ],
+    [
+      3,
+      2,
+      "Course",
+      "return"
+    ],
+    [
+      2,
+      1,
+      "201 Created",
+      "return"
+    ],
+    [
+      1,
+      0,
+      "Refresh list / show success",
+      "return"
+    ]
+  ]
+}

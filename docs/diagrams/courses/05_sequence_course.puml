@@ -1,0 +1,36 @@
+@startuml
+skinparam backgroundColor #F7FBFE
+skinparam ArrowColor #07738F
+skinparam shadowing false
+title Courses | Sequence — create course
+actor "Manager" as P0
+participant "React\nCourseFormModal" as P1
+participant "CoursesController\n+ guards" as P2
+participant "CreateCourse\nUseCase" as P3
+participant "CourseRepository" as P4
+database "PostgreSQL" as P5
+P0 -> P1 : Enter code, title, description
+P1 -> P2 : POST /api/courses + JWT
+note over P1,P3
+Stop on invalid DTO / authentication / role: 400 / 401 / 403.
+end note
+P2 -> P3 : execute(body, instructorId = user.sub)
+P3 -> P3 : Validate / normalize fields
+P3 -> P4 : findByCode(normalized code)
+P4 -> P5 : SELECT Course by code
+P5 --> P4 : Existing course or none
+P4 --> P3 : Course or null
+note over P2,P5
+If code exists: 409 (stop).
+end note
+P3 -> P4 : create(normalized data)
+P4 -> P5 : INSERT Course (unique code)
+note over P3,P5
+Concurrent duplicate: unique violation -> 409 (stop).
+end note
+P5 --> P4 : Saved record
+P4 --> P3 : Course entity
+P3 --> P2 : Course
+P2 --> P1 : 201 Created
+P1 --> P0 : Refresh list / show success
+@enduml

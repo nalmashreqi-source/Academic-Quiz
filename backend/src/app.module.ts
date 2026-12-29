@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+﻿import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { APP_FILTER } from '@nestjs/core';
 import { JwtModule } from '@nestjs/jwt';
@@ -7,6 +7,7 @@ import { AppService } from './app.service.js';
 import { PASSWORD_HASHER } from './application/interfaces/password-hasher.interface.js';
 import { TOKEN_SERVICE } from './application/interfaces/token-service.interface.js';
 import { ExamEligibilityService } from './application/services/exam-eligibility.service.js';
+import { ExamsService } from './application/services/exams.service.js';
 import { AssignStudentGroupUseCase } from './application/use-cases/assign-student-group.use-case.js';
 import { ChangePasswordUseCase } from './application/use-cases/change-password.use-case.js';
 import { CreateCourseUseCase } from './application/use-cases/create-course.use-case.js';
@@ -45,6 +46,7 @@ import { UpdateUserStatusUseCase } from './application/use-cases/update-user-sta
 import { ATTEMPT_REPOSITORY } from './domain/interfaces/attempt.repository.js';
 import { COURSE_REPOSITORY } from './domain/interfaces/course.repository.js';
 import { ENROLLMENT_REPOSITORY } from './domain/interfaces/enrollment.repository.js';
+import { EXAM_REPOSITORY } from './domain/interfaces/exam.repository.js';
 import { GROUP_REPOSITORY } from './domain/interfaces/group.repository.js';
 import { RESULT_REPOSITORY } from './domain/interfaces/result.repository.js';
 import { USER_REPOSITORY } from './domain/interfaces/user.repository.js';
@@ -54,6 +56,7 @@ import { PrismaModule } from './infrastructure/database/prisma.module.js';
 import { PrismaAttemptRepository } from './infrastructure/repositories/prisma-attempt.repository.js';
 import { PrismaCourseRepository } from './infrastructure/repositories/prisma-course.repository.js';
 import { PrismaEnrollmentRepository } from './infrastructure/repositories/prisma-enrollment.repository.js';
+import { PrismaExamRepository } from './infrastructure/repositories/prisma-exam.repository.js';
 import { PrismaGroupRepository } from './infrastructure/repositories/prisma-group.repository.js';
 import { PrismaResultRepository } from './infrastructure/repositories/prisma-result.repository.js';
 import { PrismaUserRepository } from './infrastructure/repositories/prisma-user.repository.js';
@@ -63,6 +66,7 @@ import { ScryptPasswordHasher } from './infrastructure/security/scrypt-password-
 import { AttemptsController } from './presentation/controllers/attempts.controller.js';
 import { AuthController } from './presentation/controllers/auth.controller.js';
 import { CoursesController } from './presentation/controllers/courses.controller.js';
+import { ExamsController } from './presentation/controllers/exams.controller.js';
 import { GroupsController } from './presentation/controllers/groups.controller.js';
 import { MonitoringController } from './presentation/controllers/monitoring.controller.js';
 import { ResultsController } from './presentation/controllers/results.controller.js';
@@ -97,6 +101,7 @@ import { RolesGuard } from './presentation/guards/roles.guard.js';
     WorkspaceController,
     CoursesController,
     GroupsController,
+    ExamsController,
     AttemptsController,
     ResultsController,
     MonitoringController,
@@ -108,6 +113,7 @@ import { RolesGuard } from './presentation/guards/roles.guard.js';
     { provide: COURSE_REPOSITORY, useClass: PrismaCourseRepository },
     { provide: GROUP_REPOSITORY, useClass: PrismaGroupRepository },
     { provide: ENROLLMENT_REPOSITORY, useClass: PrismaEnrollmentRepository },
+    { provide: EXAM_REPOSITORY, useClass: PrismaExamRepository },
     { provide: ATTEMPT_REPOSITORY, useClass: PrismaAttemptRepository },
     { provide: RESULT_REPOSITORY, useClass: PrismaResultRepository },
     { provide: PASSWORD_HASHER, useClass: ScryptPasswordHasher },
@@ -137,6 +143,7 @@ import { RolesGuard } from './presentation/guards/roles.guard.js';
     DeleteGroupUseCase,
     AssignStudentGroupUseCase,
     ExamEligibilityService,
+    ExamsService,
     ListAvailableExamsUseCase,
     JoinExamUseCase,
     StartAttemptUseCase,
