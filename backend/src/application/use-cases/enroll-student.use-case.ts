@@ -67,6 +67,8 @@ export class EnrollStudentUseCase {
       studentId: student.id,
       fullName: student.fullName,
       email: student.email,
+      groupId: enrollment.groupId,
+      groupName: null,
       enrolledAt: enrollment.enrolledAt,
     };
   }

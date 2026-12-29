@@ -53,6 +53,7 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   User: 'User',
   Course: 'Course',
+  Group: 'Group',
   Enrollment: 'Enrollment',
   Question: 'Question',
   Choice: 'Choice',
@@ -106,10 +107,23 @@ export const CourseScalarFieldEnum = {
 export type CourseScalarFieldEnum = (typeof CourseScalarFieldEnum)[keyof typeof CourseScalarFieldEnum]
 
 
+export const GroupScalarFieldEnum = {
+  id: 'id',
+  courseId: 'courseId',
+  name: 'name',
+  description: 'description',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type GroupScalarFieldEnum = (typeof GroupScalarFieldEnum)[keyof typeof GroupScalarFieldEnum]
+
+
 export const EnrollmentScalarFieldEnum = {
   id: 'id',
   courseId: 'courseId',
   studentId: 'studentId',
+  groupId: 'groupId',
   enrolledAt: 'enrolledAt'
 } as const
 
@@ -145,6 +159,7 @@ export type ChoiceScalarFieldEnum = (typeof ChoiceScalarFieldEnum)[keyof typeof 
 export const ExamScalarFieldEnum = {
   id: 'id',
   courseId: 'courseId',
+  groupId: 'groupId',
   title: 'title',
   description: 'description',
   code: 'code',
