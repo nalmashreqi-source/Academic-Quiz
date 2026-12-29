@@ -28,6 +28,9 @@ export class ChangePasswordUseCase {
     if (!user) {
       throw new NotFoundDomainException('User not found');
     }
+    if (!user.isActive) {
+      throw new UnauthorizedDomainException('Account is inactive');
+    }
 
     const isCurrentValid = await this.passwordHasher.verify(
       command.currentPassword,

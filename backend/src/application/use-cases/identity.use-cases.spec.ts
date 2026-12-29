@@ -3,11 +3,13 @@ import { UserRole } from '../../domain/enums/user-role.enum.js';
 import {
   BadRequestDomainException,
   ConflictDomainException,
+  NotFoundDomainException,
   UnauthorizedDomainException,
 } from '../../domain/exceptions/domain.exception.js';
 import type { UserRepository } from '../../domain/interfaces/user.repository.js';
 import type { PasswordHasher } from '../interfaces/password-hasher.interface.js';
 import { ChangePasswordUseCase } from './change-password.use-case.js';
+import { GetUserByIdUseCase } from './get-user-by-id.use-case.js';
 import { ListUsersUseCase } from './list-users.use-case.js';
 import { UpdateProfileUseCase } from './update-profile.use-case.js';
 import { UpdateUserRoleUseCase } from './update-user-role.use-case.js';
@@ -137,5 +139,43 @@ describe('Extended Identity use cases (profile, password, admin users)', () => {
       isActive: false,
     });
     expect(updatedStatus.isActive).toBe(false);
+  });
+
+  it('rejects profile updates and password changes for inactive users or blank names', async () => {
+    const { users, passwordHasher } = makeDeps();
+    vi.mocked(users.findById).mockResolvedValue(makeUser({ isActive: false }));
+
+    const profileUseCase = new UpdateProfileUseCase(users);
+    await expect(
+      profileUseCase.execute({ userId: 1, fullName: 'Valid Name' }),
+    ).rejects.toBeInstanceOf(UnauthorizedDomainException);
+
+    const passwordUseCase = new ChangePasswordUseCase(users, passwordHasher);
+    await expect(
+      passwordUseCase.execute({
+        userId: 1,
+        currentPassword: 'OldPassword123',
+        newPassword: 'NewPassword123',
+      }),
+    ).rejects.toBeInstanceOf(UnauthorizedDomainException);
+
+    vi.mocked(users.findById).mockResolvedValue(makeUser({ isActive: true }));
+    await expect(
+      profileUseCase.execute({ userId: 1, fullName: '   ' }),
+    ).rejects.toBeInstanceOf(BadRequestDomainException);
+  });
+
+  it('returns inactive users in GetUserByIdUseCase and throws 404 when missing', async () => {
+    const { users } = makeDeps();
+    const useCase = new GetUserByIdUseCase(users);
+
+    vi.mocked(users.findById).mockResolvedValue(makeUser({ id: 7, isActive: false }));
+    const user = await useCase.execute(7);
+    expect(user.id).toBe(7);
+    expect(user.isActive).toBe(false);
+    expect('passwordHash' in user).toBe(false);
+
+    vi.mocked(users.findById).mockResolvedValue(null);
+    await expect(useCase.execute(999)).rejects.toBeInstanceOf(NotFoundDomainException);
   });
 });

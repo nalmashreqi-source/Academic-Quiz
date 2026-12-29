@@ -39,6 +39,11 @@ export class RegisterUseCase {
     }
 
     const email = command.email.trim().toLowerCase();
+    const fullName = command.fullName.trim();
+    if (fullName.length < 2) {
+      throw new BadRequestDomainException('Full name must be at least 2 characters');
+    }
+
     const existing = await this.users.findByEmail(email);
     if (existing) {
       throw new ConflictDomainException('An account with this email already exists');
@@ -47,7 +52,7 @@ export class RegisterUseCase {
     const passwordHash = await this.passwordHasher.hash(command.password);
     const user = await this.users.create({
       email,
-      fullName: command.fullName.trim(),
+      fullName,
       passwordHash,
       role,
     });

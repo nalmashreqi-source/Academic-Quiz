@@ -99,6 +99,19 @@ describe('Auth use cases (FR-01, NFR-03, TC-01, TC-02)', () => {
     ).rejects.toBeInstanceOf(BadRequestDomainException);
   });
 
+  it('rejects whitespace-only fullName on registration', async () => {
+    const { users, passwordHasher, tokenService } = makeDeps();
+    const useCase = new RegisterUseCase(users, passwordHasher, tokenService);
+
+    await expect(
+      useCase.execute({
+        email: 'student@university.edu',
+        fullName: '   ',
+        password: 'StrongPassword123',
+      }),
+    ).rejects.toBeInstanceOf(BadRequestDomainException);
+  });
+
   it('logs in with valid credentials (TC-01)', async () => {
     const { users, passwordHasher, tokenService } = makeDeps();
     vi.mocked(users.findByEmail).mockResolvedValue(makeUser());
@@ -112,6 +125,22 @@ describe('Auth use cases (FR-01, NFR-03, TC-01, TC-02)', () => {
 
     expect(result.accessToken).toBe('signed-jwt-token');
     expect(result.user.email).toBe('student@university.edu');
+  });
+
+  it('verifies against a dummy hash when email does not exist (timing-safe login)', async () => {
+    const { users, passwordHasher, tokenService } = makeDeps();
+    vi.mocked(users.findByEmail).mockResolvedValue(null);
+    vi.mocked(passwordHasher.verify).mockResolvedValue(false);
+
+    const useCase = new LoginUseCase(users, passwordHasher, tokenService);
+    await expect(
+      useCase.execute({
+        email: 'unknown@university.edu',
+        password: 'AnyPassword123',
+      }),
+    ).rejects.toBeInstanceOf(UnauthorizedDomainException);
+
+    expect(passwordHasher.verify).toHaveBeenCalledTimes(1);
   });
 
   it('rejects invalid password on login (TC-02)', async () => {
