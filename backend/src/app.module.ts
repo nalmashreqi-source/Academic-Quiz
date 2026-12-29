@@ -6,14 +6,22 @@ import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { PASSWORD_HASHER } from './application/interfaces/password-hasher.interface.js';
 import { TOKEN_SERVICE } from './application/interfaces/token-service.interface.js';
+import { ExamEligibilityService } from './application/services/exam-eligibility.service.js';
+import { AssignStudentGroupUseCase } from './application/use-cases/assign-student-group.use-case.js';
 import { ChangePasswordUseCase } from './application/use-cases/change-password.use-case.js';
 import { CreateCourseUseCase } from './application/use-cases/create-course.use-case.js';
+import { CreateGroupUseCase } from './application/use-cases/create-group.use-case.js';
 import { DeleteCourseUseCase } from './application/use-cases/delete-course.use-case.js';
+import { DeleteGroupUseCase } from './application/use-cases/delete-group.use-case.js';
 import { EnrollStudentUseCase } from './application/use-cases/enroll-student.use-case.js';
 import { GetCourseUseCase } from './application/use-cases/get-course.use-case.js';
 import { GetCurrentUserUseCase } from './application/use-cases/get-current-user.use-case.js';
+import { GetInstructorWorkspaceUseCase } from './application/use-cases/get-instructor-workspace.use-case.js';
+import { GetUserByIdUseCase } from './application/use-cases/get-user-by-id.use-case.js';
+import { GetWorkspaceOverviewUseCase } from './application/use-cases/get-workspace-overview.use-case.js';
 import { JoinExamUseCase } from './application/use-cases/join-exam.use-case.js';
 import { ListAvailableExamsUseCase } from './application/use-cases/list-available-exams.use-case.js';
+import { ListCourseGroupsUseCase } from './application/use-cases/list-course-groups.use-case.js';
 import { ListCourseStudentsUseCase } from './application/use-cases/list-course-students.use-case.js';
 import { ListCoursesUseCase } from './application/use-cases/list-courses.use-case.js';
 import { ListUsersUseCase } from './application/use-cases/list-users.use-case.js';
@@ -21,26 +29,34 @@ import { LoginUseCase } from './application/use-cases/login.use-case.js';
 import { RegisterUseCase } from './application/use-cases/register.use-case.js';
 import { UnenrollStudentUseCase } from './application/use-cases/unenroll-student.use-case.js';
 import { UpdateCourseUseCase } from './application/use-cases/update-course.use-case.js';
+import { UpdateGroupUseCase } from './application/use-cases/update-group.use-case.js';
 import { UpdateProfileUseCase } from './application/use-cases/update-profile.use-case.js';
 import { UpdateUserRoleUseCase } from './application/use-cases/update-user-role.use-case.js';
 import { UpdateUserStatusUseCase } from './application/use-cases/update-user-status.use-case.js';
 import { ATTEMPT_REPOSITORY } from './domain/interfaces/attempt.repository.js';
 import { COURSE_REPOSITORY } from './domain/interfaces/course.repository.js';
 import { ENROLLMENT_REPOSITORY } from './domain/interfaces/enrollment.repository.js';
+import { GROUP_REPOSITORY } from './domain/interfaces/group.repository.js';
 import { USER_REPOSITORY } from './domain/interfaces/user.repository.js';
+import { WORKSPACE_QUERY_REPOSITORY } from './domain/interfaces/workspace.repository.js';
 import { validateEnvironment } from './infrastructure/config/env.validation.js';
 import { PrismaModule } from './infrastructure/database/prisma.module.js';
 import { PrismaAttemptRepository } from './infrastructure/repositories/prisma-attempt.repository.js';
 import { PrismaCourseRepository } from './infrastructure/repositories/prisma-course.repository.js';
 import { PrismaEnrollmentRepository } from './infrastructure/repositories/prisma-enrollment.repository.js';
+import { PrismaGroupRepository } from './infrastructure/repositories/prisma-group.repository.js';
 import { PrismaUserRepository } from './infrastructure/repositories/prisma-user.repository.js';
+import { PrismaWorkspaceQueryRepository } from './infrastructure/repositories/prisma-workspace.repository.js';
 import { JwtTokenService } from './infrastructure/security/jwt-token.service.js';
 import { ScryptPasswordHasher } from './infrastructure/security/scrypt-password-hasher.service.js';
 import { AttemptsController } from './presentation/controllers/attempts.controller.js';
 import { AuthController } from './presentation/controllers/auth.controller.js';
 import { CoursesController } from './presentation/controllers/courses.controller.js';
+import { GroupsController } from './presentation/controllers/groups.controller.js';
 import { UsersController } from './presentation/controllers/users.controller.js';
+import { WorkspaceController } from './presentation/controllers/workspace.controller.js';
 import { DomainExceptionFilter } from './presentation/filters/domain-exception.filter.js';
+import { ActiveUserGuard } from './presentation/guards/active-user.guard.js';
 import { JwtAuthGuard } from './presentation/guards/jwt-auth.guard.js';
 import { RolesGuard } from './presentation/guards/roles.guard.js';
 
@@ -65,13 +81,17 @@ import { RolesGuard } from './presentation/guards/roles.guard.js';
     AppController,
     AuthController,
     UsersController,
+    WorkspaceController,
     CoursesController,
+    GroupsController,
     AttemptsController,
   ],
   providers: [
     AppService,
     { provide: USER_REPOSITORY, useClass: PrismaUserRepository },
+    { provide: WORKSPACE_QUERY_REPOSITORY, useClass: PrismaWorkspaceQueryRepository },
     { provide: COURSE_REPOSITORY, useClass: PrismaCourseRepository },
+    { provide: GROUP_REPOSITORY, useClass: PrismaGroupRepository },
     { provide: ENROLLMENT_REPOSITORY, useClass: PrismaEnrollmentRepository },
     { provide: ATTEMPT_REPOSITORY, useClass: PrismaAttemptRepository },
     { provide: PASSWORD_HASHER, useClass: ScryptPasswordHasher },
@@ -79,6 +99,9 @@ import { RolesGuard } from './presentation/guards/roles.guard.js';
     RegisterUseCase,
     LoginUseCase,
     GetCurrentUserUseCase,
+    GetUserByIdUseCase,
+    GetWorkspaceOverviewUseCase,
+    GetInstructorWorkspaceUseCase,
     UpdateProfileUseCase,
     ChangePasswordUseCase,
     ListUsersUseCase,
@@ -92,12 +115,27 @@ import { RolesGuard } from './presentation/guards/roles.guard.js';
     EnrollStudentUseCase,
     ListCourseStudentsUseCase,
     UnenrollStudentUseCase,
+    CreateGroupUseCase,
+    ListCourseGroupsUseCase,
+    UpdateGroupUseCase,
+    DeleteGroupUseCase,
+    AssignStudentGroupUseCase,
+    ExamEligibilityService,
     ListAvailableExamsUseCase,
     JoinExamUseCase,
     JwtAuthGuard,
+    ActiveUserGuard,
     RolesGuard,
     { provide: APP_FILTER, useClass: DomainExceptionFilter },
   ],
-  exports: [TOKEN_SERVICE, JwtAuthGuard, RolesGuard],
+  exports: [
+    TOKEN_SERVICE,
+    JwtAuthGuard,
+    ActiveUserGuard,
+    RolesGuard,
+    GROUP_REPOSITORY,
+    ENROLLMENT_REPOSITORY,
+    ExamEligibilityService,
+  ],
 })
 export class AppModule {}

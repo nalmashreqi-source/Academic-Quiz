@@ -8,6 +8,9 @@ import {
 import { TOKEN_SERVICE, type TokenService } from '../interfaces/token-service.interface.js';
 import type { AuthResponse } from './register.use-case.js';
 
+// Precomputed dummy salt+key format so unknown-email logins still run password verification.
+const DUMMY_PASSWORD_HASH = `${'0'.repeat(32)}:${'0'.repeat(128)}`;
+
 export interface LoginCommand {
   email: string;
   password: string;
@@ -24,12 +27,11 @@ export class LoginUseCase {
   async execute(command: LoginCommand): Promise<AuthResponse> {
     const email = command.email.trim().toLowerCase();
     const user = await this.users.findByEmail(email);
-    if (!user) {
-      throw new UnauthorizedDomainException('Invalid email or password');
-    }
-
-    const isPasswordValid = await this.passwordHasher.verify(command.password, user.passwordHash);
-    if (!isPasswordValid) {
+    const isPasswordValid = await this.passwordHasher.verify(
+      command.password,
+      user?.passwordHash ?? DUMMY_PASSWORD_HASH,
+    );
+    if (!user || !isPasswordValid) {
       throw new UnauthorizedDomainException('Invalid email or password');
     }
 

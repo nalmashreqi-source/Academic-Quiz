@@ -23,6 +23,6 @@ export class DeleteCourseUseCase {
       throw new ForbiddenDomainException('You do not have permission to delete this course');
     }
 
-    await this.courses.delete(course.id);
+    await this.courses.deleteIfNoAssessments(course.id);
   }
 }

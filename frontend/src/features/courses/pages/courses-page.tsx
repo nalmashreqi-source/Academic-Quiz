@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AppHeader } from '../../../app/layouts/app-header';
-import { ApiError } from '../../../services/api/api-client';
 import { useAuth } from '../../auth/hooks/use-auth';
+import { formatCourseError } from '../utils/course-error-messages';
 import { CourseFormModal } from '../components/course-form-modal';
 import { coursesApi } from '../services/courses-api';
 import type { Course, CreateCoursePayload, UpdateCoursePayload } from '../types/course.types';
@@ -24,7 +24,7 @@ export function CoursesPage() {
       const data = await coursesApi.list();
       setCourses(data);
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'تعذر تحميل المقررات.');
+      setError(formatCourseError(err, 'تعذر تحميل المقررات.'));
     } finally {
       setIsLoading(false);
     }
@@ -64,7 +64,7 @@ export function CoursesPage() {
       await coursesApi.remove(course.id);
       setCourses((prev) => prev.filter((item) => item.id !== course.id));
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'تعذر حذف المقرر.');
+      setError(formatCourseError(err, 'تعذر حذف المقرر.'));
     }
   }
 

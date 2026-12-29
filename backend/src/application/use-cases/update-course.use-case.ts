@@ -2,6 +2,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import type { Course } from '../../domain/entities/course.entity.js';
 import { UserRole } from '../../domain/enums/user-role.enum.js';
 import {
+  BadRequestDomainException,
   ConflictDomainException,
   ForbiddenDomainException,
   NotFoundDomainException,
@@ -36,6 +37,9 @@ export class UpdateCourseUseCase {
 
     let nextCode: string | undefined;
     if (command.code !== undefined) {
+      if (typeof command.code !== 'string' || !command.code.trim()) {
+        throw new BadRequestDomainException('Course code cannot be empty');
+      }
       nextCode = command.code.trim().toUpperCase();
       if (nextCode !== course.code) {
         const existing = await this.courses.findByCode(nextCode);
@@ -45,9 +49,17 @@ export class UpdateCourseUseCase {
       }
     }
 
+    let nextTitle: string | undefined;
+    if (command.title !== undefined) {
+      if (typeof command.title !== 'string' || !command.title.trim()) {
+        throw new BadRequestDomainException('Course title cannot be empty');
+      }
+      nextTitle = command.title.trim();
+    }
+
     return this.courses.update(course.id, {
       ...(nextCode !== undefined ? { code: nextCode } : {}),
-      ...(command.title !== undefined ? { title: command.title.trim() } : {}),
+      ...(nextTitle !== undefined ? { title: nextTitle } : {}),
       ...(command.description !== undefined
         ? { description: command.description?.trim() || null }
         : {}),

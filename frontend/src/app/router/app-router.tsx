@@ -4,6 +4,7 @@ import { LoginPage } from '../../features/auth/pages/login-page';
 import { ProfilePage } from '../../features/auth/pages/profile-page';
 import { RegisterPage } from '../../features/auth/pages/register-page';
 import { UsersPage } from '../../features/auth/pages/users-page';
+import { WorkspacePage } from '../../features/auth/pages/workspace-page';
 import { CourseDetailPage } from '../../features/courses/pages/course-detail-page';
 import { CoursesPage } from '../../features/courses/pages/courses-page';
 import { DashboardPage } from '../../features/dashboard/pages/dashboard-page';
@@ -27,6 +28,10 @@ export function AppRouter() {
 
           <Route element={<RoleRoute allowedRoles={['STUDENT']} />}>
             <Route path="/exams/join" element={<JoinExamPage />} />
+          </Route>
+
+          <Route element={<RoleRoute allowedRoles={['INSTRUCTOR', 'ADMIN']} />}>
+            <Route path="/workspace" element={<WorkspacePage />} />
           </Route>
 
           <Route element={<RoleRoute allowedRoles={['ADMIN']} />}>

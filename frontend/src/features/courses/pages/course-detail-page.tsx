@@ -1,12 +1,19 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { AppHeader } from '../../../app/layouts/app-header';
-import { ApiError } from '../../../services/api/api-client';
 import { useAuth } from '../../auth/hooks/use-auth';
+import { CourseGroupsPanel } from '../../groups/components/course-groups-panel';
+import { groupsApi } from '../../groups/services/groups-api';
 import { CourseStudentsPanel } from '../../students/components/course-students-panel';
 import { CourseFormModal } from '../components/course-form-modal';
 import { coursesApi } from '../services/courses-api';
-import type { Course, UpdateCoursePayload } from '../types/course.types';
+import type {
+  Course,
+  EnrolledStudent,
+  GroupSummary,
+  UpdateCoursePayload,
+} from '../types/course.types';
+import { formatCourseError } from '../utils/course-error-messages';
 
 export function CourseDetailPage() {
   const { courseId } = useParams<{ courseId: string }>();
@@ -16,31 +23,95 @@ export function CourseDetailPage() {
   const canManage = user?.role === 'INSTRUCTOR' || user?.role === 'ADMIN';
 
   const [course, setCourse] = useState<Course | null>(null);
+  const [groups, setGroups] = useState<GroupSummary[]>([]);
+  const [students, setStudents] = useState<EnrolledStudent[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [isManagementLoading, setIsManagementLoading] = useState(false);
+  const [managementError, setManagementError] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isEditOpen, setIsEditOpen] = useState(false);
 
+  // Monotonic request IDs prevent stale responses from overwriting newer course/panel state.
+  const courseRequestIdRef = useRef(0);
+  const managementRequestIdRef = useRef(0);
+  const activeCourseIdRef = useRef<number | null>(null);
+
+  const loadManagementData = useCallback(async (id: number) => {
+    const requestId = ++managementRequestIdRef.current;
+    setIsManagementLoading(true);
+    setManagementError(null);
+    try {
+      const [nextGroups, nextStudents] = await Promise.all([
+        groupsApi.list(id),
+        coursesApi.listStudents(id),
+      ]);
+      if (requestId !== managementRequestIdRef.current || activeCourseIdRef.current !== id) {
+        return;
+      }
+      setGroups(nextGroups);
+      setStudents(nextStudents);
+    } catch (err) {
+      if (requestId !== managementRequestIdRef.current || activeCourseIdRef.current !== id) {
+        return;
+      }
+      setManagementError(formatCourseError(err, 'تعذر تحميل بيانات المجموعات والطلاب.'));
+    } finally {
+      if (requestId === managementRequestIdRef.current) {
+        setIsManagementLoading(false);
+      }
+    }
+  }, []);
+
   const loadCourse = useCallback(async () => {
+    const requestId = ++courseRequestIdRef.current;
+    // Invalidate any pending management requests from a previous course.
+    managementRequestIdRef.current += 1;
+    activeCourseIdRef.current = null;
+
     if (!Number.isInteger(numericId) || numericId <= 0) {
+      setCourse(null);
+      setGroups([]);
+      setStudents([]);
       setError('معرّف المقرر غير صالح.');
       setIsLoading(false);
+      setIsManagementLoading(false);
       return;
     }
 
     setIsLoading(true);
     setError(null);
+    setCourse(null);
+    setGroups([]);
+    setStudents([]);
+    setManagementError(null);
     try {
       const data = await coursesApi.getById(numericId);
+      if (requestId !== courseRequestIdRef.current) {
+        return;
+      }
+      activeCourseIdRef.current = data.id;
       setCourse(data);
+      if (canManage) {
+        await loadManagementData(data.id);
+      }
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'تعذر تحميل بيانات المقرر.');
+      if (requestId !== courseRequestIdRef.current) {
+        return;
+      }
+      setError(formatCourseError(err, 'تعذر تحميل بيانات المقرر.'));
     } finally {
-      setIsLoading(false);
+      if (requestId === courseRequestIdRef.current) {
+        setIsLoading(false);
+      }
     }
-  }, [numericId]);
+  }, [numericId, canManage, loadManagementData]);
 
   useEffect(() => {
     void loadCourse();
+    return () => {
+      courseRequestIdRef.current += 1;
+      managementRequestIdRef.current += 1;
+    };
   }, [loadCourse]);
 
   async function handleUpdate(payload: UpdateCoursePayload) {
@@ -49,6 +120,14 @@ export function CourseDetailPage() {
     }
     const updated = await coursesApi.update(course.id, payload);
     setCourse(updated);
+  }
+
+  async function handleAssignStudentGroup(studentId: number, groupId: number | null) {
+    if (!course) {
+      return;
+    }
+    await groupsApi.assignStudentGroup(course.id, studentId, groupId);
+    await loadManagementData(course.id);
   }
 
   return (
@@ -93,7 +172,29 @@ export function CourseDetailPage() {
             </section>
 
             {canManage ? (
-              <CourseStudentsPanel courseId={course.id} />
+              <>
+                {managementError && (
+                  <div className="alert-error" role="alert">
+                    {managementError}
+                  </div>
+                )}
+                <CourseGroupsPanel
+                  courseId={course.id}
+                  groups={groups}
+                  students={students}
+                  isLoading={isManagementLoading}
+                  onRefresh={() => loadManagementData(course.id)}
+                  onAssignGroup={handleAssignStudentGroup}
+                />
+                <CourseStudentsPanel
+                  courseId={course.id}
+                  students={students}
+                  groups={groups}
+                  isLoading={isManagementLoading}
+                  onRefresh={() => loadManagementData(course.id)}
+                  onAssignGroup={handleAssignStudentGroup}
+                />
+              </>
             ) : (
               <section className="panel-card">
                 <h2>اختبارات المقرر</h2>
