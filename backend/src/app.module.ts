@@ -16,6 +16,9 @@ import { DeleteGroupUseCase } from './application/use-cases/delete-group.use-cas
 import { EnrollStudentUseCase } from './application/use-cases/enroll-student.use-case.js';
 import { GetCourseUseCase } from './application/use-cases/get-course.use-case.js';
 import { GetCurrentUserUseCase } from './application/use-cases/get-current-user.use-case.js';
+import { GetInstructorWorkspaceUseCase } from './application/use-cases/get-instructor-workspace.use-case.js';
+import { GetUserByIdUseCase } from './application/use-cases/get-user-by-id.use-case.js';
+import { GetWorkspaceOverviewUseCase } from './application/use-cases/get-workspace-overview.use-case.js';
 import { ListCourseGroupsUseCase } from './application/use-cases/list-course-groups.use-case.js';
 import { ListCourseStudentsUseCase } from './application/use-cases/list-course-students.use-case.js';
 import { ListCoursesUseCase } from './application/use-cases/list-courses.use-case.js';
@@ -32,19 +35,23 @@ import { COURSE_REPOSITORY } from './domain/interfaces/course.repository.js';
 import { ENROLLMENT_REPOSITORY } from './domain/interfaces/enrollment.repository.js';
 import { GROUP_REPOSITORY } from './domain/interfaces/group.repository.js';
 import { USER_REPOSITORY } from './domain/interfaces/user.repository.js';
+import { WORKSPACE_QUERY_REPOSITORY } from './domain/interfaces/workspace.repository.js';
 import { validateEnvironment } from './infrastructure/config/env.validation.js';
 import { PrismaModule } from './infrastructure/database/prisma.module.js';
 import { PrismaCourseRepository } from './infrastructure/repositories/prisma-course.repository.js';
 import { PrismaEnrollmentRepository } from './infrastructure/repositories/prisma-enrollment.repository.js';
 import { PrismaGroupRepository } from './infrastructure/repositories/prisma-group.repository.js';
 import { PrismaUserRepository } from './infrastructure/repositories/prisma-user.repository.js';
+import { PrismaWorkspaceQueryRepository } from './infrastructure/repositories/prisma-workspace.repository.js';
 import { JwtTokenService } from './infrastructure/security/jwt-token.service.js';
 import { ScryptPasswordHasher } from './infrastructure/security/scrypt-password-hasher.service.js';
 import { AuthController } from './presentation/controllers/auth.controller.js';
 import { CoursesController } from './presentation/controllers/courses.controller.js';
 import { GroupsController } from './presentation/controllers/groups.controller.js';
 import { UsersController } from './presentation/controllers/users.controller.js';
+import { WorkspaceController } from './presentation/controllers/workspace.controller.js';
 import { DomainExceptionFilter } from './presentation/filters/domain-exception.filter.js';
+import { ActiveUserGuard } from './presentation/guards/active-user.guard.js';
 import { JwtAuthGuard } from './presentation/guards/jwt-auth.guard.js';
 import { RolesGuard } from './presentation/guards/roles.guard.js';
 
@@ -69,12 +76,14 @@ import { RolesGuard } from './presentation/guards/roles.guard.js';
     AppController,
     AuthController,
     UsersController,
+    WorkspaceController,
     CoursesController,
     GroupsController,
   ],
   providers: [
     AppService,
     { provide: USER_REPOSITORY, useClass: PrismaUserRepository },
+    { provide: WORKSPACE_QUERY_REPOSITORY, useClass: PrismaWorkspaceQueryRepository },
     { provide: COURSE_REPOSITORY, useClass: PrismaCourseRepository },
     { provide: GROUP_REPOSITORY, useClass: PrismaGroupRepository },
     { provide: ENROLLMENT_REPOSITORY, useClass: PrismaEnrollmentRepository },
@@ -83,6 +92,9 @@ import { RolesGuard } from './presentation/guards/roles.guard.js';
     RegisterUseCase,
     LoginUseCase,
     GetCurrentUserUseCase,
+    GetUserByIdUseCase,
+    GetWorkspaceOverviewUseCase,
+    GetInstructorWorkspaceUseCase,
     UpdateProfileUseCase,
     ChangePasswordUseCase,
     ListUsersUseCase,
@@ -103,12 +115,14 @@ import { RolesGuard } from './presentation/guards/roles.guard.js';
     AssignStudentGroupUseCase,
     ExamEligibilityService,
     JwtAuthGuard,
+    ActiveUserGuard,
     RolesGuard,
     { provide: APP_FILTER, useClass: DomainExceptionFilter },
   ],
   exports: [
     TOKEN_SERVICE,
     JwtAuthGuard,
+    ActiveUserGuard,
     RolesGuard,
     GROUP_REPOSITORY,
     ENROLLMENT_REPOSITORY,

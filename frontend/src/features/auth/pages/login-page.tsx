@@ -1,17 +1,28 @@
 import { useState, type FormEvent } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { ApiError } from '../../../services/api/api-client';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AuthLayout } from '../components/auth-layout';
 import { useAuth } from '../hooks/use-auth';
+import { formatAuthError } from '../utils/auth-error-messages';
+
+interface RedirectState {
+  from?: { pathname?: string };
+}
 
 export function LoginPage() {
   const { login } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const state = location.state as RedirectState | null;
+  const redirectTo = state?.from?.pathname && state.from.pathname !== '/login'
+    ? state.from.pathname
+    : '/dashboard';
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -20,9 +31,9 @@ export function LoginPage() {
 
     try {
       await login({ email: email.trim(), password });
-      navigate('/dashboard', { replace: true });
+      navigate(redirectTo, { replace: true });
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'تعذر تسجيل الدخول. يرجى المحاولة مرة أخرى.');
+      setError(formatAuthError(err, 'تعذر تسجيل الدخول. يرجى المحاولة مرة أخرى.'));
     } finally {
       setIsSubmitting(false);
     }
@@ -31,9 +42,9 @@ export function LoginPage() {
   return (
     <AuthLayout
       title="تسجيل الدخول"
-      subtitle="أدخل بريدك الإلكتروني وكلمة المرور للوصول إلى منصة الاختبارات."
+      subtitle="أدخل بريدك الجامعي وكلمة المرور للوصول إلى مساحة العمل الخاصة بك."
     >
-      <form className="auth-form" onSubmit={handleSubmit}>
+      <form className="auth-form" onSubmit={handleSubmit} noValidate={false}>
         {error && (
           <div className="alert-error" role="alert">
             {error}
@@ -55,24 +66,38 @@ export function LoginPage() {
 
         <label className="field">
           <span>كلمة المرور</span>
-          <input
-            type="password"
-            dir="ltr"
-            autoComplete="current-password"
-            placeholder="••••••••"
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-            required
-          />
+          <div className="input-with-action">
+            <input
+              type={showPassword ? 'text' : 'password'}
+              dir="ltr"
+              autoComplete="current-password"
+              placeholder="••••••••"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              required
+            />
+            <button
+              type="button"
+              className="input-action-btn"
+              onClick={() => setShowPassword((prev) => !prev)}
+              aria-label={showPassword ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور'}
+            >
+              {showPassword ? 'إخفاء' : 'إظهار'}
+            </button>
+          </div>
         </label>
 
-        <button className="btn-primary" type="submit" disabled={isSubmitting}>
-          {isSubmitting ? 'جارٍ تسجيل الدخول...' : 'دخول'}
+        <button className="btn-primary btn-lg btn-block" type="submit" disabled={isSubmitting}>
+          {isSubmitting ? 'جارٍ تسجيل الدخول...' : 'دخول إلى المنصة'}
         </button>
       </form>
 
+      <div className="auth-divider">
+        <span>مستخدم جديد؟</span>
+      </div>
+
       <p className="auth-footer">
-        ليس لديك حساب؟ <Link to="/register">إنشاء حساب جديد</Link>
+        ليس لديك حساب بعد؟ <Link to="/register">إنشاء حساب جديد</Link>
       </p>
     </AuthLayout>
   );

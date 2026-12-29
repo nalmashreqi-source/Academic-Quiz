@@ -1,6 +1,10 @@
 import { Injectable } from '@nestjs/common';
 import { User } from '../../domain/entities/user.entity.js';
 import type { UserRole } from '../../domain/enums/user-role.enum.js';
+import {
+  ConflictDomainException,
+  NotFoundDomainException,
+} from '../../domain/exceptions/domain.exception.js';
 import type {
   CreateUserInput,
   UpdateUserProfileInput,
@@ -9,6 +13,7 @@ import type {
 } from '../../domain/interfaces/user.repository.js';
 import type { User as PrismaUser } from '../../generated/prisma/client.js';
 import { PrismaService } from '../database/prisma.service.js';
+import { isPrismaErrorCode } from './prisma-error.helper.js';
 
 @Injectable()
 export class PrismaUserRepository implements UserRepository {
@@ -29,6 +34,7 @@ export class PrismaUserRepository implements UserRepository {
     const records = await this.prisma.user.findMany({
       where: {
         ...(filter?.role ? { role: filter.role } : {}),
+        ...(filter?.isActive !== undefined ? { isActive: filter.isActive } : {}),
         ...(search
           ? {
               OR: [
@@ -44,46 +50,84 @@ export class PrismaUserRepository implements UserRepository {
   }
 
   async create(data: CreateUserInput): Promise<User> {
-    const record = await this.prisma.user.create({
-      data: {
-        email: data.email,
-        fullName: data.fullName,
-        passwordHash: data.passwordHash,
-        role: data.role,
-      },
-    });
-    return this.toDomain(record);
+    try {
+      const record = await this.prisma.user.create({
+        data: {
+          email: data.email,
+          fullName: data.fullName,
+          passwordHash: data.passwordHash,
+          role: data.role,
+        },
+      });
+      return this.toDomain(record);
+    } catch (error) {
+      if (isPrismaErrorCode(error, 'P2002')) {
+        throw new ConflictDomainException('An account with this email already exists');
+      }
+      throw error;
+    }
   }
 
   async updateProfile(id: number, data: UpdateUserProfileInput): Promise<User> {
-    const record = await this.prisma.user.update({
-      where: { id },
-      data,
-    });
-    return this.toDomain(record);
+    try {
+      const record = await this.prisma.user.update({
+        where: { id },
+        data,
+      });
+      return this.toDomain(record);
+    } catch (error) {
+      if (isPrismaErrorCode(error, 'P2002')) {
+        throw new ConflictDomainException('This email is already in use by another account');
+      }
+      if (isPrismaErrorCode(error, 'P2025')) {
+        throw new NotFoundDomainException('User not found');
+      }
+      throw error;
+    }
   }
 
   async updatePassword(id: number, passwordHash: string): Promise<void> {
-    await this.prisma.user.update({
-      where: { id },
-      data: { passwordHash },
-    });
+    try {
+      await this.prisma.user.update({
+        where: { id },
+        data: { passwordHash },
+      });
+    } catch (error) {
+      if (isPrismaErrorCode(error, 'P2025')) {
+        throw new NotFoundDomainException('User not found');
+      }
+      throw error;
+    }
   }
 
   async updateRole(id: number, role: UserRole): Promise<User> {
-    const record = await this.prisma.user.update({
-      where: { id },
-      data: { role },
-    });
-    return this.toDomain(record);
+    try {
+      const record = await this.prisma.user.update({
+        where: { id },
+        data: { role },
+      });
+      return this.toDomain(record);
+    } catch (error) {
+      if (isPrismaErrorCode(error, 'P2025')) {
+        throw new NotFoundDomainException('User not found');
+      }
+      throw error;
+    }
   }
 
   async updateStatus(id: number, isActive: boolean): Promise<User> {
-    const record = await this.prisma.user.update({
-      where: { id },
-      data: { isActive },
-    });
-    return this.toDomain(record);
+    try {
+      const record = await this.prisma.user.update({
+        where: { id },
+        data: { isActive },
+      });
+      return this.toDomain(record);
+    } catch (error) {
+      if (isPrismaErrorCode(error, 'P2025')) {
+        throw new NotFoundDomainException('User not found');
+      }
+      throw error;
+    }
   }
 
   private toDomain(record: PrismaUser): User {

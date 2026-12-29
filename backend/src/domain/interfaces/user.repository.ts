@@ -16,6 +16,7 @@ export interface UpdateUserProfileInput {
 export interface UserListFilter {
   role?: UserRole;
   search?: string;
+  isActive?: boolean;
 }
 
 export interface UserRepository {

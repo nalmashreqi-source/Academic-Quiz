@@ -4,6 +4,7 @@ import type { PublicUser, UserRole } from '../types/auth.types';
 export interface ListUsersParams {
   role?: UserRole;
   search?: string;
+  isActive?: boolean;
 }
 
 export const usersApi = {
@@ -11,6 +12,12 @@ export const usersApi = {
     return apiRequest<PublicUser[]>('/users', {
       method: 'GET',
       params,
+    });
+  },
+
+  getById(userId: number) {
+    return apiRequest<PublicUser>(`/users/${userId}`, {
+      method: 'GET',
     });
   },
 

@@ -13,20 +13,29 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [token, setToken] = useState<string | null>(() => getStoredToken());
   const [user, setUserState] = useState<PublicUser | null>(null);
 
-  const logout = useCallback(() => {
+  const clearSession = useCallback(() => {
     clearStoredToken();
     setToken(null);
     setUserState(null);
   }, []);
+
+  const logout = useCallback(() => {
+    const activeToken = getStoredToken();
+    if (activeToken) {
+      // Best-effort server logout acknowledgment; always clear local session immediately after.
+      void authApi.logout().catch(() => undefined);
+    }
+    clearSession();
+  }, [clearSession]);
 
   const setUser = useCallback((nextUser: PublicUser) => {
     setUserState(nextUser);
   }, []);
 
   useEffect(() => {
-    setUnauthorizedHandler(logout);
+    setUnauthorizedHandler(clearSession);
     return () => setUnauthorizedHandler(null);
-  }, [logout]);
+  }, [clearSession]);
 
   useEffect(() => {
     if (!token || user) {
@@ -43,14 +52,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       })
       .catch(() => {
         if (active) {
-          logout();
+          clearSession();
         }
       });
 
     return () => {
       active = false;
     };
-  }, [token, user, logout]);
+  }, [token, user, clearSession]);
 
   const login = useCallback(async (payload: LoginPayload) => {
     const response = await authApi.login(payload);

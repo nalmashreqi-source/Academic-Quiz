@@ -22,6 +22,7 @@ import {
   RegisterDto,
   UpdateProfileDto,
 } from '../dto/auth.dto.js';
+import { ActiveUserGuard } from '../guards/active-user.guard.js';
 import { JwtAuthGuard } from '../guards/jwt-auth.guard.js';
 
 @ApiTags('auth')
@@ -38,18 +39,35 @@ export class AuthController {
   @Post('register')
   @ApiOperation({ summary: 'Register a new student or instructor account (FR-01)' })
   register(@Body() body: RegisterDto) {
-    return this.registerUseCase.execute(body);
+    return this.registerUseCase.execute({
+      email: body.email,
+      fullName: body.fullName,
+      password: body.password,
+      role: body.role,
+    });
   }
 
   @Post('login')
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Authenticate with email and password and receive a JWT (FR-01)' })
   login(@Body() body: LoginDto) {
-    return this.loginUseCase.execute(body);
+    return this.loginUseCase.execute({
+      email: body.email,
+      password: body.password,
+    });
+  }
+
+  @Post('logout')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @UseGuards(JwtAuthGuard, ActiveUserGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Acknowledge user logout (stateless JWT client sign-out)' })
+  logout(): void {
+    // Stateless JWT flow: clients clear their stored access token after this call.
   }
 
   @Get('me')
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(JwtAuthGuard, ActiveUserGuard)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Get the currently authenticated user profile' })
   me(@CurrentUser() user: TokenPayload) {
@@ -57,25 +75,27 @@ export class AuthController {
   }
 
   @Patch('me')
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(JwtAuthGuard, ActiveUserGuard)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Update the currently authenticated user profile' })
   updateMe(@CurrentUser() user: TokenPayload, @Body() body: UpdateProfileDto) {
     return this.updateProfileUseCase.execute({
       userId: user.sub,
-      ...body,
+      fullName: body.fullName,
+      email: body.email,
     });
   }
 
   @Patch('change-password')
   @HttpCode(HttpStatus.NO_CONTENT)
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(JwtAuthGuard, ActiveUserGuard)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Change the currently authenticated user password' })
   changePassword(@CurrentUser() user: TokenPayload, @Body() body: ChangePasswordDto) {
     return this.changePasswordUseCase.execute({
       userId: user.sub,
-      ...body,
+      currentPassword: body.currentPassword,
+      newPassword: body.newPassword,
     });
   }
 }

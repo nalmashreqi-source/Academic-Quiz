@@ -25,6 +25,13 @@ export const authApi = {
     });
   },
 
+  logout() {
+    return apiRequest<void>('/auth/logout', {
+      method: 'POST',
+      requiresAuth: true,
+    });
+  },
+
   me() {
     return apiRequest<PublicUser>('/auth/me', {
       method: 'GET',
