@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { JoinExamPage } from '../../features/attempts/pages/join-exam-page';
 import { LoginPage } from '../../features/auth/pages/login-page';
 import { ProfilePage } from '../../features/auth/pages/profile-page';
 import { RegisterPage } from '../../features/auth/pages/register-page';
@@ -23,6 +24,10 @@ export function AppRouter() {
           <Route path="/courses" element={<CoursesPage />} />
           <Route path="/courses/:courseId" element={<CourseDetailPage />} />
           <Route path="/profile" element={<ProfilePage />} />
+
+          <Route element={<RoleRoute allowedRoles={['STUDENT']} />}>
+            <Route path="/exams/join" element={<JoinExamPage />} />
+          </Route>
 
           <Route element={<RoleRoute allowedRoles={['ADMIN']} />}>
             <Route path="/users" element={<UsersPage />} />

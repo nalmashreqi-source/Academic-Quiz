@@ -37,6 +37,14 @@ export function AppHeader() {
           >
             المقررات
           </NavLink>
+          {user.role === 'STUDENT' && (
+            <NavLink
+              to="/exams/join"
+              className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
+            >
+              الاختبارات
+            </NavLink>
+          )}
           {user.role === 'ADMIN' && (
             <NavLink
               to="/users"
