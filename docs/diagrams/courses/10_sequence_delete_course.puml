@@ -1,0 +1,43 @@
+@startuml
+skinparam backgroundColor #F7FBFE
+skinparam ArrowColor #07738F
+skinparam shadowing false
+title Courses | Sequence — atomic course deletion
+actor "Manager" as P0
+participant "React\nCourses UI" as P1
+participant "CoursesController\n+ guards" as P2
+participant "DeleteCourse\nUseCase" as P3
+participant "PrismaCourse\nRepository" as P4
+database "PostgreSQL" as P5
+P0 -> P1 : Confirm deletion
+P1 -> P2 : DELETE /api/courses/:id + JWT
+P2 -> P3 : execute(courseId, userId, role)
+P3 -> P4 : findById(courseId)
+P4 -> P5 : SELECT Course
+P5 --> P4 : Course or none
+P4 --> P3 : Course entity or null
+note over P2,P5
+Stop on 404 missing course or 403 not owner/admin; guard/DTO errors also stop.
+end note
+P3 -> P4 : deleteIfNoAssessments(courseId)
+P4 -> P5 : BEGIN transaction (ReadCommitted)
+P4 -> P5 : SELECT id FROM Course ... FOR UPDATE
+P5 --> P4 : Locked row or none
+note over P3,P5
+If row absent: rollback and return 404.
+end note
+P4 -> P5 : Count exams, questions and attempts
+P5 --> P4 : Dependency counts
+note over P3,P5
+If any count > 0: ROLLBACK, return 409. Otherwise continue.
+end note
+P4 -> P5 : DELETE Course in same transaction
+P4 -> P5 : COMMIT
+note over P3,P5
+FK conflict: rollback and 409; missing record: 404.
+end note
+P4 --> P3 : Success (void)
+P3 --> P2 : Success
+P2 --> P1 : 204 No Content
+P1 --> P0 : Return to refreshed course list
+@enduml

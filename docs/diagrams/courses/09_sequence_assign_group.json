@@ -1,0 +1,175 @@
+{
+  "title": "Groups | Sequence — assign, move or unassign",
+  "participants": [
+    "Manager",
+    "React\nStudentsPanel",
+    "CoursesController\n+ guards",
+    "AssignStudentGroup\nUseCase",
+    "Repositories\nCourse / Group /\nEnrollment",
+    "PostgreSQL"
+  ],
+  "steps": [
+    [
+      0,
+      1,
+      "Choose group or “no group”",
+      "call"
+    ],
+    [
+      1,
+      2,
+      "PATCH /api/courses/:id/students/:studentId/group",
+      "call"
+    ],
+    [
+      2,
+      3,
+      "execute(courseId, studentId, groupId, actor)",
+      "call"
+    ],
+    [
+      3,
+      4,
+      "courses.findById(courseId)",
+      "call"
+    ],
+    [
+      4,
+      5,
+      "SELECT Course",
+      "call"
+    ],
+    [
+      5,
+      4,
+      "Course or none",
+      "return"
+    ],
+    [
+      4,
+      3,
+      "Course or null",
+      "return"
+    ],
+    [
+      2,
+      5,
+      "Stop: 403 unauthorized; 404 missing course.",
+      "note"
+    ],
+    [
+      3,
+      4,
+      "enrollments.findByCourseAndStudent",
+      "call"
+    ],
+    [
+      4,
+      5,
+      "SELECT Enrollment by unique pair",
+      "call"
+    ],
+    [
+      5,
+      4,
+      "Enrollment or none",
+      "return"
+    ],
+    [
+      4,
+      3,
+      "Enrollment or null",
+      "return"
+    ],
+    [
+      3,
+      5,
+      "Enrollment missing: 404 (stop).",
+      "note"
+    ],
+    [
+      3,
+      5,
+      "Only if groupId is not NULL: resolve group and check belongsToCourse.",
+      "note"
+    ],
+    [
+      3,
+      4,
+      "groups.findById(groupId) [non-null only]",
+      "call"
+    ],
+    [
+      4,
+      5,
+      "SELECT Group [non-null only]",
+      "call"
+    ],
+    [
+      5,
+      4,
+      "Group record or none",
+      "return"
+    ],
+    [
+      4,
+      3,
+      "Group or null",
+      "return"
+    ],
+    [
+      3,
+      5,
+      "Non-null group: 404 if missing; 400 if from another course. NULL skips lookup.",
+      "note"
+    ],
+    [
+      3,
+      4,
+      "assignGroup(courseId, studentId, groupId)",
+      "call"
+    ],
+    [
+      4,
+      5,
+      "UPDATE Enrollment.groupId (composite FK)",
+      "call"
+    ],
+    [
+      3,
+      5,
+      "Constraint rejection: 400; enrollment deleted concurrently: 404.",
+      "note"
+    ],
+    [
+      5,
+      4,
+      "Updated record",
+      "return"
+    ],
+    [
+      4,
+      3,
+      "Enrollment entity",
+      "return"
+    ],
+    [
+      3,
+      2,
+      "AssignedStudentGroup DTO",
+      "return"
+    ],
+    [
+      2,
+      1,
+      "200 OK",
+      "return"
+    ],
+    [
+      1,
+      0,
+      "Refresh students and group counts",
+      "return"
+    ]
+  ]
+}
